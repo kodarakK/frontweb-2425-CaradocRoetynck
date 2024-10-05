@@ -2,8 +2,8 @@
 
 > Schrap hierboven eventueel wat niet past
 
-- Student: VOORNAAM NAAM
-- Studentennummer: xxxxxxxxx
+- Student: Caradoc Roetynck
+- Studentennummer: 202396574
 - E-mailadres: <mailto:voornaam.naam@student.hogent.be>
 
 ## Vereisten

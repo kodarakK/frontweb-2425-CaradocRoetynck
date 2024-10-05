@@ -4,11 +4,11 @@
 > Lees <https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet> om te weten hoe een Markdown-bestand opgemaakt moet worden.
 > Verwijder alle instructies (lijnen die starten met >).
 
-- Student: VOORNAAM NAAM
-- Studentennummer: xxxxxxxxx
-- E-mailadres: <mailto:voornaam.naam@student.hogent.be>
+- Student: Caradoc Roetynck
+- Studentennummer: 202396574
+- E-mailadres: <mailto:caradoc.roetynck@student.hogent.be>
 - Demo: <DEMO_LINK_HIER>
-- GitHub-repository: <GITHUB_REPO_LINK_HIER>
+- GitHub-repository: 
 - Front-end Web Development
   - Online versie: <LINK_ONLINE_VERSIE_HIER>
 - Web Services:
