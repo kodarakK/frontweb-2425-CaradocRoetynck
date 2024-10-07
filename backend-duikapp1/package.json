@@ -1,0 +1,35 @@
+{
+  "name": "webservices-budget",
+  "version": "1.0.0",
+  "description": "Demo application for the course Web Services.",
+  "main": "index.ts",
+  "repository": "git@github.com:HOGENT-frontendweb/webservices-budget.git",
+  "license": "MIT",
+  "private": true,
+  "packageManager": "yarn@4.4.0",
+  "scripts": {
+    "build": "tsc",
+    "lint": "eslint",
+    "start:dev": "tsx watch --env-file .env --inspect=0.0.0.0:9001 src/index.ts"
+  },
+  "dependencies": {
+    "@koa/router": "^13.1.0",
+    "config": "^3.3.12",
+    "koa": "^2.15.3",
+    "koa-bodyparser": "^4.4.1",
+    "winston": "^3.15.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.12.0",
+    "@stylistic/eslint-plugin": "^2.9.0",
+    "@types/config": "^3.3.5",
+    "@types/koa": "^2.15.0",
+    "@types/koa-bodyparser": "^4.3.12",
+    "@types/koa__router": "^12.0.4",
+    "@types/node": "^22.7.4",
+    "eslint": "^9.12.0",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.2",
+    "typescript-eslint": "^8.8.1"
+  }
+}
