@@ -1,10 +1,8 @@
 # Examenopdracht Front-end Web Development & Web Services
 
-> Schrap hierboven eventueel wat niet past
-
 - Student: Caradoc Roetynck
 - Studentennummer: 202396574
-- E-mailadres: <mailto:voornaam.naam@student.hogent.be>
+- E-mailadres: <mailto:caradoc.roetynck@student.hogent.be>
 
 ## Vereisten
 
@@ -20,18 +18,15 @@ Ik verwacht dat volgende software reeds geïnstalleerd is:
 
 ## Opstarten
 
-> Schrijf hier hoe we de applicatie starten (.env bestanden aanmaken, commando's om uit te voeren...)
+Je moet eerste `yarn install` uitvoeren voor de dependencies te installeren. Dan `yarn dev` om de applicatie te starten.
 
 ## Testen
 
-> Schrijf hier hoe we de testen uitvoeren (.env bestanden aanmaken, commando's om uit te voeren...)
 
 ## Back-end
 
 ## Opstarten
 
-> Schrijf hier hoe we de applicatie starten (.env bestanden aanmaken, commando's om uit te voeren...)
 
 ## Testen
 
-> Schrijf hier hoe we de testen uitvoeren (.env bestanden aanmaken, commando's om uit te voeren...)
