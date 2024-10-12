@@ -3,6 +3,8 @@ import { getLogger } from './core/logging';
 import bodyParser from 'koa-bodyparser';
 import Router from '@koa/router';
 import * as LeningService from './service/leningen';
+import * as ItemService from './service/items';
+import * as ActiviteitService from './service/activiteiten';
 
 const app = new Koa();
 
@@ -10,14 +12,41 @@ app.use(bodyParser());
 
 const router = new Router();
 
+// algemeen
+router.get('/api/users', async (ctx) => {
+  ctx.body = '[{"name": "John Doe"}]';
+});
+
+// lengingen
 router.get('/api/leningen', async (ctx) => {
   ctx.body = {
     items: LeningService.getAll(),
   };
 });
+router.get('/api/leningen/:id', async (ctx) => {
+  ctx.body = LeningService.getById(Number(ctx.params.id));
+});
 
+// inventaris
 router.get('/api/items', async (ctx) => {
-  ctx.body = '["items":[{"type": "Jacket","maat": "xl"}]]';
+  ctx.body = {
+    items: ItemService.getAll(),
+  }
+});
+
+router.get('/api/items/:id', async (ctx) => {
+  ctx.body = ItemService.getById(Number(ctx.params.id));
+});
+
+// activiteiten
+router.get('/api/activiteiten', async (ctx) => {
+  ctx.body = {
+    items: ActiviteitService.getAll(),
+  }
+});
+
+router.get('/api/activiteiten/:id', async (ctx) => {
+  ctx.body = ActiviteitService.getById(Number(ctx.params.id));
 });
 
 app.use(router.routes());

@@ -1,3 +1,3 @@
 export default function LeningWrapper() {
-  return(<h1>Lengingen</h1>)
+  return(<h1>Leningen</h1>)
 }
