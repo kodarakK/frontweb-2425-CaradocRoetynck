@@ -8,6 +8,9 @@ import Home from './pages/home/home';
 import Inventaris from './pages/admin/inventaris';
 import ActiviteitenWrapper from './pages/activiteiten/activiteiten';
 import LeningWrapper from './pages/leningen/LeningWrapper';
+import ItemsList from './pages/items/itemslist';
+import Item from './components/items/item';
+import ItemsDetails from './pages/items/itemsdetail';
 
 const router = createBrowserRouter([
   {
@@ -27,11 +30,25 @@ const router = createBrowserRouter([
       },
       {
         path: 'leningen',
-        element: <LeningWrapper />
+        children: [
+          {
+            index: true,
+            element: <LeningWrapper />
+          },
+        ],
       },
       {
         path: 'admin/inventaris',
-        element: <Inventaris />
+        children: [
+          {
+            index: true,
+            element: <Inventaris />
+          },
+          {
+            path: ':id',
+            element: <ItemsDetails />
+          }
+        ],
       },
       {
         path: '*',
