@@ -9,7 +9,7 @@ export const ITEMS = [
         isOctopus: undefined,
     },
     {
-        id: 1,
+        id: 2,
         type: "Jacket",
         maat: "xl",
         liter: undefined,
@@ -19,7 +19,7 @@ export const ITEMS = [
     },
 
     {
-        id: 1,
+        id: 3,
         type: "Jacket",
         maat: "xl",
         liter: undefined,
