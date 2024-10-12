@@ -5,6 +5,7 @@ import Router from '@koa/router';
 import * as LeningService from './service/leningen';
 import * as ItemService from './service/items';
 import * as ActiviteitService from './service/activiteiten';
+import * as UserService from './service/users';
 
 const app = new Koa();
 
@@ -14,7 +15,10 @@ const router = new Router();
 
 // algemeen
 router.get('/api/users', async (ctx) => {
-  ctx.body = '[{"name": "John Doe"}]';
+  ctx.body = UserService.getAll();
+});
+router.get('/api/users/:id', async (ctx) => {
+  ctx.body = UserService.getById(Number(ctx.params.id));
 });
 
 // lengingen
@@ -33,7 +37,6 @@ router.get('/api/items', async (ctx) => {
     items: ItemService.getAll(),
   }
 });
-
 router.get('/api/items/:id', async (ctx) => {
   ctx.body = ItemService.getById(Number(ctx.params.id));
 });
@@ -44,7 +47,6 @@ router.get('/api/activiteiten', async (ctx) => {
     items: ActiviteitService.getAll(),
   }
 });
-
 router.get('/api/activiteiten/:id', async (ctx) => {
   ctx.body = ActiviteitService.getById(Number(ctx.params.id));
 });
