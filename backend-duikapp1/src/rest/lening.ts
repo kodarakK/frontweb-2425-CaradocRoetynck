@@ -1,0 +1,38 @@
+import Router from '@koa/router';
+import * as leningService from '../service/leningen';
+import type { Context } from 'koa';
+
+const getAllLeningen = async (ctx: Context) => {
+  ctx.body = {
+    items: leningService.getAll(),
+  };
+};
+
+const getLeningById = async (ctx: Context) => {
+    ctx.body = {
+        items: leningService.getById(Number(ctx.params.id)),
+    }
+}
+
+const createLening = async (ctx: Context) => {
+    const newLening = leningService.create(
+    {
+      ...ctx.request.body,
+      id: Number(ctx.request.body.id),
+      idItem: Number(ctx.request.body.idItem),
+      idUser: Number(ctx.request.body.idUser),
+      vanDate: new Date(ctx.request.body.vanDate),
+      totDate: new Date(ctx.request.body.totDate),
+    });
+  ctx.body = newLening;
+}
+
+export default (parent: Router) => {
+    const router = new Router({prefix: '/leningen'});
+
+    router.get('/', getAllLeningen);
+    router.get('/:id', getLeningById);
+    router.post('/', createLening);
+
+    parent.use(router.routes()).use(router.allowedMethods());
+}

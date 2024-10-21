@@ -1,39 +1,34 @@
-import {useParams} from 'react-router-dom';
-import { ITEMS } from '../../data/mockdata';
+import Fles from '../../components/items/fles';
+import Item from '../../components/items/item';
+import Jacket from '../../components/items/jacket';
+import Ontspanner from '../../components/items/ontspanner';
 
-const ItemsDetail = () => {
-  const {id} = useParams();
-
-  const idAsNumber = Number(id);
-
-  const item = ITEMS.find((i) => i.id === idAsNumber);
-
-  // if (!item) {
-  //   return <h2>Item {id} not found!</h2>;
-  // }
-
-  switch (item.type.toLowerCase()) {
+const ItemsDetail = ({ id, type, maat, liter, druk, isNitrox, isJeugd, isOctopus, onDelete }) => {
+  switch (type.toLowerCase()) {
     case 'jacket': {
       return (
-        <>
-        <h3>{item.type}</h3>
-        <p>{item.maat}</p>
-        <p>{item.isJeugd?'jeugd':'volwassen'}</p>
-        </>
+        <Jacket {...{maat, isJeugd}} />
       )
     }
 
     case 'fles': {
       return (
-        <>
-        <h3>{item.type}</h3>
-          <p>aantal liter: {item.liter}l</p>
-        <p>{item.isJeugd?'jeugd':'volwassen'} fles</p>
-        </>
+        <Fles {...{ liter, druk, isNitrox, isJeugd}} />
       )
     }
 
-  } 
+    case 'ontspanner': {
+      return (
+        <Ontspanner {...{druk, id, isJeugd, isNitrox, isOctopus}} />
+      )
+    }
+
+    default: {
+      return <Item {...{id, type, maat, liter, druk, isNitrox, isJeugd, isOctopus}} />
+    }
+
+
+  }
 
 };
 

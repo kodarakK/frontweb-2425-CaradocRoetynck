@@ -1,6 +1,5 @@
-// src/pages/Layout.jsx
 import { Outlet,ScrollRestoration } from 'react-router-dom';
-import Navbar from './Navbar';
+import Navbar from './navbar';
 
 export default function Layout() {
   return (

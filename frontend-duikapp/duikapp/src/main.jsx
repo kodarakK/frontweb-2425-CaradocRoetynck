@@ -7,7 +7,7 @@ import NotFound from './pages/notfound';
 import Home from './pages/home/home';
 import Inventaris from './pages/admin/inventaris';
 import ActiviteitenWrapper from './pages/activiteiten/activiteiten';
-import LeningWrapper from './pages/leningen/LeningWrapper';
+import LeningWrapper from './pages/leningen/leningwrapper';
 import ItemsList from './pages/items/itemslist';
 import Item from './components/items/item';
 import ItemsDetails from './pages/items/itemsdetail';
@@ -34,6 +34,10 @@ const router = createBrowserRouter([
           {
             index: true,
             element: <LeningWrapper />
+          },
+          {
+            path: ':id',
+            element: null
           },
         ],
       },

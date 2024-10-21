@@ -1,23 +1,39 @@
-import { useState } from 'react';
-import { ITEMS } from '../../data/mockdata';
-import Item from '../../components/items/item';
+// import { useState } from 'react';
+// import { ITEMS } from '../../data/mockdata';
+import { getAll, deleteById } from '../../api';
+import useSWR from 'swr';
+import useSWRMutation from 'swr/mutation';
+import ItemsDetail from './itemsdetail';
+import AsyncData from '../../components/AsyncData';
+import './items.css';
 
 const ItemsList = () => {
-  const [items, setItems] = useState(ITEMS);
+  // const [items, setItems] = useState(ITEMS);
+  const {
+    data: items = [],
+    isLoading,
+    error,
+  } = useSWR('items', getAll);
 
-  const handleDelete = (id) => {
-    setItems(items.filter((item) => item.id !== id));
-  };
+  const {
+    trigger: deleteItem,
+    error: deleteError,
+  } = useSWRMutation('items', deleteById)
 
   return (
-    <div>
-      {items.sort((a, b) => a.date - b.date).map((item) => (
-        <div key={item.id}>
-          <Item
+    <div className='container'>
+      {items.sort((a, b) => a.type.localeCompare(b.type) || a.id - b.id).map((item) => (
+        <AsyncData loading={isLoading} error={error || deleteError}>
+          {
+            error?null:<div key={item.id}>
+          <ItemsDetail
             {...item}
-            onDelete={handleDelete}
+            onDelete={deleteItem}
           />
         </div>
+          }
+        </AsyncData>
+        
       ))}
     </div>
   );

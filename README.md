@@ -18,6 +18,8 @@ Ik verwacht dat volgende software reeds geïnstalleerd is:
 
 ## Opstarten
 
+maak een `.env` bestand aan 
+
 Je moet eerste `yarn install` uitvoeren voor de dependencies te installeren. Dan `yarn dev` om de applicatie te starten.
 
 ## Testen

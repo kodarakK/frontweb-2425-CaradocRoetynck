@@ -4,6 +4,7 @@ export const ITEMS = [
         type: "Jacket",
         maat: "xl",
         liter: undefined,
+        druk: undefined,
         isNitrox: undefined,
         isJeugd: false,
         isOctopus: undefined,
@@ -13,6 +14,7 @@ export const ITEMS = [
         type: "Jacket",
         maat: "xl",
         liter: undefined,
+        druk: 200,
         isNitrox: undefined,
         isJeugd: false,
         isOctopus: undefined,
@@ -23,6 +25,7 @@ export const ITEMS = [
         type: "Jacket",
         maat: "xl",
         liter: undefined,
+        druk: undefined,
         isNitrox: undefined,
         isJeugd: false,
         isOctopus: undefined,
@@ -32,21 +35,106 @@ export const ITEMS = [
         id: 4,
         type: "Fles",
         maat: undefined,
-        liter: undefined,
-        isNitrox: undefined,
+        liter: 12,
+        druk: 200,
+        isNitrox: false,
         isJeugd: false,
         isOctopus: undefined,
     },
+    {
+        id: 7,
+        type: "Fles",
+        maat: undefined,
+        liter: 12,
+        druk: 200,
+        isNitrox: true,
+        isJeugd: false,
+        isOctopus: undefined,
+    },
+    {
+        id: 5,
+        type: "Fles",
+        maat: undefined,
+        liter: 7,
+        druk: 200,
+        isNitrox: false,
+        isJeugd: true,
+        isOctopus: undefined,
+    },
 
+
+    {
+        id: 6,
+        type: "Fles",
+        maat: undefined,
+        liter: 5,
+        druk: 200,
+        isNitrox: false,
+        isJeugd: true,
+        isOctopus: undefined,
+    },
+
+    {
+        id: 8,
+        type: "Ontspanner",
+        maat: undefined,
+        liter: undefined,
+        druk: 200,
+        isNitrox: false,
+        isJeugd: true,
+        isOctopus: false,
+    },
+
+{
+        id: 9,
+        type: "Ontspanner",
+        maat: undefined,
+        liter: undefined,
+        druk: 300,
+        isNitrox: false,
+        isJeugd: false,
+        isOctopus: false,
+    },
 
 ];
 
 export const LENINGEN = [
     {
-        idItem: 1,
-        idUser: 1,
+        id: 1,
         vanDate: "2021-05-08T00:00:00.000Z",
         totDate: "2021-06-08T00:00:00.000Z",
+        user: {
+            voornaam: "mock",
+            achternaam: "data",
+            id: 1,
+        },
+        item: {
+            id: 4,
+            type: "Fles",
+            maat: undefined,
+            liter: 12,
+            isNitrox: true,
+            isJeugd: false,
+            isOctopus: undefined,
+        },
+    },
+    {
+        id: 2,
+        vanDate: "2021-05-08T00:00:00.000Z",
+        user: {
+            voornaam: "mock",
+            achternaam: "data",
+            id: 1,
+        },
+        item: {
+            id: 3,
+            type: "Jacket",
+            maat: "xl",
+            liter: undefined,
+            isNitrox: undefined,
+            isJeugd: false,
+            isOctopus: undefined,
+        },
     },
 ];
 
@@ -117,12 +205,93 @@ export const ACTIVITEITEN = [
 
 ];
 
+export const INSCHRIJVINGEN = [
+    {
+        id: 1,
+        inschrijvingsDatum: "2021-05-08T00:00:00.000Z",
+        activiteit: {
+            naam: "Duik",
+            beschrijving: "Duik in de Oosterschelde",
+            datum: "2021-05-08T00:00:00.000Z",
+            plaats: "Oosterschelde",
+            isJeugd: true,
+            id: 1,
+        },
+        user: {
+            voornaam: "mock",
+            achternaam: "data",
+        },
+    },
+    {
+        id: 2,
+        idActiviteit: 2,
+        idUser: 2,
+        inschrijvingsDatum: "2021-05-08T00:00:00.000Z",
+    },
+    {
+        id: 3,
+        idActiviteit: 3,
+        idUser: 1,
+        inschrijvingsDatum: "2021-05-08T00:00:00.000Z",
+    },
+    {
+        id: 4,
+        idActiviteit: 4,
+        idUser: 2,
+        inschrijvingsDatum: "2021-05-08T00:00:00.000Z",
+    },
+    {
+        id: 5,
+        idActiviteit: 5,
+        idUser: 1,
+        inschrijvingsDatum: "2021-05-08T00:00:00.000Z",
+    },
+    {
+        id: 6,
+        idActiviteit: 6,
+        idUser: 2,
+        inschrijvingsDatum: "2021-05-08T00:00:00.000Z",
+    },
+    {
+        id: 7,
+        idActiviteit: 7,
+        idUser: 1,
+        inschrijvingsDatum: "2021-05-08T00:00:00.000Z",
+    },
+    {
+        id: 8,
+        idActiviteit: 1,
+        idUser: 2,
+        inschrijvingsDatum: "2021-05-08T00:00:00.000Z",
+    },
+    {
+        id: 9,
+        idActiviteit: 2,
+        idUser: 1,
+        inschrijvingsDatum: "2021-05-08T00:00:00.000Z",
+    },
+    {
+        id: 10,
+        idActiviteit: 3,
+        idUser: 2,
+        inschrijvingsDatum: "2021-05-08T00:00:00.000Z",
+    },
+    {
+        id: 11,
+        idActiviteit: 4,
+        idUser: 1,
+        inschrijvingsDatum: "2021-05-08T00:00:00.000Z",
+    },
+
+];
+
 export const USERS = [
     {
         id: 1,
         voornaam: "mock",
         achternaam: "data",
         email: "mock@data.be",
+        password: "password",
         geboortedatum: "2021-05-08T00:00:00.000Z",
     },
     {
@@ -130,6 +299,7 @@ export const USERS = [
         voornaam: "data",
         achternaam: "mock",
         email: "data@mock.be",
+        password: "password",
         geboortedatum: "2021-05-08T00:00:00.000Z",
     },
 ];
