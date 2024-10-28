@@ -41,11 +41,11 @@ const rootLogger: winston.Logger = winston.createLogger({
   transports:
     NODE_ENV === 'testing'
       ? [
-          new winston.transports.File({
-            filename: 'test.log',
-            silent: LOG_DISABLED,
-          }),
-        ]
+        new winston.transports.File({
+          filename: 'test.log',
+          silent: LOG_DISABLED,
+        }),
+      ]
       : [new winston.transports.Console({ silent: LOG_DISABLED })],
 });
 

@@ -9,30 +9,30 @@ const getAllInschrijvingen = async (ctx: Context) => {
 };
 
 const getInsById = async (ctx: Context) => {
-    ctx.body = {
-        items: inschrijvingService.getById(Number(ctx.params.id)),
-    }
-}
+  ctx.body = {
+    items: inschrijvingService.getById(Number(ctx.params.id)),
+  };
+};
 
 const createInschrijving = async (ctx: Context) => {
-    const newItem = inschrijvingService.create(
-        {
-            ...ctx.request.body,
-            id: Number(ctx.request.body.id),
-            idUser: Number(ctx.request.body.idUser),
-            idInschrijving: Number(ctx.request.body.idInschrijving),
-            inschrijvingsDatum: new Date(ctx.request.body.inschrijvingsDatum),
-        },
-    );
-    ctx.body = newItem;
-}
+  const newItem = inschrijvingService.create(
+    {
+      ...ctx.request.body,
+      id: Number(ctx.request.body.id),
+      idUser: Number(ctx.request.body.idUser),
+      idInschrijving: Number(ctx.request.body.idInschrijving),
+      inschrijvingsDatum: new Date(ctx.request.body.inschrijvingsDatum),
+    },
+  );
+  ctx.body = newItem;
+};
 
 export default (parent: Router) => {
-    const router = new Router({prefix: '/inschrijvingen'});
+  const router = new Router({prefix: '/inschrijvingen'});
 
-    router.get('/', getAllInschrijvingen);
-    router.get('/:id', getInsById);
-    router.post('/', createInschrijving);
+  router.get('/', getAllInschrijvingen);
+  router.get('/:id', getInsById);
+  router.post('/', createInschrijving);
 
-    parent.use(router.routes()).use(router.allowedMethods());
-}
+  parent.use(router.routes()).use(router.allowedMethods());
+};

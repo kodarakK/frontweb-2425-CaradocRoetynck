@@ -5,7 +5,7 @@ export const getAll = () => {
 };
 
 export const getById = (id: number) => {
-    return ITEMS.filter((item) => item.id === id)[0];
+  return ITEMS.filter((item) => item.id === id)[0];
 };
 
 export const create = ({id, type, maat, liter,druk, isNitrox, isJeugd, isOctopus}: any) => {
@@ -28,7 +28,7 @@ export const create = ({id, type, maat, liter,druk, isNitrox, isJeugd, isOctopus
   };
   ITEMS.push(newItem);
   return newItem;
-}
+};
 
 export const updateById = (id: number, {type, maat, liter,druk, isNitrox, isJeugd, isOctopus}: any) => {
   const item = ITEMS.find((item) => item.id === id);
@@ -46,12 +46,12 @@ export const updateById = (id: number, {type, maat, liter,druk, isNitrox, isJeug
     isNitrox: isNitrox,
     isJeugd: isJeugd,
     isOctopus: isOctopus,
-  }
+  };
 
   ITEMS[index] = updatedItem;
 
   return updatedItem;
-}
+};
 
 export const deleteById = (id: number) => {
   const item = ITEMS.find((item) => item.id === id);
@@ -61,4 +61,4 @@ export const deleteById = (id: number) => {
 
   const index = ITEMS.findIndex((i) => i.id === id);
   ITEMS.splice(index, 1);
-}
+};

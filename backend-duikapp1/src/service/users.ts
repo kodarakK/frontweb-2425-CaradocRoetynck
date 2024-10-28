@@ -1,11 +1,11 @@
 import {USERS} from '../data/mock_data';
 
 export const getAll = () => {
-    return USERS;
+  return USERS;
 };
 
 export const getById = (id: number) => {
-    return USERS.filter((user) => user.id === id)[0];
+  return USERS.filter((user) => user.id === id)[0];
 };
 
 export const create = ({id, password, voornaam, achternaam, email, geboortedatum}: any) => {
@@ -18,15 +18,15 @@ export const create = ({id, password, voornaam, achternaam, email, geboortedatum
 
   const newUser= {
     id: maxId + 1,
-      voornaam,
-      achternaam,
-      email,
-      password,
-      geboortedatum,
+    voornaam,
+    achternaam,
+    email,
+    password,
+    geboortedatum,
   };
   USERS.push(newUser);
   return newUser;
-}
+};
 
 export const updateById = (id: number, {voornaam, achternaam, email, password, geboortedatum}: any) => {
   const user = USERS.find((user) => user.id === id);
@@ -42,7 +42,7 @@ export const updateById = (id: number, {voornaam, achternaam, email, password, g
     email,
     password,
     geboortedatum,
-  }
+  };
 
   USERS[index] = updatedUser;
 

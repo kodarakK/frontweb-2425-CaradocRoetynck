@@ -9,13 +9,13 @@ const getAllUsers = async (ctx: Context) => {
 };
 
 const getUserById = async (ctx: Context) => {
-    ctx.body = {
-        items: userService.getById(Number(ctx.params.id)),
-    }
-}
+  ctx.body = {
+    items: userService.getById(Number(ctx.params.id)),
+  };
+};
 
 const createUser = async (ctx: Context) => {
-    const newUser = userService.create(
+  const newUser = userService.create(
     {
       ...ctx.request.body,
       id: Number(ctx.request.body.id),
@@ -28,11 +28,11 @@ const createUser = async (ctx: Context) => {
 };
 
 export default (parent: Router) => {
-    const router = new Router({prefix: '/users'});
+  const router = new Router({prefix: '/users'});
 
-    router.get('/', getAllUsers);
-    router.get('/:id', getUserById);
-    router.post('/', createUser);
+  router.get('/', getAllUsers);
+  router.get('/:id', getUserById);
+  router.post('/', createUser);
 
-    parent.use(router.routes()).use(router.allowedMethods());
-}
+  parent.use(router.routes()).use(router.allowedMethods());
+};

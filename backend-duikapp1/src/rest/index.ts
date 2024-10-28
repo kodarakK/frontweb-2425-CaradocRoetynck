@@ -8,15 +8,14 @@ import installHealthRouter from './health';
 import installInschrijvingRouter from './inschrijving';
 
 export default (app: Application) => {
-    const router = new Router({prefix:'/api'});
+  const router = new Router({prefix:'/api'});
 
-    installUserRouter(router);
-    installItemRouter(router);
-    installLeningRouter(router);
-    installActiviteitRouter(router);
-    installHealthRouter(router);
-    installInschrijvingRouter(router);
+  installUserRouter(router);
+  installItemRouter(router);
+  installLeningRouter(router);
+  installActiviteitRouter(router);
+  installHealthRouter(router);
+  installInschrijvingRouter(router);
 
-
-    app.use(router.routes()).use(router.allowedMethods());
-}
+  app.use(router.routes()).use(router.allowedMethods());
+};

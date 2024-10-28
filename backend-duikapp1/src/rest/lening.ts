@@ -9,13 +9,13 @@ const getAllLeningen = async (ctx: Context) => {
 };
 
 const getLeningById = async (ctx: Context) => {
-    ctx.body = {
-        items: leningService.getById(Number(ctx.params.id)),
-    }
-}
+  ctx.body = {
+    items: leningService.getById(Number(ctx.params.id)),
+  };
+};
 
 const createLening = async (ctx: Context) => {
-    const newLening = leningService.create(
+  const newLening = leningService.create(
     {
       ...ctx.request.body,
       id: Number(ctx.request.body.id),
@@ -25,14 +25,14 @@ const createLening = async (ctx: Context) => {
       totDate: new Date(ctx.request.body.totDate),
     });
   ctx.body = newLening;
-}
+};
 
 export default (parent: Router) => {
-    const router = new Router({prefix: '/leningen'});
+  const router = new Router({prefix: '/leningen'});
 
-    router.get('/', getAllLeningen);
-    router.get('/:id', getLeningById);
-    router.post('/', createLening);
+  router.get('/', getAllLeningen);
+  router.get('/:id', getLeningById);
+  router.post('/', createLening);
 
-    parent.use(router.routes()).use(router.allowedMethods());
-}
+  parent.use(router.routes()).use(router.allowedMethods());
+};

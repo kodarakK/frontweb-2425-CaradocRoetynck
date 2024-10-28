@@ -9,16 +9,16 @@ const getAllActiviteiten = async (ctx: Context) => {
 };
 
 const getActiviteitById = async (ctx: Context) => {
-    ctx.body = {
-        items: activiteitService.getById(Number(ctx.params.id)),
-    }
-}
+  ctx.body = {
+    items: activiteitService.getById(Number(ctx.params.id)),
+  };
+};
 
 export default (parent: Router) => {
-    const router = new Router({prefix: '/activiteiten'});
+  const router = new Router({prefix: '/activiteiten'});
 
-    router.get('/', getAllActiviteiten);
-    router.get('/:id', getActiviteitById);
+  router.get('/', getAllActiviteiten);
+  router.get('/:id', getActiviteitById);
 
-    parent.use(router.routes()).use(router.allowedMethods());
-}
+  parent.use(router.routes()).use(router.allowedMethods());
+};
