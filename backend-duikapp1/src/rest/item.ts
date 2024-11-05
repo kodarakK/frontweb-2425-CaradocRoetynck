@@ -4,13 +4,13 @@ import type { Context } from 'koa';
 
 const getAllItems = async (ctx: Context) => {
   ctx.body = {
-    items: itemService.getAll(),
+    items: await itemService.getAll(),
   };
 };
 
 const getItemById = async (ctx: Context) => {
   ctx.body = {
-    items: itemService.getById(Number(ctx.params.id)),
+    items: await itemService.getById(Number(ctx.params.id)),
   };
 };
 
@@ -43,7 +43,7 @@ const updateItem = async (ctx: Context) => {
 };
 
 export default (parent: Router) => {
-  const router = new Router({prefix: '/items'});
+  const router = new Router({ prefix: '/items' });
 
   router.get('/', getAllItems);
   router.get('/:id', getItemById);

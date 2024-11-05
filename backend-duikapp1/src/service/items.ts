@@ -1,14 +1,21 @@
 import { ITEMS } from '../data/mock_data';
+import { getLogger } from '../core/logging.js';
+import { Item, User } from '../data/index.js';
 
-export const getAll = () => {
-  return ITEMS;
+export const getAll = async () => {
+  return await Item.findAll();
 };
 
-export const getById = (id: number) => {
-  return ITEMS.filter((item) => item.id === id)[0];
+export const getById = async (id: number) => {
+  return await Item.findOne(
+    {
+      where: {
+        id: id,
+      },
+    });
 };
 
-export const create = ({id, type, maat, liter,druk, isNitrox, isJeugd, isOctopus}: any) => {
+export const create = ({ id, type, maat, liter, druk, isNitrox, isJeugd, isOctopus }: any) => {
   const existingItem = ITEMS.find((item) => item.id === id);
 
   if (existingItem)
@@ -30,27 +37,40 @@ export const create = ({id, type, maat, liter,druk, isNitrox, isJeugd, isOctopus
   return newItem;
 };
 
-export const updateById = (id: number, {type, maat, liter,druk, isNitrox, isJeugd, isOctopus}: any) => {
-  const item = ITEMS.find((item) => item.id === id);
+export const updateById = async (id: number, { type, maat, liter, druk, isNitrox, isJeugd, isOctopus }: any) => {
+  try {
+    const item = await Item.findOne({
+      where: {
+        id: id,
+      },
+    });
 
-  if (!item)
+    if (!item) {
+      throw new Error('Item not found');
+    }
+
+    const updatedItem = {
+      id: id || item.dataValues.id,
+      type: type || item.dataValues.type,
+      maat: maat || item.dataValues.maat,
+      liter: liter || item.dataValues.liter,
+      druk: druk || item.dataValues.druk,
+      isNitrox: isNitrox || item.dataValues.isNitrox,
+      isJeugd: isJeugd || item.dataValues.isJeugd,
+      isOctopus: isOctopus || item.dataValues.isOctopus,
+    };
+
+    await Item.update(updatedItem, {
+      where: {
+        id: id,
+      },
+    }).then((data) => console.log(data));
+
+    return updatedItem;
+  } catch (error) {
+    getLogger().error(error);
     throw new Error('Item not found');
-
-  const index = ITEMS.findIndex((i) => i.id === id);
-  const updatedItem = {
-    id: id,
-    type: type,
-    maat: maat,
-    liter: liter,
-    druk: druk,
-    isNitrox: isNitrox,
-    isJeugd: isJeugd,
-    isOctopus: isOctopus,
-  };
-
-  ITEMS[index] = updatedItem;
-
-  return updatedItem;
+  }
 };
 
 export const deleteById = (id: number) => {

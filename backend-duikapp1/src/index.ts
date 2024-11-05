@@ -4,7 +4,7 @@ import bodyParser from 'koa-bodyparser';
 import config from 'config';
 import koaCors from '@koa/cors';
 import installRest from './rest';
-import { ConnectToDB, makeTables } from './data';
+import { ConnectToDB, startDB} from './data';
 
 const CORS_ORIGINS = config.get<string[]>('cors.origins');
 const CORS_MAX_AGE = config.get<number>('cors.maxAge');
@@ -29,8 +29,7 @@ async function main(): Promise<void> {
   app.use(bodyParser());
 
   ConnectToDB();
-  // installs tables if they don't exist else do nothing
-  makeTables();
+  startDB();
   installRest(app);
 
   app.listen(9000, () => {

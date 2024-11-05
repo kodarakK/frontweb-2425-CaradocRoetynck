@@ -1,4 +1,5 @@
 import {USERS} from '../data/mock_data';
+import { seq } from '../data';
 
 export const getAll = () => {
   return USERS;
