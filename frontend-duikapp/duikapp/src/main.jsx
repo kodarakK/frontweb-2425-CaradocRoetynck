@@ -11,6 +11,7 @@ import LeningWrapper from './pages/leningen/leningwrapper';
 import ItemsList from './pages/items/itemslist';
 import Item from './components/items/item';
 import ItemsDetails from './pages/items/itemsdetail';
+import AddOrEditItem from './pages/items/AddOrEditItem.jsx';
 
 const router = createBrowserRouter([
   {
@@ -51,6 +52,14 @@ const router = createBrowserRouter([
           {
             path: ':id',
             element: <ItemsDetails />
+          },
+          {
+            path: 'add',
+            element: <AddOrEditItem />
+          },
+          {
+            path: 'edit/:id',
+            element: <AddOrEditItem />
           }
         ],
       },

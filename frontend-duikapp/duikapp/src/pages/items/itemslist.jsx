@@ -6,6 +6,7 @@ import useSWRMutation from 'swr/mutation';
 import ItemsDetail from './itemsdetail';
 import AsyncData from '../../components/AsyncData';
 import './items.css';
+import { Link } from 'react-router-dom';
 
 const ItemsList = () => {
   // const [items, setItems] = useState(ITEMS);
@@ -35,6 +36,9 @@ const ItemsList = () => {
         </AsyncData>
         
       ))}
+      <div>
+        <Link to='items/add' className='btn btn-primary'>Add Item</Link>
+      </div>
     </div>
   );
 };

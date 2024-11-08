@@ -160,20 +160,20 @@ export const Inschrijving = seq.define('inschrijving', {
     allowNull: false,
   },
 });
-async function makeTables() {
-  try {
-    // await User.sync();
-    // await Item.sync();
-    // await Lening.sync();
-    // await Activiteit.sync();
-    // await Inschrijving.sync();
-    seq.sync({ force: true, alter: true });
-    getLogger().info('all tables synced');
-  } catch (error) {
-    getLogger().error(error);
-  }
+// async function makeTables() {
+//   try {
+//     // await User.sync();
+//     // await Item.sync();
+//     // await Lening.sync();
+//     // await Activiteit.sync();
+//     // await Inschrijving.sync();
+//     seq.sync({ force: true, alter: true });
+//     getLogger().info('all tables synced');
+//   } catch (error) {
+//     getLogger().error(error);
+//   }
 
-}
+// }
 async function seed() {
   seq.sync({ alter: true }).then(() => {
     getLogger().info('Seeding database');

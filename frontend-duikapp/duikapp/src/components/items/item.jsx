@@ -5,12 +5,12 @@ const Item = ({ id, type, maat, liter, druk, isNitrox, isJeugd, isOctopus }) => 
     return (
         <div>
             <h2>{type}</h2>
-            <p>Maat: {maat}</p>
-            <p>Liter: {liter}</p>
-            <p>druk: {druk}</p>
-            <p>Nitrox: {isNitrox}</p>
-            <p>Jeugd: {isJeugd}</p>
-            <p>Octopus: {isOctopus}</p>
+            {maat ? <p>Maat: {maat}</p> : null}
+            {liter ? <p>Liter: {liter}</p> : null}
+            {druk ? <p>druk: {druk}</p> : null}
+            {isNitrox ? <p>Nitrox: {isNitrox}</p> : null}
+            <p>Jeugd: {isJeugd?'ja':'nee'}</p>
+            {isOctopus ? <p>Octopus: {isOctopus}</p> : null}
         </div>
     );
 };
