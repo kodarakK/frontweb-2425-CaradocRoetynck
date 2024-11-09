@@ -1,17 +1,27 @@
-import { LENINGEN, ITEMS, USERS } from '../data/mock_data';
+import { prisma } from '../data';
+// import { LENINGEN, ITEMS, USERS } from '../data/mock_data';
+import type { Activiteit } from '../types/activiteit';
 
-export const getAll = () => {
-  return LENINGEN;
+export const getAll = async (): Promise<Activiteit[]> => {
+  return await prisma.activiteit.findMany();
 };
 
-export const getById = (id: number) => {
-  return LENINGEN.filter((lening) => lening.id === id)[0];
+export const getById = async (id: number): Promise<Activiteit> => {
+  const activiteit = await prisma.activiteit.findUnique({
+    where: {
+      id: id,
+    },
+  });
+  if (!activiteit) {
+    throw new Error('Activiteit not found');
+  }
+  return activiteit;
 };
 
-export const create = ({id, idItem , idUser, vanDate, totDate}: any) => {
-  const existingItem = ITEMS.find((item) => item.id === idItem);
-  const existingUser = USERS.find((user) => user.id === idUser);
-  const existingLening = LENINGEN.find((len) => len.id === id);
+export const create = async ({ id, idItem, idUser, vanDate, totDate }: any) => {
+  const existingItem = await prisma.item.findUnique({ where: { id: idItem } });
+  const existingUser = await prisma.user.findUnique({ where: { id: idUser } });
+  const existingLening = await prisma.ontlening.findUnique({ where: { id: id } });
 
   if (existingLening)
     throw new Error('Lening exists');
@@ -24,53 +34,67 @@ export const create = ({id, idItem , idUser, vanDate, totDate}: any) => {
     throw new Error('User not found');
   }
 
-  const maxId = Math.max(...LENINGEN.map((lening) => lening.id));
+  return await prisma.ontlening.create({
+    data: {
+      User: {
+        connect: {
+          id: idUser,
+        },
+      },
+      Item: {
+        connect: {
+          id: idItem,
+        },
+      },
+      startDate: vanDate,
+      endDate: totDate,
+    },
+  });
 
-  const newLening = {
-    id: maxId + 1,
-    idItem,
-    idUser,
-    vanDate: vanDate.toISOString(),
-    totDate: totDate.toISOString(),
-  };
-  LENINGEN.push(newLening);
-  return newLening;
 };
 
-export const updateById = (id: number, {user, item, vanDate, totDate}: any) => {
-  const lening = LENINGEN.find((lening) => lening.id === id);
-
-  if (!lening)
-    throw new Error('Lening not found');
-
-  const index = LENINGEN.findIndex((i) => i.id === id);
-  const updatedLening = {
-    id: id,
-    user: user,
-    item: item,
-    vanDate: vanDate,
-    totDate: totDate,
-  };
-
-  LENINGEN[index] = updatedLening;
-
-  return updatedLening;
+export const updateById = async (id: number, { user, item, vanDate, totDate }: any) => {
+  return await prisma.ontlening.update({
+    where: {
+      id,
+    },
+    data: {
+      User: {
+        connect: {
+          id: user,
+        },
+      },
+      Item: {
+        connect: {
+          id: item,
+        },
+      },
+      startDate: vanDate,
+      endDate: totDate,
+    },
+  });
 };
 
 export const deleteById = (id: number) => {
-  const lening = LENINGEN.find((lening) => lening.id === id);
-
-  if (!lening)
-    throw new Error('Lening not found');
-
-  const index = LENINGEN.findIndex((i) => i.id === id);
-  LENINGEN.splice(index, 1);
+  return prisma.ontlening.delete({
+    where: {
+      id,
+    },
+  });
 };
 
-export const getByUser = (id: number) => {
-  return LENINGEN.filter((lening) => lening.user.id === id);
+export const getByUser = async (id: number) => {
+  return await prisma.ontlening.findMany({
+    where: {
+      userId: id,
+    },
+  });
 };
 
 export const getByItem = (id: number) => {
-  return LENINGEN.filter((lening) => lening.item.id === id);
+  return prisma.ontlening.findMany({
+    where: {
+      itemId: id,
+    },
+  });
 };

@@ -1,54 +1,63 @@
-import { INSCHRIJVINGEN } from '../data/mock_data';
+import { prisma } from '../data';
+import type { InschrijvingCreateInput, InschrijvingUpdateInput } from '../types/inschrijving.js';
 
-export const getAll = () => {
-  return INSCHRIJVINGEN;
+export const getAll = async () => {
+  return await prisma.inschrijving.findMany();
 };
 
-export const getById = (id: number) => {
-  return INSCHRIJVINGEN.filter((inschrijving) => inschrijving.id === id)[0];
+export const getById = async (id: number) => {
+  return await prisma.inschrijving.findUnique(
+    {
+      where: {
+        id: id,
+      },
+    });
 };
 
-export const create = ({id, idActiviteit, idUser, inschrijvingsDatum}: any) => {
-  const existingInschrijving = INSCHRIJVINGEN.find((ins) => ins.id === id);
+export const create = async ({ idActiviteit, idUser, inschrijvingsDatum }: any): Promise<InschrijvingCreateInput> => {
+  return await prisma.inschrijving.create({
+    data: {
+      datum: inschrijvingsDatum,
+      User: {
+        connect: {
+          id: idUser,
+        },
+      },
+      Activiteit: {
+        connect: {
+          id: idActiviteit,
+        },
+      },
+    },
+  });
+};
 
-  if (existingInschrijving)
-    throw new Error('Inschrijving exists');
-
-  const maxId = Math.max(...INSCHRIJVINGEN.map((ins) => ins.id));
-
-  const newIns = {
-    id: maxId + 1,
-    idActiviteit,
-    idUser,
-    inschrijvingsDatum,
+export const updateById =
+  async (id: number, { activiteit, user, inschrijvingsDatum }: any): Promise<InschrijvingUpdateInput> => {
+    return await prisma.inschrijving.update({
+      where: {
+        id,
+      },
+      data: {
+        datum: inschrijvingsDatum,
+        User: {
+          connect: {
+            id: user,
+          },
+        },
+        Activiteit: {
+          connect: {
+            id: activiteit,
+          },
+        },
+      },
+    });
   };
-  INSCHRIJVINGEN.push(newIns);
-  return newIns;
-};
 
-export const updateById = (id: number, {activiteit, user, inschrijvingsDatum}: any) => {
-  const inschrijving = INSCHRIJVINGEN.find((inschrijving) => inschrijving.id === id);
-
-  if (!inschrijving)
-    throw new Error('Inschrijving not found');
-
-  const index = INSCHRIJVINGEN.findIndex((i) => i.id === id);
-  const updatedIns = {
-    id: id,
-    activiteit: activiteit,
-    user: user,
-    inschrijvingsDatum: inschrijvingsDatum,
-  };
-
-  INSCHRIJVINGEN[index] = updatedIns;
-
-  return updatedIns;
-};
-
-export const deleteById = (id: number) => {
-  const inschrijving = INSCHRIJVINGEN.find((inschrijving) => inschrijving.id === id);
-
-  if (!inschrijving)
-    throw new Error('Inschrijving not found');
-  INSCHRIJVINGEN.splice(INSCHRIJVINGEN.indexOf(inschrijving), 1);
+export const deleteById = async (id: number): Promise<void> => {
+  await prisma.inschrijving.delete({
+    where: {
+      id,
+    },
+  });
 };

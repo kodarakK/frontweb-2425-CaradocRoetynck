@@ -4,14 +4,15 @@ import bodyParser from 'koa-bodyparser';
 import config from 'config';
 import koaCors from '@koa/cors';
 import installRest from './rest';
-import { ConnectToDB, startDB} from './data';
+import { initializeData } from './data/index';
+import type { DuikAppContext, DuikAppState } from './types/koa';
 
 const CORS_ORIGINS = config.get<string[]>('cors.origins');
 const CORS_MAX_AGE = config.get<number>('cors.maxAge');
 
 async function main(): Promise<void> {
 
-  const app = new Koa();
+  const app = new Koa<DuikAppState, DuikAppContext>();
 
   app.use(
     koaCors({
@@ -28,8 +29,8 @@ async function main(): Promise<void> {
 
   app.use(bodyParser());
 
-  ConnectToDB();
-  startDB();
+  await initializeData();
+
   installRest(app);
 
   app.listen(9000, () => {

@@ -1,0 +1,82 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int    @id @default(autoincrement()) @db.UnsignedInt
+  email     String @unique
+  firstName String @db.VarChar(255)
+  lastName  String @db.VarChar(255)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  Ontleningen    Ontlening[]
+  Inschrijvingen Inschrijving[]
+
+  @@map("users")
+}
+
+model Ontlening {
+  id        Int      @id @default(autoincrement()) @db.UnsignedInt
+  userId    Int      @db.UnsignedInt
+  itemId    Int      @db.UnsignedInt
+  startDate DateTime
+  endDate   DateTime
+
+  User User @relation(fields: [userId], references: [id])
+  Item Item @relation(fields: [itemId], references: [id])
+
+  @@map("ontleningen")
+}
+
+model Item {
+  id        Int     @id @default(autoincrement()) @db.UnsignedInt
+  type      String  @db.VarChar(255)
+  liter     Int     @db.UnsignedInt
+  druk      Int     @db.UnsignedInt
+  maat      String  @db.VarChar(255)
+  isJeugd   Boolean @default(false)
+  isNitrox  Boolean @default(false)
+  isOctopus Boolean @default(false)
+
+  Ontleningen Ontlening[]
+
+  @@map("items")
+}
+
+model Activiteit {
+  id             Int      @id @default(autoincrement()) @db.UnsignedInt
+  type           String   @db.VarChar(255)
+  naam           String   @db.VarChar(255)
+  beschrijving   String   @db.Text
+  datum          DateTime
+  isJeugd        Boolean  @default(false)
+  plaats         String   @db.VarChar(255)
+  aantalPlaatsen Int      @db.UnsignedInt
+
+  Inschrijvingen Inschrijving[]
+}
+
+model Inschrijving {
+  id           Int      @id @default(autoincrement()) @db.UnsignedInt
+  userId       Int      @db.UnsignedInt
+  activiteitId Int      @db.UnsignedInt
+  datum        DateTime
+
+  User       User       @relation(fields: [userId], references: [id])
+  Activiteit Activiteit @relation(fields: [activiteitId], references: [id])
+
+  @@map("inschrijvingen")
+}

@@ -2,33 +2,45 @@ import Router from '@koa/router';
 import * as userService from '../service/users';
 import type { Context } from 'koa';
 
-const getAllUsers = async (ctx: Context) => {
+import type { DuikAppContext, DuikAppState } from '../types/koa';
+import type { KoaContext, KoaRouter } from '../types/koa';
+import type {
+  CreateUserRequest,
+  CreateUserResponse,
+  GetAllUsersResponse,
+  GetUserByIdResponse,
+  UpdateUserRequest,
+  UpdateUserResponse,
+} from '../types/user';
+import type { IdParams } from '../types/common';
+
+const getAllUsers = async (ctx: KoaContext<GetAllUsersResponse>) => {
   ctx.body = {
-    items: userService.getAll(),
+    items: await userService.getAll(),
   };
 };
 
-const getUserById = async (ctx: Context) => {
+const getUserById = async (ctx: KoaContext<GetUserByIdResponse, IdParams>) => {
   ctx.body = {
     items: userService.getById(Number(ctx.params.id)),
   };
 };
 
-const createUser = async (ctx: Context) => {
+const createUser = async (
+  ctx: KoaContext<CreateUserResponse, void, CreateUserRequest>,
+) => {
   const newUser = userService.create(
     {
       ...ctx.request.body,
-      id: Number(ctx.request.body.id),
-      name: ctx.request.body.name,
+      firstName: ctx.request.body.firstName,
+      lastName: ctx.request.body.lastName,
       email: ctx.request.body.email,
-      password: ctx.request.body.password,
-      role: ctx.request.body.role,
     });
   ctx.body = newUser;
 };
 
-export default (parent: Router) => {
-  const router = new Router({prefix: '/users'});
+export default (parent: KoaRouter) => {
+  const router = new Router<DuikAppState, DuikAppContext>({ prefix: '/users' });
 
   router.get('/', getAllUsers);
   router.get('/:id', getUserById);

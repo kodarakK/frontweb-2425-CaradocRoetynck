@@ -1,0 +1,24 @@
+import type { Entity, ListResponse } from './common';
+import type { User } from './user';
+import type { Item } from './item';
+
+export interface Ontlening extends Entity {
+  startDate: Date;
+  endDate: Date;
+  user: Pick<User, 'id' | 'firstName' | 'lastName' | 'email'>;
+  item: Pick<Item, 'id' | 'type' | 'druk' | 'isJeugd' | 'isNitrox' | 'isOctopus' | 'liter' | 'maat'>;
+}
+
+export interface OntleningCreateInput {
+  userId: number | null;
+  itemId: number | null;
+  startDate: Date;
+  endDate: Date;
+}
+
+export interface OntleningUpdateInput extends OntleningCreateInput { }
+
+export interface GetAllOntleningenResponse extends ListResponse<Ontlening> { }
+export interface GetOntleningByIdResponse extends Ontlening { }
+export interface CreateOntleningResponse extends GetOntleningByIdResponse{ }
+export interface UpdateOntleningResponse extends GetOntleningByIdResponse{ }

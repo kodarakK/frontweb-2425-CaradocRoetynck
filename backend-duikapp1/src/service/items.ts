@@ -1,13 +1,11 @@
-import { ITEMS } from '../data/mock_data';
-import { getLogger } from '../core/logging.js';
-import { Item, User } from '../data/index.js';
+import { prisma } from '../data/index.js';
 
 export const getAll = async () => {
-  return await Item.findAll();
+  return await prisma.item.findMany();
 };
 
 export const getById = async (id: number) => {
-  return await Item.findOne(
+  return await prisma.item.findUnique(
     {
       where: {
         id: id,
@@ -15,16 +13,13 @@ export const getById = async (id: number) => {
     });
 };
 
-export const create = ({ id, type, maat, liter, druk, isNitrox, isJeugd, isOctopus }: any) => {
-  const existingItem = ITEMS.find((item) => item.id === id);
+export const create = async ({ id, type, maat, liter, druk, isNitrox, isJeugd, isOctopus }: any) => {
+  const existingItem = await prisma.item.findUnique({ where: { id: id } });
 
   if (existingItem)
     throw new Error('Item exists');
 
-  const maxId = Math.max(...ITEMS.map((i) => i.id));
-
   const newItem = {
-    id: maxId + 1,
     type,
     maat,
     liter,
@@ -33,52 +28,44 @@ export const create = ({ id, type, maat, liter, druk, isNitrox, isJeugd, isOctop
     isJeugd,
     isOctopus,
   };
-  ITEMS.push(newItem);
+
+  await prisma.item.create({ data: newItem });
   return newItem;
 };
 
 export const updateById = async (id: number, { type, maat, liter, druk, isNitrox, isJeugd, isOctopus }: any) => {
-  try {
-    const item = await Item.findOne({
-      where: {
-        id: id,
-      },
-    });
+  const item = await prisma.item.findUnique({
+    where: {
+      id: id,
+    },
+  });
 
-    if (!item) {
-      throw new Error('Item not found');
-    }
-
-    const updatedItem = {
-      id: id || item.dataValues.id,
-      type: type || item.dataValues.type,
-      maat: maat || item.dataValues.maat,
-      liter: liter || item.dataValues.liter,
-      druk: druk || item.dataValues.druk,
-      isNitrox: isNitrox || item.dataValues.isNitrox,
-      isJeugd: isJeugd || item.dataValues.isJeugd,
-      isOctopus: isOctopus || item.dataValues.isOctopus,
-    };
-
-    await Item.update(updatedItem, {
-      where: {
-        id: id,
-      },
-    }).then((data) => console.log(data));
-
-    return updatedItem;
-  } catch (error) {
-    getLogger().error(error);
+  if (!item) {
     throw new Error('Item not found');
   }
+
+  const updatedItem = {
+    id: id || item.id,
+    type: type || item.type,
+    maat: maat || item.maat,
+    liter: liter || item.liter,
+    druk: druk || item.druk,
+    isNitrox: isNitrox || item.isNitrox,
+    isJeugd: isJeugd || item.isJeugd,
+    isOctopus: isOctopus || item.isOctopus,
+  };
+  return await prisma.item.update({
+    where: {
+      id: id,
+    }, data: updatedItem,
+  });
 };
 
-export const deleteById = (id: number) => {
-  const item = ITEMS.find((item) => item.id === id);
+export const deleteById = async (id: number) => {
+  const item = await prisma.item.findUnique({ where: { id: id } });
 
   if (!item)
     throw new Error('Item not found');
 
-  const index = ITEMS.findIndex((i) => i.id === id);
-  ITEMS.splice(index, 1);
+  return await prisma.item.delete({ where: { id: id } });
 };
