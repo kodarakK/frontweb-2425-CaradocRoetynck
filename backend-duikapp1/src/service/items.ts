@@ -62,10 +62,10 @@ export const updateById = async (id: number, { type, maat, liter, druk, isNitrox
 };
 
 export const deleteById = async (id: number) => {
-  const item = await prisma.item.findUnique({ where: { id: id } });
+  // const item = await prisma.item.findUnique({ where: { id: id } });
 
-  if (!item)
-    throw new Error('Item not found');
+  // if (!item)
+  //   throw new Error('Item not found');
 
-  return await prisma.item.delete({ where: { id: id } });
+  (await prisma.item.delete({ where: { id: Number(id) } }));
 };

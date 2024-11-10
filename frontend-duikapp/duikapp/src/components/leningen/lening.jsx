@@ -1,17 +1,23 @@
-import { Link } from 'react-router-dom';
-import ItemsDetail from '../../pages/items/itemsdetail';
+import { Link } from "react-router-dom";
+import ItemsDetail from "../../pages/items/itemsdetail";
+import Item from "../../components/items/item";
+import LeningItemsdetail from "../../pages/leningen/leningItemsdetail";
 
-const Lening = ({id, user, item, vanDate, onDelete}) => {
+const Lening = ({ lening, onDelete }) => {
   const handleDelete = () => {
-    onDelete(id);
-  }
+    onDelete(lening.id);
+  };
+  // console.log(lening.User);
 
   return (
     <div>
-      <h2>{user.voornaam} {user.achternaam}</h2>
-      <ItemsDetail {...item} />
-      <p>{vanDate}</p>
-      <button className="btn btn-primary" onClick={handleDelete}>
+      <h2>
+        {lening.User.firstName} {lening.User.lastName}
+      </h2>
+      {/* <Item {...lening.lening.Item} /> */}
+      <LeningItemsdetail {...lening.Item} />
+      <p>{lening.startDate}</p>
+      <button className='btn btn-primary' onClick={handleDelete}>
         verwijder
       </button>
     </div>

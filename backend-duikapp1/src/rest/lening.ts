@@ -1,6 +1,7 @@
 import Router from '@koa/router';
 import * as leningService from '../service/leningen';
 import type { Context } from 'koa';
+import { prisma } from '../data';
 
 const getAllLeningen = async (ctx: Context) => {
   ctx.body = {
@@ -27,12 +28,17 @@ const createLening = async (ctx: Context) => {
   ctx.body = newLening;
 };
 
+const deleteById = async (ctx: Context) => {
+  await prisma.ontlening.delete({where: {id: Number(ctx.params.id)}})
+}
+
 export default (parent: Router) => {
   const router = new Router({prefix: '/leningen'});
 
   router.get('/', getAllLeningen);
   router.get('/:id', getLeningById);
   router.post('/', createLening);
+  router.delete('/:id', deleteById);
 
   parent.use(router.routes()).use(router.allowedMethods());
 };

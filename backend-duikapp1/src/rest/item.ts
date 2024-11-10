@@ -42,6 +42,10 @@ const updateItem = async (ctx: Context) => {
   );
 };
 
+const deleteItem = async (ctx: Context) => {
+  ctx.body = await itemService.deleteById(ctx.params.id);
+}
+
 export default (parent: Router) => {
   const router = new Router({ prefix: '/items' });
 
@@ -49,6 +53,7 @@ export default (parent: Router) => {
   router.get('/:id', getItemById);
   router.post('/', createItem);
   router.put('/:id', updateItem);
+  router.delete('/:id', deleteItem)
 
   parent.use(router.routes()).use(router.allowedMethods());
 };
