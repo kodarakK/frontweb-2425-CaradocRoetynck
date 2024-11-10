@@ -4,18 +4,19 @@ import * as activiteitService from '../service/activiteiten';
 
 const getAllActiviteiten = async (ctx: Context) => {
   ctx.body = {
-    items: activiteitService.getAll(),
+    items: await activiteitService.getAll(),
   };
+  await console.log(ctx.body);
 };
 
 const getActiviteitById = async (ctx: Context) => {
   ctx.body = {
-    items: activiteitService.getById(Number(ctx.params.id)),
+    items: await activiteitService.getById(Number(ctx.params.id)),
   };
 };
 
 export default (parent: Router) => {
-  const router = new Router({prefix: '/activiteiten'});
+  const router = new Router({ prefix: '/activiteiten' });
 
   router.get('/', getAllActiviteiten);
   router.get('/:id', getActiviteitById);

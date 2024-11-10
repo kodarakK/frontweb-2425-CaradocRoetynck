@@ -4,18 +4,18 @@ import type { Context } from 'koa';
 
 const getAllLeningen = async (ctx: Context) => {
   ctx.body = {
-    items: leningService.getAll(),
+    items: await leningService.getAll(),
   };
 };
 
 const getLeningById = async (ctx: Context) => {
   ctx.body = {
-    items: leningService.getById(Number(ctx.params.id)),
+    items: await leningService.getById(Number(ctx.params.id)),
   };
 };
 
 const createLening = async (ctx: Context) => {
-  const newLening = leningService.create(
+  const newLening = await leningService.create(
     {
       ...ctx.request.body,
       id: Number(ctx.request.body.id),

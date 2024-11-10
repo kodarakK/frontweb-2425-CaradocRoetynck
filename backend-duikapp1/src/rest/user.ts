@@ -22,14 +22,14 @@ const getAllUsers = async (ctx: KoaContext<GetAllUsersResponse>) => {
 
 const getUserById = async (ctx: KoaContext<GetUserByIdResponse, IdParams>) => {
   ctx.body = {
-    items: userService.getById(Number(ctx.params.id)),
+    items: await userService.getById(Number(ctx.params.id)),
   };
 };
 
 const createUser = async (
   ctx: KoaContext<CreateUserResponse, void, CreateUserRequest>,
 ) => {
-  const newUser = userService.create(
+  const newUser = await userService.create(
     {
       ...ctx.request.body,
       firstName: ctx.request.body.firstName,

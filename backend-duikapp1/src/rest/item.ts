@@ -15,7 +15,7 @@ const getItemById = async (ctx: Context) => {
 };
 
 const createItem = async (ctx: Context) => {
-  const newItem = itemService.create(
+  const newItem = await itemService.create(
     {
       ...ctx.request.body,
       id: Number(ctx.request.body.id),
@@ -29,7 +29,7 @@ const createItem = async (ctx: Context) => {
 };
 
 const updateItem = async (ctx: Context) => {
-  ctx.body = itemService.updateById(
+  ctx.body = await itemService.updateById(
     Number(ctx.params.id),
     {
       ...ctx.request.body,

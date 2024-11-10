@@ -4,18 +4,18 @@ import type { Context } from 'koa';
 
 const getAllInschrijvingen = async (ctx: Context) => {
   ctx.body = {
-    items: inschrijvingService.getAll(),
+    items: await inschrijvingService.getAll(),
   };
 };
 
 const getInsById = async (ctx: Context) => {
   ctx.body = {
-    items: inschrijvingService.getById(Number(ctx.params.id)),
+    items: await inschrijvingService.getById(Number(ctx.params.id)),
   };
 };
 
 const createInschrijving = async (ctx: Context) => {
-  const newItem = inschrijvingService.create(
+  const newItem = await inschrijvingService.create(
     {
       ...ctx.request.body,
       id: Number(ctx.request.body.id),

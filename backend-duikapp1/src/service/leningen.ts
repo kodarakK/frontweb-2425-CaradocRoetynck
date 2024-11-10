@@ -1,15 +1,39 @@
+import type { Ontlening } from '@prisma/client';
 import { prisma } from '../data';
 // import { LENINGEN, ITEMS, USERS } from '../data/mock_data';
-import type { Activiteit } from '../types/activiteit';
 
-export const getAll = async (): Promise<Activiteit[]> => {
-  return await prisma.activiteit.findMany();
+export const getAll = async (): Promise<Ontlening[]> => {
+  return await prisma.ontlening.findMany({
+    include: {
+      User: {
+        select: {
+          id: true,
+          firstName: true,
+          lastName: true,
+          email: true,
+        },
+      },
+      Item: true,
+    },
+  });
 };
 
-export const getById = async (id: number): Promise<Activiteit> => {
-  const activiteit = await prisma.activiteit.findUnique({
+export const getById = async (id: number): Promise<Ontlening> => {
+  const activiteit = await prisma.ontlening.findUnique({
     where: {
       id: id,
+    },
+    relationLoadStrategy: 'join',
+    include: {
+      User: {
+        select: {
+          id: true,
+          firstName: true,
+          lastName: true,
+          email: true,
+        },
+      },
+      Item: true,
     },
   });
   if (!activiteit) {

@@ -2,7 +2,12 @@ import { prisma } from '../data';
 import type { InschrijvingCreateInput, InschrijvingUpdateInput } from '../types/inschrijving.js';
 
 export const getAll = async () => {
-  return await prisma.inschrijving.findMany();
+  return await prisma.inschrijving.findMany({
+    include: {
+      User: true,
+      Activiteit: true,
+    },
+  });
 };
 
 export const getById = async (id: number) => {
