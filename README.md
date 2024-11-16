@@ -12,13 +12,13 @@ Ik verwacht dat volgende software reeds geïnstalleerd is:
 - [Yarn](https://yarnpkg.com)
 - [MySQL Community Server](https://dev.mysql.com/downloads/mysql/)
 
-> Vul eventueel aan
-
 ## Front-end
 
 ## Opstarten
 
-maak een `.env` bestand aan
+Maak een `.env` bestand aan
+
+In het `.env` bestand moet `VITE_API_URL` instellen.
 
 Je moet eerste `yarn install` uitvoeren voor de dependencies te installeren. Dan `yarn dev` om de applicatie te starten.
 
