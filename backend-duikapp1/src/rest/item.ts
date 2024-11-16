@@ -1,7 +1,7 @@
 import Router from '@koa/router';
 import * as itemService from '../service/items';
 import type { Context } from 'koa';
-import { DuikAppContext, DuikAppState, KoaRouter } from '../types/koa';
+import type { DuikAppContext, DuikAppState, KoaRouter } from '../types/koa';
 
 const getAllItems = async (ctx: Context) => {
   ctx.body = {
@@ -34,7 +34,7 @@ const updateItem = async (ctx: Context) => {
   ctx.body = await itemService.updateById(
     Number(ctx.params.id),
     {
-      ...{ ctx.request.body },
+      ... ctx.request.body, 
       id: Number(ctx.params.id),
       liter: Number(ctx.request.body.liter),
       isNitrox: Boolean(ctx.request.body.isNitrox),
@@ -46,7 +46,7 @@ const updateItem = async (ctx: Context) => {
 
 const deleteItem = async (ctx: Context) => {
   ctx.body = await itemService.deleteById(ctx.params.id);
-}
+};
 
 export default (parent: KoaRouter) => {
   const router = new Router<DuikAppState, DuikAppContext>({ prefix: '/items' });
@@ -55,7 +55,7 @@ export default (parent: KoaRouter) => {
   router.get('/:id', getItemById);
   router.post('/', createItem);
   router.put('/:id', updateItem);
-  router.delete('/:id', deleteItem)
+  router.delete('/:id', deleteItem);
 
   parent.use(router.routes()).use(router.allowedMethods());
 };

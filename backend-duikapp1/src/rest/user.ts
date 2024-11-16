@@ -13,7 +13,6 @@ import type {
   UpdateUserResponse,
 } from '../types/user';
 import type { IdParams } from '../types/common';
-import { prisma } from '../data';
 
 const getAllUsers = async (ctx: KoaContext<GetAllUsersResponse>) => {
   ctx.body = {
@@ -55,7 +54,7 @@ const updateUser = async (
 const deleteUser = async (
   ctx: Context,
 ) => {
-  await prisma.user.delete(ctx.params.id);
+  await userService.deleteById(Number(ctx.params.id));
 };
 
 export default (parent: KoaRouter) => {
