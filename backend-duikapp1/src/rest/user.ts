@@ -1,6 +1,5 @@
 import Router from '@koa/router';
 import * as userService from '../service/users';
-import type { Context } from 'koa';
 
 import type { DuikAppContext, DuikAppState } from '../types/koa';
 import type { KoaContext, KoaRouter } from '../types/koa';

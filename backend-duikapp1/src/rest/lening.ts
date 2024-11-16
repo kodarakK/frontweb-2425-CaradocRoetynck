@@ -1,35 +1,51 @@
 import Router from '@koa/router';
 import * as leningService from '../service/leningen';
-import type { Context } from 'koa';
 import { prisma } from '../data';
-import type { DuikAppContext, DuikAppState, KoaRouter } from '../types/koa';
+import type { DuikAppContext, DuikAppState, KoaContext, KoaRouter } from '../types/koa';
+import type { CreateOntleningRequest, CreateOntleningResponse, GetAllOntleningenResponse, GetOntleningByIdResponse } from '../types/ontlening';
+import type { IdParams } from '../types/common';
 
-const getAllLeningen = async (ctx: Context) => {
+const getAllLeningen = async (ctx: KoaContext<GetAllOntleningenResponse>) => {
   ctx.body = {
     items: await leningService.getAll(),
   };
 };
 
-const getLeningById = async (ctx: Context) => {
+const getLeningById = async (ctx: KoaContext<GetOntleningByIdResponse, IdParams>) => {
   ctx.body = {
     items: await leningService.getById(Number(ctx.params.id)),
   };
 };
 
-const createLening = async (ctx: Context) => {
+const createLening = async (ctx: KoaContext<CreateOntleningResponse, void, CreateOntleningRequest>) => {
   const newLening = await leningService.create(
     {
       ...ctx.request.body,
-      id: Number(ctx.request.body.id),
-      idItem: Number(ctx.request.body.idItem),
-      idUser: Number(ctx.request.body.idUser),
-      vanDate: new Date(ctx.request.body.vanDate),
-      totDate: new Date(ctx.request.body.totDate),
+      // id: Number(ctx.request.body.),
+      itemId: Number(ctx.request.body.itemId),
+      userId: Number(ctx.request.body.userId),
+      startDate: new Date(ctx.request.body.startDate),
+      endDate: new Date(ctx.request.body.endDate),
     });
   ctx.body = newLening;
 };
 
-const deleteById = async (ctx: Context) => {
+const updateLening = async (ctx: KoaContext<CreateOntleningResponse, IdParams, CreateOntleningRequest>) => {
+  ctx.body = {
+    items: await leningService.updateById(
+      Number(ctx.params.id),
+      {
+        ...ctx.request.body,
+        itemId: Number(ctx.request.body.itemId),
+        userId: Number(ctx.request.body.userId),
+        startDate: new Date(ctx.request.body.startDate),
+        endDate: new Date(ctx.request.body.endDate),
+      },
+    ),
+  };
+};
+
+const deleteById = async (ctx: KoaContext<void, IdParams>) => {
   await prisma.ontlening.delete({where: {id: Number(ctx.params.id)}});
 };
 
@@ -39,6 +55,7 @@ export default (parent: KoaRouter) => {
   router.get('/', getAllLeningen);
   router.get('/:id', getLeningById);
   router.post('/', createLening);
+  router.put('/:id', updateLening);
   router.delete('/:id', deleteById);
 
   parent.use(router.routes()).use(router.allowedMethods());

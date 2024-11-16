@@ -10,13 +10,16 @@ export interface Ontlening extends Entity {
 }
 
 export interface OntleningCreateInput {
-  userId: number | null;
-  itemId: number | null;
+  userId: number;
+  itemId: number;
   startDate: Date;
   endDate: Date;
 }
 
 export interface OntleningUpdateInput extends OntleningCreateInput { }
+
+export interface CreateOntleningRequest extends OntleningCreateInput { };
+export interface UpdateOntleningRequest extends OntleningUpdateInput { };
 
 export interface GetAllOntleningenResponse extends ListResponse<Ontlening> { }
 export interface GetOntleningByIdResponse extends Ontlening { }
