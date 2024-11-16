@@ -29,7 +29,14 @@ Je moet eerste `yarn install` uitvoeren voor de dependencies te installeren. Dan
 ## Opstarten
 
 voer eerste `yarn install` uit voor de depencies te installeren
-zorg voor een .env bestand met `NODE_ENV`, `DB_PASS`, `DB_HOST`, `DB_NAME` en `DB_USERNAME`
+zorg voor een `.env` bestand met `NODE_ENV` als 'development' of 'production' en `DATABASE_URL` met de url voor de mysql database in deze wijze: `DATABASE_URL="mysql://<gebruikersnaam>:<wachtwoord>@localhost:3306/<naamdb>"`
+
+migrate de databank via dit commando: `yarn prisma migrate dev --name init`
+
+als je de databank wilt resetten, voer dit commando uit: `yarn prisma migrate reset`
+
+bij de eerste keer is het aangeraden om te seeden, zo heb je al voorbeeld data: `yarn prisma db seed`
+
 voer dan `yarn start:dev` uit om het te laten runnen
 
 ## Testen
