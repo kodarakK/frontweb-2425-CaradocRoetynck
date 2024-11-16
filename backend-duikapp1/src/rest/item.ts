@@ -20,6 +20,7 @@ const createItem = async (ctx: Context) => {
       ...ctx.request.body,
       id: Number(ctx.request.body.id),
       liter: Number(ctx.request.body.liter),
+      druk: Number(ctx.request.body.druk),
       isNitrox: Boolean(ctx.request.body.isNitrox),
       isJeugd: Boolean(ctx.request.body.isJeugd),
       isOctopus: Boolean(ctx.request.body.isOctopus),
@@ -32,7 +33,7 @@ const updateItem = async (ctx: Context) => {
   ctx.body = await itemService.updateById(
     Number(ctx.params.id),
     {
-      ...ctx.request.body,
+      ...{ ctx.request.body },
       id: Number(ctx.params.id),
       liter: Number(ctx.request.body.liter),
       isNitrox: Boolean(ctx.request.body.isNitrox),

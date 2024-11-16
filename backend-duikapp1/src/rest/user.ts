@@ -13,6 +13,7 @@ import type {
   UpdateUserResponse,
 } from '../types/user';
 import type { IdParams } from '../types/common';
+import { prisma } from '../data';
 
 const getAllUsers = async (ctx: KoaContext<GetAllUsersResponse>) => {
   ctx.body = {
@@ -36,7 +37,25 @@ const createUser = async (
       lastName: ctx.request.body.lastName,
       email: ctx.request.body.email,
     });
-  ctx.body = newUser;
+  ctx.body = {items: newUser};
+};
+
+const updateUser = async (
+  ctx: KoaContext<UpdateUserResponse, IdParams, UpdateUserRequest>,
+) => {
+  ctx.body = {items: await userService.updateById(
+    Number(ctx.params.id),
+    {
+      ...ctx.request.body,
+      id: Number(ctx.params.id),
+    },
+  )};
+};
+
+const deleteUser = async (
+  ctx: Context,
+) => {
+  await prisma.user.delete(ctx.params.id);
 };
 
 export default (parent: KoaRouter) => {
@@ -45,6 +64,8 @@ export default (parent: KoaRouter) => {
   router.get('/', getAllUsers);
   router.get('/:id', getUserById);
   router.post('/', createUser);
+  router.put('/:id', updateUser);
+  router.delete('/:id', deleteUser);
 
   parent.use(router.routes()).use(router.allowedMethods());
 };
