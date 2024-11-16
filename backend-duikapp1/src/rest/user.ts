@@ -52,7 +52,7 @@ const updateUser = async (
 };
 
 const deleteUser = async (
-  ctx: Context,
+  ctx: KoaContext<void, IdParams>,
 ) => {
   await userService.deleteById(Number(ctx.params.id));
 };

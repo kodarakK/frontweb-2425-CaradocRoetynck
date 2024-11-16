@@ -2,9 +2,9 @@ import type { Entity, ListResponse } from './common';
 
 export interface User extends Entity {
   // id: number ;
-  // firstName: string ;
-  // lastName: string ;
-  // email: string ;
+  firstName: string ;
+  lastName: string ;
+  email: string ;
 }
 
 export interface UserCreateInput {
