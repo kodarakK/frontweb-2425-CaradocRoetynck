@@ -1,6 +1,6 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import './index.css';
 import {createBrowserRouter, RouterProvider, Navigate} from 'react-router-dom';
 import Layout from './pages/layout';
 import NotFound from './pages/notfound';
@@ -19,26 +19,26 @@ const router = createBrowserRouter([
     children: [
       {
         path: '/',
-        element: <Navigate  to='home'/> 
+        element: <Navigate  to='home'/>, 
       },
       {
         path: 'home',
-        element: <Home />
+        element: <Home />,
       },
       {
         path: 'activiteitenWrapper',
-        element: <ActiviteitenWrapper />
+        element: <ActiviteitenWrapper />,
       },
       {
         path: 'leningen',
         children: [
           {
             index: true,
-            element: <LeningWrapper />
+            element: <LeningWrapper />,
           },
           {
             path: ':id',
-            element: null
+            element: null,
           },
         ],
       },
@@ -47,20 +47,20 @@ const router = createBrowserRouter([
         children: [
           {
             index: true,
-            element: <Inventaris />
+            element: <Inventaris />,
           },
           {
             path: ':id',
-            element: <ItemsDetails />
+            element: <ItemsDetails />,
           },
           {
             path: 'add',
-            element: <AddOrEditItem />
+            element: <AddOrEditItem />,
           },
           {
             path: 'edit/:id',
-            element: <AddOrEditItem />
-          }
+            element: <AddOrEditItem />,
+          },
         ],
       },
       {
@@ -75,4 +75,4 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     <RouterProvider router={router} />
   </StrictMode>,
-)
+);

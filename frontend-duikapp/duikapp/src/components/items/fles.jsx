@@ -1,4 +1,4 @@
-import './itemcss.css'
+import './itemcss.css';
 
 export default function Fles({ liter, druk, isNitrox, isJeugd }) {
   return (

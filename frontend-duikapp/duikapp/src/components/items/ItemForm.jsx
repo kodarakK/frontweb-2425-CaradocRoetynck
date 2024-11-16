@@ -1,11 +1,11 @@
-import { useForm } from "react-hook-form";
+import { useForm } from 'react-hook-form';
 
 export default function ItemForm({ items }) {
   const { register, handleSubmit, reset } = useForm();
 
   // const itemTypes = [...new Set(items.map(({ type }) => type))];
-  const itemTypes = ["Fles", "Jacket", "Ontspanner"];
-  const maten = ["S", "M", "L", "XL"];
+  const itemTypes = ['Fles', 'Jacket', 'Ontspanner'];
+  const maten = ['S', 'M', 'L', 'XL'];
 
   const onSubmit = (data) => {
     console.log(JSON.stringify(data));
@@ -19,7 +19,7 @@ export default function ItemForm({ items }) {
           Type
         </label>
         <select
-          {...register("type")}
+          {...register('type')}
           id='type'
           className='form-select'
           required
@@ -38,7 +38,7 @@ export default function ItemForm({ items }) {
         </label>
         {/* <input type='text' id='maat' {...register("maat")} /> */}
         <select
-          {...register("maat")}
+          {...register('maat')}
           id='maat'
           className='form-select'
           required
@@ -59,7 +59,7 @@ export default function ItemForm({ items }) {
           type='number'
           id='liter'
           className='form-control'
-          {...register("liter")}
+          {...register('liter')}
         />
       </div>
       <div className='mb-3'>
@@ -70,7 +70,7 @@ export default function ItemForm({ items }) {
           type='number'
           id='druk'
           className='form-control'
-          {...register("druk")}
+          {...register('druk')}
         />
       </div>
       <div className='mb-3 form-check'>
@@ -81,7 +81,7 @@ export default function ItemForm({ items }) {
           type='checkbox'
           id='isNitrox'
           className='form-check-input'
-          {...register("isNitrox")}
+          {...register('isNitrox')}
         />
       </div>
       <div className='mb-3 form-check'>
@@ -92,7 +92,7 @@ export default function ItemForm({ items }) {
           type='checkbox'
           id='isJeugd'
           className='form-check-input'
-          {...register("isJeugd")}
+          {...register('isJeugd')}
         />
       </div>
       <div className='mb-3 form-check'>
@@ -103,7 +103,7 @@ export default function ItemForm({ items }) {
           type='checkbox'
           id='isOctopus'
           className='form-check-input'
-          {...register("isOctopus")}
+          {...register('isOctopus')}
         />
       </div>
       <button type='submit'>Submit</button>

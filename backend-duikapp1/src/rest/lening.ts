@@ -2,7 +2,12 @@ import Router from '@koa/router';
 import * as leningService from '../service/leningen';
 import { prisma } from '../data';
 import type { DuikAppContext, DuikAppState, KoaContext, KoaRouter } from '../types/koa';
-import type { CreateOntleningRequest, CreateOntleningResponse, GetAllOntleningenResponse, GetOntleningByIdResponse } from '../types/ontlening';
+import type { 
+  CreateOntleningRequest, 
+  CreateOntleningResponse, 
+  GetAllOntleningenResponse, 
+  GetOntleningByIdResponse, 
+} from '../types/ontlening';
 import type { IdParams } from '../types/common';
 
 const getAllLeningen = async (ctx: KoaContext<GetAllOntleningenResponse>) => {

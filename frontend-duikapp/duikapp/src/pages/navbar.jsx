@@ -19,13 +19,13 @@ export default function Navbar() {
             Uitleningen
           </NavLink>
         </div>       
-{/* laatste pagina op navbar tijdelijk tegen admin auth */}
+        {/* laatste pagina op navbar tijdelijk tegen admin auth */}
         <div className='nav-item my-2 mx-sm-3 my-sm-0'>
           <NavLink className='nav-link' to='/admin/inventaris'>
-           Inventaris 
+            Inventaris 
           </NavLink>
         </div>
-       <div className='flex-grow-1'></div>
+        <div className='flex-grow-1'></div>
       </div>
     </nav>
   );

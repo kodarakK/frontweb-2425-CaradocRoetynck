@@ -12,7 +12,7 @@ const ItemsDetail = ({ id, type, maat, liter, druk, isNitrox, isJeugd, isOctopus
           <Jacket {...{maat, isJeugd}} />
           <Link to={`/admin/inventaris/edit/${id}`} className='btn btn-primary'>Edit</Link>
         </>
-      )
+      );
     }
 
     case 'fles': {
@@ -21,7 +21,7 @@ const ItemsDetail = ({ id, type, maat, liter, druk, isNitrox, isJeugd, isOctopus
           <Fles {...{ liter, druk, isNitrox, isJeugd}} />
           <Link to={`/admin/inventaris/edit/${id}`} className='btn btn-primary'>Edit</Link>
         </>
-      )
+      );
     }
 
     case 'ontspanner': {
@@ -30,7 +30,7 @@ const ItemsDetail = ({ id, type, maat, liter, druk, isNitrox, isJeugd, isOctopus
           <Ontspanner {...{druk, id, isJeugd, isNitrox, isOctopus}} />
           <Link to={`/admin/inventaris/edit/${id}`} className='btn btn-primary'>Edit</Link>
         </>
-      )
+      );
     }
 
     default: {
@@ -39,9 +39,8 @@ const ItemsDetail = ({ id, type, maat, liter, druk, isNitrox, isJeugd, isOctopus
           <Item {...{id, type, maat, liter, druk, isNitrox, isJeugd, isOctopus}} />
           <Link to={`/admin/inventaris/edit/${id}`} className='btn btn-primary'>Edit</Link>
         </>
-      )
+      );
     }
-
 
   }
 

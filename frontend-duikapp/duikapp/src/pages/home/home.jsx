@@ -4,5 +4,5 @@ export default function Home() {
       <h1>Home</h1>
       <div>Welkom bij de duikapp van Addalton!</div>
     </>
-  )
+  );
 }

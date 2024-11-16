@@ -19,7 +19,7 @@ const ItemsList = () => {
   const {
     trigger: deleteItem,
     error: deleteError,
-  } = useSWRMutation('items', deleteById)
+  } = useSWRMutation('items', deleteById);
 
   return (
     <div className='container'>
@@ -27,11 +27,11 @@ const ItemsList = () => {
         <AsyncData loading={isLoading} error={error || deleteError}>
           {
             error?null:<div key={item.id}>
-          <ItemsDetail
-            {...item}
-            onDelete={deleteItem}
-          />
-        </div>
+              <ItemsDetail
+                {...item}
+                onDelete={deleteItem}
+              />
+            </div>
           }
         </AsyncData>
         

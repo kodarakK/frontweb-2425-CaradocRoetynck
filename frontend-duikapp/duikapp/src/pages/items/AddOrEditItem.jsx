@@ -1,4 +1,3 @@
-
 import useSWR from 'swr';
 import { getAll } from '../../api'; // 👈 1
 import AsyncData from '../../components/AsyncData'; 

@@ -14,7 +14,7 @@ export default function Duik({
         <div>{datum}</div>
         <div>aantal plaatsen: {aantalPlaatsen}</div>
         <div>{plaats}</div>
-        <div>{isJeugd ? "jeugd duik" : "volwassen duik"}</div>
+        <div>{isJeugd ? 'jeugd duik' : 'volwassen duik'}</div>
       </div>
     </>
   );

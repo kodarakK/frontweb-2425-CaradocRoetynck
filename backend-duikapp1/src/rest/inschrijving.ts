@@ -1,10 +1,14 @@
 import Router from '@koa/router';
 import * as inschrijvingService from '../service/inschrijvingen';
-import type { Context } from 'koa';
 import type { DuikAppContext, DuikAppState, KoaContext, KoaRouter } from '../types/koa';
-import type { CreateInschrijvingRequest, CreateInschrijvingResponse, GetAllInschrijvingResponse, GetInschrijvingByIdResponse, UpdateInschrijvingResponse } from '../types/inschrijving';
+import type { 
+  CreateInschrijvingRequest, 
+  CreateInschrijvingResponse, 
+  GetAllInschrijvingResponse, 
+  GetInschrijvingByIdResponse, 
+  UpdateInschrijvingResponse, 
+} from '../types/inschrijving';
 import type { IdParams } from '../types/common';
-import activiteit from './activiteit';
 
 const getAllInschrijvingen = async (ctx: KoaContext<GetAllInschrijvingResponse>) => {
   ctx.body = {

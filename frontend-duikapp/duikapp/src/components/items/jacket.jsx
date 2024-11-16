@@ -1,4 +1,4 @@
-import './itemcss.css'
+import './itemcss.css';
 
 export default function Jacket({ maat, isJeugd }) {
   return (
@@ -9,5 +9,5 @@ export default function Jacket({ maat, isJeugd }) {
         <p>{isJeugd ? 'jeugd' : 'volwassen'} jacket</p>
       </div>
     </>
-  )
+  );
 }

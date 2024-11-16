@@ -1,6 +1,6 @@
-import Activiteit from "../../components/activiteiten/Activiteit.jsx";
-import Duik from "../../components/activiteiten/Duik";
-import Training from "../../components/activiteiten/Training";
+import Activiteit from '../../components/activiteiten/Activiteit.jsx';
+import Duik from '../../components/activiteiten/Duik';
+import Training from '../../components/activiteiten/Training';
 
 export default function ActiviteitDetails({
   type,
@@ -13,7 +13,7 @@ export default function ActiviteitDetails({
 }) {
   console.log(type);
   switch (type.toLowerCase()) {
-    case "duik": {
+    case 'duik': {
       return (
         <>
           <Duik {...{ naam, beschrijving, datum, aantalPlaatsen, plaats, isJeugd }} />
@@ -22,7 +22,7 @@ export default function ActiviteitDetails({
       );
     }
 
-    case "training": {
+    case 'training': {
       return (
         <>
           <Training {...{ naam, beschrijving, datum, plaats, isJeugd }} />

@@ -1,18 +1,18 @@
-import ActiviteitDetails from "./ActiviteitDetails.jsx";
-import useSWR from "swr";
-import useSWRMutation from "swr/mutation";
-import { getAll, deleteById } from "../../api/index.js";
-import AsyncData from "../../components/AsyncData.jsx";
+import ActiviteitDetails from './ActiviteitDetails.jsx';
+import useSWR from 'swr';
+import useSWRMutation from 'swr/mutation';
+import { getAll, deleteById } from '../../api/index.js';
+import AsyncData from '../../components/AsyncData.jsx';
 
 export default function ActiviteitenWrapper() {
   const {
     data: activiteiten = [],
     isLoading,
     error,
-  } = useSWR("activiteiten", getAll);
+  } = useSWR('activiteiten', getAll);
   const { trigger: deleteItem, error: deleteError } = useSWRMutation(
-    "activiteiten",
-    deleteById
+    'activiteiten',
+    deleteById,
   );
 
   return (

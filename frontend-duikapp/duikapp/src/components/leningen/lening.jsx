@@ -1,7 +1,7 @@
-import { Link } from "react-router-dom";
-import ItemsDetail from "../../pages/items/itemsdetail";
-import Item from "../../components/items/item";
-import LeningItemsdetail from "../../pages/leningen/leningItemsdetail";
+import { Link } from 'react-router-dom';
+import ItemsDetail from '../../pages/items/itemsdetail';
+import Item from '../../components/items/item';
+import LeningItemsdetail from '../../pages/leningen/leningItemsdetail';
 
 const Lening = ({ lening, onDelete }) => {
   const handleDelete = () => {

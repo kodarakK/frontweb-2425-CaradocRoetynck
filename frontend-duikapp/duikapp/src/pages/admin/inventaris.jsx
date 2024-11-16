@@ -6,5 +6,5 @@ export default function Inventaris() {
       <h1>Inventaris</h1>
       <ItemsList />
     </>
-  )
+  );
 }
