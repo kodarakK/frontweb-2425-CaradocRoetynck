@@ -9,7 +9,7 @@ export default tseslint.config(
   {
     // 👇 3
     files: ["**/*.ts", "**/*.spec.ts"],
-    ignores: ["**/build/*", "./build/index.js"],
+    ignores: ["**/build/*", "./build/index.js", "**.js"],
     plugins: {
       "@stylistic": stylistic,
     },
