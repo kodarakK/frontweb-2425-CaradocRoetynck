@@ -1,6 +1,7 @@
 import Router from '@koa/router';
 import * as healthService from '../service/health';
 import type { Context } from 'koa';
+import type { DuikAppContext, DuikAppState, KoaRouter } from '../types/koa';
 
 const ping = async (ctx: Context) => {
   ctx.status = 200;
@@ -12,8 +13,8 @@ const getVersion = async (ctx: Context) => {
   ctx.body = healthService.getVersion();
 };
 
-export default (parent: Router) => {
-  const router = new Router({ prefix: '/health' });
+export default (parent: KoaRouter) => {
+  const router = new Router<DuikAppState, DuikAppContext>({ prefix: '/health' });
 
   router.get('/ping', ping);
   router.get('/version', getVersion);

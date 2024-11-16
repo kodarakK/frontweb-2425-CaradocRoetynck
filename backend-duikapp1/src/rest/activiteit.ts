@@ -1,6 +1,7 @@
 import Router from '@koa/router';
 import type { Context } from 'koa';
 import * as activiteitService from '../service/activiteiten';
+import type { DuikAppContext, DuikAppState, KoaRouter } from '../types/koa';
 
 const getAllActiviteiten = async (ctx: Context) => {
   ctx.body = {
@@ -15,8 +16,8 @@ const getActiviteitById = async (ctx: Context) => {
   };
 };
 
-export default (parent: Router) => {
-  const router = new Router({ prefix: '/activiteiten' });
+export default (parent: KoaRouter) => {
+  const router = new Router<DuikAppState, DuikAppContext>({ prefix: '/activiteiten' });
 
   router.get('/', getAllActiviteiten);
   router.get('/:id', getActiviteitById);

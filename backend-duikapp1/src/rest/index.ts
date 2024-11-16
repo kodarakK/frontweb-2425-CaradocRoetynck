@@ -1,5 +1,4 @@
 import Router from '@koa/router';
-import type { Application } from 'koa';
 import installItemRouter from './item';
 import installUserRouter from './user';
 import installLeningRouter from './lening';

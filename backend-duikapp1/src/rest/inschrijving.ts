@@ -1,6 +1,7 @@
 import Router from '@koa/router';
 import * as inschrijvingService from '../service/inschrijvingen';
 import type { Context } from 'koa';
+import type { DuikAppContext, DuikAppState, KoaRouter } from '../types/koa';
 
 const getAllInschrijvingen = async (ctx: Context) => {
   ctx.body = {
@@ -27,8 +28,8 @@ const createInschrijving = async (ctx: Context) => {
   ctx.body = newItem;
 };
 
-export default (parent: Router) => {
-  const router = new Router({prefix: '/inschrijvingen'});
+export default (parent: KoaRouter) => {
+  const router = new Router<DuikAppState, DuikAppContext>({prefix: '/inschrijvingen'});
 
   router.get('/', getAllInschrijvingen);
   router.get('/:id', getInsById);

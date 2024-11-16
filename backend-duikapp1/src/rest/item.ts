@@ -1,6 +1,7 @@
 import Router from '@koa/router';
 import * as itemService from '../service/items';
 import type { Context } from 'koa';
+import { DuikAppContext, DuikAppState, KoaRouter } from '../types/koa';
 
 const getAllItems = async (ctx: Context) => {
   ctx.body = {
@@ -47,8 +48,8 @@ const deleteItem = async (ctx: Context) => {
   ctx.body = await itemService.deleteById(ctx.params.id);
 }
 
-export default (parent: Router) => {
-  const router = new Router({ prefix: '/items' });
+export default (parent: KoaRouter) => {
+  const router = new Router<DuikAppState, DuikAppContext>({ prefix: '/items' });
 
   router.get('/', getAllItems);
   router.get('/:id', getItemById);

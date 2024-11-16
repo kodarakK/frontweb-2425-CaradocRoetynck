@@ -2,6 +2,7 @@ import Router from '@koa/router';
 import * as leningService from '../service/leningen';
 import type { Context } from 'koa';
 import { prisma } from '../data';
+import type { DuikAppContext, DuikAppState, KoaRouter } from '../types/koa';
 
 const getAllLeningen = async (ctx: Context) => {
   ctx.body = {
@@ -29,11 +30,11 @@ const createLening = async (ctx: Context) => {
 };
 
 const deleteById = async (ctx: Context) => {
-  await prisma.ontlening.delete({where: {id: Number(ctx.params.id)}})
-}
+  await prisma.ontlening.delete({where: {id: Number(ctx.params.id)}});
+};
 
-export default (parent: Router) => {
-  const router = new Router({prefix: '/leningen'});
+export default (parent: KoaRouter) => {
+  const router = new Router<DuikAppState, DuikAppContext>({prefix: '/leningen'});
 
   router.get('/', getAllLeningen);
   router.get('/:id', getLeningById);
