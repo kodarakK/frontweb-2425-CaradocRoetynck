@@ -14,7 +14,7 @@ const getAllActiviteiten = async (ctx: KoaContext) => {
   ctx.body = {
     items: await activiteitService.getAll(),
   };
-  await console.log(ctx.body);
+  // await console.log(ctx.body);
 };
 
 const getActiviteitById = async (ctx: Context) => {

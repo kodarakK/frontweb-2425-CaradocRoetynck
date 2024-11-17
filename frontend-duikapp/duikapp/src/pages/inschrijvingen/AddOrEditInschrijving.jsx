@@ -25,18 +25,12 @@ export default function AddOrEditInschrijving() {
     isLoading: updateLoading
   } = useSWRMutation(`activiteiten`, save);
 
-  const {
-    data: activiteit,
-    error: activiteitError,
-    isLoading: activiteitLoading,
-  } = useSWR(id ? `activiteiten/${id}` : null, getById);
-
   return (
     <>
       <div>
         <h1>Inschrijving toevoegen of bewerken</h1>
-        <AsyncData loading={activiteitenLoading || saveLoading || activiteitLoading || updateLoading} error={activiteitenError || saveError || updateError || activiteitError}>
-          <InschrijvingsForm activiteiten={activiteiten} activiteit={activiteit} id={id} saveInschrijving={saveInschrijving} updateActiviteit={updateInschrijving} />
+        <AsyncData loading={activiteitenLoading || saveLoading || updateLoading} error={activiteitenError || saveError || updateError }>
+          <InschrijvingsForm activiteiten={activiteiten} id={id} saveInschrijving={saveInschrijving} updateActiviteit={updateInschrijving} />
         </AsyncData>
       </div>
     </>

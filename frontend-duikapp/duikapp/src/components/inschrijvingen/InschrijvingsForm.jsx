@@ -18,16 +18,17 @@ const validationRules = {
   },
 };
 
-export default function InschrijvingsForm({ activiteiten = [], saveInschrijving, updateActiviteit, activiteit = EMPTY_INSCHRIJVING, id }) {
+export default function InschrijvingsForm({ activiteiten = [], saveInschrijving, updateActiviteit, id }) {
   const navigate = useNavigate();
+
   const inschrijving = EMPTY_INSCHRIJVING;
 
+  const activiteit = activiteiten.find((act) => act.id === Number(id));
+
   const newActiviteit = {
-    aantalPlaatsen: activiteit.aantalPlaatsen - 1,
     ...activiteit,
+    aantalPlaatsen: activiteit.aantalPlaatsen - 1,
   }
-  
-  console.log(updateActiviteit);
 
   const { register, handleSubmit, reset, formState: { errors, isValid } } = useForm({
     mode: 'onBlur',
@@ -35,21 +36,21 @@ export default function InschrijvingsForm({ activiteiten = [], saveInschrijving,
       userId: inschrijving?.userId,
       activiteitId: inschrijving?.activiteitId,
       datum: inschrijving?.datum,
-      // activiteit: activiteit,
     },
   });
 
   const onSubmit = async (data) => {
+    console.log('submitted');
     if (!isValid) return;
     console.log(JSON.stringify(data));
 
     await saveInschrijving(data, {
-      throwOnError: false,
+      throwOnError: true,
       onSuccess: () => { reset(); },
     });
 
     await updateActiviteit({
-      id: id,
+      id: Number(id),
       ...newActiviteit
     }, {
       throwOnError: false,
@@ -78,7 +79,7 @@ export default function InschrijvingsForm({ activiteiten = [], saveInschrijving,
           {errors.userId && <div className="form-text text-danger">{errors.userId.message}</div>}
         </div>
         {/* activiteit */}
-        {/* <div className="mb-3">
+        <div className="mb-3">
           <label htmlFor="activitieten" className="form-label">
             Activiteit
           </label>
@@ -90,13 +91,14 @@ export default function InschrijvingsForm({ activiteiten = [], saveInschrijving,
             required
           >
             <option value="">Selecteer een activiteit</option>
-            {activiteiten.map((activiteit) => (
+{/* activiteiten.find(act => act.id === Number(id)) */}
+            {activiteiten.filter(act => act.id === Number(id)).map((activiteit) => (
               <option key={activiteit.id} value={activiteit.id}>
                 {activiteit.naam}: {activiteit.beschrijving} | {new Date(activiteit.datum).toLocaleString()}
               </option>
             ))}
           </select>
-        </div> */}
+        </div>
         <div className="clearfix">
           <div className="btn-group float-end">
             <button type='submit' className="btn btn-primary">
