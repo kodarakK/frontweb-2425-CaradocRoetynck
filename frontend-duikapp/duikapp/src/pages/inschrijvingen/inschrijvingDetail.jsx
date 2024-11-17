@@ -9,6 +9,7 @@ export default function InschrijvingDetail({ inschrijving, onDelete }) {
     activiteit,
   } = inschrijving;
 
+  const dateInschrijving = new Date(inschrijving.datum);
   const date = new Date(inschrijving.Activiteit.datum);
 
   return (
@@ -18,8 +19,8 @@ export default function InschrijvingDetail({ inschrijving, onDelete }) {
         {inschrijving.User.firstName} {inschrijving.User.lastName}
       </h5>
       <h6 className='card-subtitle mb-2 text-muted'>{email}</h6>
-      <p className='card-text'>{inschrijving.Activiteit.naam}: {inschrijving.Activiteit.beschrijving}</p>
-      <p className='card-text'>datum: {date.toLocaleString({ hour12: true })}</p>
+      <p className='card-text'>{inschrijving.Activiteit.naam}: {inschrijving.Activiteit.beschrijving}{/* | {dateInschrijving.toLocaleString()}*/}</p>
+      <p className='card-text'>datum: {date.toLocaleString()}</p>
       <p className='card-text'>aantal plaatsen: {inschrijving.Activiteit.aantalPlaatsen}</p>
       <button
         className='btn btn-danger'
