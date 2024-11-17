@@ -9,7 +9,7 @@ export default function InschrijvingsLijst() {
   const { data: inschrijvingen = [], isLoading, error } = useSWR('inschrijvingen', getAll);
   const { trigger: deleteItem, error: deleteError } = useSWRMutation('inschrijvingen', deleteById);
 
-  console.log(inschrijvingen)
+  // console.log(inschrijvingen)
 
   return (
     <>
