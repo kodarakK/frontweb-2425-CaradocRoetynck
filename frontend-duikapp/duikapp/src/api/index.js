@@ -16,11 +16,15 @@ export const getById = async (url, {arg: id}) => {
   return data.items;
 };
 
-export const save = async (url, {arg: body}) => {
-  await axios.post(`${baseUrl}/${url}`, body);
+export const save = async (url, {arg: {id, ...data}}) => {
+  await axios({
+    method: id ? 'PUT' : 'POST',
+    url: `${baseUrl}/${url}/${id ??''}`,
+    data,
+  });
 };
 
-// export const updateById = async (url, {arg: id}) => {
-//   const {data} = await axios.put(`${baseUrl}/${url}/${id}`);
-//   return data.items;
-// }
+export const updateById = async (url, {arg: body}) => {
+  const { id, ...data} = body;
+  await axios.put(`${baseUrl}/${url}/${id}`, data);
+}

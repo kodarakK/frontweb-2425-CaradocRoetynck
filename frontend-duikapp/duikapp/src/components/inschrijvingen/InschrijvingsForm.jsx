@@ -1,5 +1,9 @@
 import { act } from "react";
 import { useForm } from "react-hook-form";
+import { useNavigate } from "react-router-dom";
+import useSWRMutation from "swr/mutation";
+import useSWR from "swr";
+import { updateById, getById } from "../../api";
 
 const EMPTY_INSCHRIJVING = {
   userId: 0,
@@ -14,16 +18,25 @@ const validationRules = {
   },
 };
 
-export default function InschrijvingsForm({ activiteiten = [], saveInschrijving }) {
+export default function InschrijvingsForm({ activiteiten = [], saveInschrijving, updateActiviteit, activiteit = EMPTY_INSCHRIJVING, id }) {
+  const navigate = useNavigate();
   const inschrijving = EMPTY_INSCHRIJVING;
 
-  const { register, handleSubmit, reset, formState: {errors, isValid}} = useForm({
+  const newActiviteit = {
+    aantalPlaatsen: activiteit.aantalPlaatsen - 1,
+    ...activiteit,
+  }
+  
+  console.log(updateActiviteit);
+
+  const { register, handleSubmit, reset, formState: { errors, isValid } } = useForm({
     mode: 'onBlur',
     defaultValues: {
       userId: inschrijving?.userId,
       activiteitId: inschrijving?.activiteitId,
       datum: inschrijving?.datum,
-    }
+      // activiteit: activiteit,
+    },
   });
 
   const onSubmit = async (data) => {
@@ -33,7 +46,17 @@ export default function InschrijvingsForm({ activiteiten = [], saveInschrijving 
     await saveInschrijving(data, {
       throwOnError: false,
       onSuccess: () => { reset(); },
+    });
+
+    await updateActiviteit({
+      id: id,
+      ...newActiviteit
+    }, {
+      throwOnError: false,
+      onSuccess: () => navigate('/inschrijvingen'),
     })
+
+
   }
   return (
     <>
@@ -55,7 +78,7 @@ export default function InschrijvingsForm({ activiteiten = [], saveInschrijving 
           {errors.userId && <div className="form-text text-danger">{errors.userId.message}</div>}
         </div>
         {/* activiteit */}
-        <div className="mb-3">
+        {/* <div className="mb-3">
           <label htmlFor="activitieten" className="form-label">
             Activiteit
           </label>
@@ -73,7 +96,7 @@ export default function InschrijvingsForm({ activiteiten = [], saveInschrijving 
               </option>
             ))}
           </select>
-        </div>
+        </div> */}
         <div className="clearfix">
           <div className="btn-group float-end">
             <button type='submit' className="btn btn-primary">

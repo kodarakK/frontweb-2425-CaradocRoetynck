@@ -1,8 +1,11 @@
 import Activiteit from '../../components/activiteiten/Activiteit.jsx';
 import Duik from '../../components/activiteiten/Duik';
 import Training from '../../components/activiteiten/Training';
+import { Link } from 'react-router-dom';
+import { IoPencilOutline } from 'react-icons/io5';
 
 export default function ActiviteitDetails({
+  id,
   type,
   naam,
   beschrijving,
@@ -11,13 +14,18 @@ export default function ActiviteitDetails({
   plaats,
   isJeugd,
 }) {
-  console.log(type);
+  // console.log(id);
   switch (type.toLowerCase()) {
     case 'duik': {
       return (
         <>
+        <div>
           <Duik {...{ naam, beschrijving, datum, aantalPlaatsen, plaats, isJeugd }} />
+          <Link to={`/inschrijvingen/edit/${id}`} className='btn btn-primary'>
+            Schrijf in
+          </Link>
           {/* <div>duik</div> */}
+        </div>
         </>
       );
     }
@@ -26,6 +34,9 @@ export default function ActiviteitDetails({
       return (
         <>
           <Training {...{ naam, beschrijving, datum, plaats, isJeugd }} />
+          <Link to={`/inschrijvingen/edit/${id}`} className='btn btn-primary'>
+            Schrijf in
+          </Link>
           {/* <div>triaingng</div> */}
         </>
       );
@@ -34,6 +45,7 @@ export default function ActiviteitDetails({
     default:
       return (
         <>
+        <div>
           <Activiteit
             {...{
               type,
@@ -45,6 +57,11 @@ export default function ActiviteitDetails({
               isJeugd,
             }}
           />
+          <Link to={`/inschrijvingen/edit/${id}`} className='btn btn-primary'>
+            {/* <IoPencilOutline /> */}
+            Schrijf in
+          </Link>
+        </div>
         </>
       );
   }

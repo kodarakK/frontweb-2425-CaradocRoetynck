@@ -21,11 +21,11 @@ export default function InschrijvingsLijst() {
             </AsyncData>
           </div>
         ))}
-      <div className="clearfix">
+      <button className="btn btn-primaty">
         <Link to='/inschrijvingen/add' className='btn btn-primary '>
           Inschrijving toevoegen
         </Link>
-      </div>
+      </button>
     </>
   )
 }
