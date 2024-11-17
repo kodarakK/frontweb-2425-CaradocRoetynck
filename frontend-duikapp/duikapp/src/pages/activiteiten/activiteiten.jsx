@@ -18,7 +18,7 @@ export default function ActiviteitenWrapper() {
   return (
     <>
       <h1>Activiteiten / agenda</h1>
-      {console.log(activiteiten)}
+      {/* {console.log(activiteiten)} */}
       {activiteiten
         .sort((a, b) => a.id - b.id)
         .map((activiteit) => (

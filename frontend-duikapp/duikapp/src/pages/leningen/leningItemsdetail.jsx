@@ -14,6 +14,9 @@ const LeningItemsDetail = ({
   isOctopus,
   onDelete,
 }) => {
+
+  
+
   switch (type.toLowerCase()) {
     case 'jacket': {
       return (

@@ -1,0 +1,25 @@
+import useSWR from 'swr';
+import { getAll, deleteById } from '../../api';
+import useSWRMutation from 'swr/mutation';
+import AsyncData from '../../components/AsyncData';
+import InschrijvingDetail from './inschrijvingDetail';
+
+export default function InschrijvingsLijst() {
+  const { data: inschrijvingen = [], isLoading, error } = useSWR('inschrijvingen', getAll);
+  const { trigger: deleteItem, error: deleteError } = useSWRMutation('inschrijvingen', deleteById);
+
+  return (
+    <>
+      <h1>Inschrijvingslijst</h1>
+      {inschrijvingen
+        .sort((a, b) => a.id - b.id)
+        .map((inschrijving) => (
+          <div className='mt-4'>
+            <AsyncData loading={isLoading} error={error || deleteError}>
+              {error ? null : <InschrijvingDetail inschrijving={inschrijving} onDelete={deleteItem} />}
+            </AsyncData>
+          </div>
+        ))}
+    </>
+  )
+}

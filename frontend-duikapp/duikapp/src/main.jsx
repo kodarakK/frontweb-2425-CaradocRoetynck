@@ -12,6 +12,8 @@ import ItemsList from './pages/items/itemslist';
 import Item from './components/items/item';
 import ItemsDetails from './pages/items/itemsdetail';
 import AddOrEditItem from './pages/items/AddOrEditItem.jsx';
+import InschrijvingsLijst from './pages/inschrijvingen/InschrijvingsLijst.jsx';
+import LeningItemsDetail from './pages/leningen/leningItemsdetail.jsx';
 
 const router = createBrowserRouter([
   {
@@ -38,9 +40,24 @@ const router = createBrowserRouter([
           },
           {
             path: ':id',
-            element: null,
+            element: <LeningItemsDetail />,
           },
         ],
+      },
+      {
+        path: 'inschrijvingen',
+        children: [
+          {
+            index: true,
+            element: <InschrijvingsLijst />,
+          },
+          {
+            path: ':id',
+            element: null,
+          }
+          
+        ]
+
       },
       {
         path: 'admin/inventaris',
