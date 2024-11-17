@@ -20,9 +20,9 @@ export default function InschrijvingDetail({ inschrijving, onDelete }) {
     <div className='card'>
       <div className='card-body'>
         <h5 className='card-title'>
-          {inschrijving.User.firstName} {inschrijving.User.lastName}
+          {inschrijving.User.firstName} {inschrijving.User.lastName} | datum ingeschreven: {new Date(inschrijving.datum).toLocaleString()}
         </h5>
-        <h6 className='card-subtitle mb-2 text-muted'>{email}</h6>
+        <h6 className='card-subtitle mb-2 text-muted'>{inschrijving.User.email}</h6>
         <p className='card-text'>{inschrijving.Activiteit.naam}: {inschrijving.Activiteit.beschrijving}</p>
         <p className='card-text'>datum: {date.toLocaleString()}</p>
         <p className='card-text'>aantal plaatsen: {inschrijving.Activiteit.aantalPlaatsen}</p>
