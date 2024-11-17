@@ -3,6 +3,7 @@ import { getAll, deleteById } from '../../api';
 import useSWRMutation from 'swr/mutation';
 import AsyncData from '../../components/AsyncData';
 import InschrijvingDetail from './inschrijvingDetail';
+import { Link } from 'react-router-dom';
 
 export default function InschrijvingsLijst() {
   const { data: inschrijvingen = [], isLoading, error } = useSWR('inschrijvingen', getAll);
@@ -20,6 +21,11 @@ export default function InschrijvingsLijst() {
             </AsyncData>
           </div>
         ))}
+      <div className="clearfix">
+        <Link to='/inschrijvingen/add' className='btn btn-primary '>
+          Inschrijving toevoegen
+        </Link>
+      </div>
     </>
   )
 }

@@ -16,6 +16,10 @@ export const getById = async (url, {arg: id}) => {
   return data.items;
 };
 
+export const save = async (url, {arg: body}) => {
+  await axios.post(`${baseUrl}/${url}`, body);
+};
+
 // export const updateById = async (url, {arg: id}) => {
 //   const {data} = await axios.put(`${baseUrl}/${url}/${id}`);
 //   return data.items;

@@ -19,18 +19,18 @@ export const getById = async (id: number) => {
     });
 };
 
-export const create = async ({ idActiviteit, idUser, inschrijvingsDatum }: any): Promise<InschrijvingCreateInput> => {
+export const create = async ({ activiteitId, userId, datum}: any): Promise<InschrijvingCreateInput> => {
   return await prisma.inschrijving.create({
     data: {
-      datum: inschrijvingsDatum,
+      datum: datum,
       User: {
         connect: {
-          id: idUser,
+          id: Number(userId),
         },
       },
       Activiteit: {
         connect: {
-          id: idActiviteit,
+          id: Number(activiteitId),
         },
       },
     },
