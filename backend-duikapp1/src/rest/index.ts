@@ -8,7 +8,7 @@ import installInschrijvingRouter from './inschrijving';
 import type { DuikAppContext, DuikAppState, KoaApplication } from '../types/koa';
 
 export default (app: KoaApplication) => {
-  const router = new Router<DuikAppState, DuikAppContext>({prefix:'/api'});
+  const router = new Router<DuikAppState, DuikAppContext>({ prefix: '/api' });
 
   installUserRouter(router);
   installItemRouter(router);

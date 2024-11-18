@@ -1,14 +1,17 @@
 import Router from '@koa/router';
-import * as inschrijvingService from '../service/inschrijvingen';
-import type { DuikAppContext, DuikAppState, KoaContext, KoaRouter } from '../types/koa';
-import type { 
-  CreateInschrijvingRequest, 
-  CreateInschrijvingResponse, 
-  GetAllInschrijvingResponse, 
-  GetInschrijvingByIdResponse, 
-  UpdateInschrijvingResponse, 
-} from '../types/inschrijving';
-import type { IdParams } from '../types/common';
+import handleDBError from '../service/_handleDBErrors.js';
+import * as inschrijvingService from '../service/inschrijvingen.js';
+import type { DuikAppContext, DuikAppState, KoaContext, KoaRouter } from '../types/koa.js';
+import type {
+  CreateInschrijvingRequest,
+  CreateInschrijvingResponse,
+  GetAllInschrijvingResponse,
+  GetInschrijvingByIdResponse,
+  UpdateInschrijvingResponse,
+} from '../types/inschrijving.js';
+import type { IdParams } from '../types/common.js';
+import Joi from 'joi';
+import validate from '../core/validation.js';
 
 const getAllInschrijvingen = async (ctx: KoaContext<GetAllInschrijvingResponse>) => {
   ctx.body = {
@@ -16,47 +19,65 @@ const getAllInschrijvingen = async (ctx: KoaContext<GetAllInschrijvingResponse>)
   };
 };
 
+getAllInschrijvingen.validationScheme = null;
+
 const getInsById = async (ctx: KoaContext<GetInschrijvingByIdResponse, IdParams>) => {
   ctx.body = await inschrijvingService.getById(Number(ctx.params.id));
+};
+
+getInsById.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive(),
+  },
 };
 
 const createInschrijving = async (ctx: KoaContext<CreateInschrijvingResponse, void, CreateInschrijvingRequest>) => {
   const newItem = await inschrijvingService.create(
     {
       ...ctx.request.body,
-      user: Number(ctx.request.body.userId),
-      activiteit: Number(ctx.request.body.activiteitId),
+      userId: Number(ctx.request.body.userId),
+      activiteitId: Number(ctx.request.body.activiteitId),
       datum: new Date(ctx.request.body.datum),
     },
   );
+
   ctx.body = newItem;
 };
 
+createInschrijving.validationScheme = {
+  body: {
+    activiteitId: Joi.number().integer().positive(),
+    userId: Joi.number().integer().positive(),
+    datum: Joi.date().less('now'),
+  },
+};
+
 const updateInschrijving = async (ctx: KoaContext<UpdateInschrijvingResponse, IdParams, CreateInschrijvingRequest>) => {
-  ctx.body = {
-    items: await inschrijvingService.updateById(
-      Number(ctx.params.id),
-      {
-        ...ctx.request.body,
-        user: Number(ctx.request.body.userId),
-        activiteit: Number(ctx.request.body.activiteitId),
-        datum: new Date(ctx.request.body.datum),
-      },
-    ),
-  };
+  ctx.body = await inschrijvingService.updateById(ctx.params.id, ctx.request.body);
+};
+
+updateInschrijving.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive(),
+  },
+  body: {
+    activiteitId: Joi.number().integer().positive(),
+    userId: Joi.number().integer().positive(),
+    datum: Joi.date().less('now'),
+  },
 };
 
 const deleteInschrijving = async (ctx: KoaContext<void, IdParams>) => {
-  await inschrijvingService.deleteById(Number(ctx.params.id)); 
+  await inschrijvingService.deleteById(Number(ctx.params.id));
 };
 
 export default (parent: KoaRouter) => {
-  const router = new Router<DuikAppState, DuikAppContext>({prefix: '/inschrijvingen'});
+  const router = new Router<DuikAppState, DuikAppContext>({ prefix: '/inschrijvingen' });
 
-  router.get('/', getAllInschrijvingen);
-  router.get('/:id', getInsById);
-  router.post('/', createInschrijving);
-  router.put('/:id', updateInschrijving);
+  router.get('/', validate(getAllInschrijvingen.validationScheme), getAllInschrijvingen);
+  router.get('/:id', validate(getInsById.validationScheme), getInsById);
+  router.post('/', validate(createInschrijving.validationScheme), createInschrijving);
+  router.put('/:id', validate(updateInschrijving.validationScheme), updateInschrijving);
   router.delete('/:id', deleteInschrijving);
 
   parent.use(router.routes()).use(router.allowedMethods());

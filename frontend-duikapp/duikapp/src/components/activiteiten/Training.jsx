@@ -7,11 +7,13 @@ export default function Training({
 }) {
   return (
     <>
-      <h3>{naam}</h3>
-      <div>{beschrijving}</div>
-      <div>{datum}</div>
-      <div>{plaats}</div>
-      <div>{isJeugd}</div>
+    <div className="card-body">
+      <h3 className="card-title">{naam}</h3>
+      <div className="card-subtitle mb-2">{beschrijving}</div>
+      <div className="card-text">{datum}</div>
+      <div className="card-text">{plaats}</div>
+      <div className="card-text">{isJeugd}</div>
+    </div>
     </>
   );
 }

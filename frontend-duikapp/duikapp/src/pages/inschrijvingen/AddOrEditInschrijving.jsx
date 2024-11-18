@@ -16,14 +16,14 @@ export default function AddOrEditInschrijving() {
   const {
     trigger: saveInschrijving,
     error: saveError,
-    isLoading: saveLoading
+    isLoading: saveLoading,
   } = useSWRMutation('inschrijvingen', save);
 
   const {
     trigger: updateInschrijving,
     error: updateError,
-    isLoading: updateLoading
-  } = useSWRMutation(`activiteiten`, save);
+    isLoading: updateLoading,
+  } = useSWRMutation('activiteiten', save);
 
   return (
     <>

@@ -27,4 +27,4 @@ export const save = async (url, {arg: {id, ...data}}) => {
 export const updateById = async (url, {arg: body}) => {
   const { id, ...data} = body;
   await axios.put(`${baseUrl}/${url}/${id}`, data);
-}
+};

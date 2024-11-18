@@ -2,10 +2,10 @@ import Router from '@koa/router';
 import type { Context } from 'koa';
 import * as activiteitService from '../service/activiteiten';
 import type { DuikAppContext, DuikAppState, KoaContext, KoaRouter } from '../types/koa';
-import type { 
-  CreateActiviteitRequest, 
-  CreateActiviteitResponse, 
-  UpdateActiviteitRequest, 
+import type {
+  CreateActiviteitRequest,
+  CreateActiviteitResponse,
+  UpdateActiviteitRequest,
   UpdateActiviteitResponse,
 } from '../types/activiteit';
 import type { IdParams } from '../types/common';
@@ -25,8 +25,9 @@ const getActiviteitById = async (ctx: Context) => {
 
 const createActiviteit = async (ctx: KoaContext<CreateActiviteitResponse, void, CreateActiviteitRequest>) => {
   const newActiviteit = await activiteitService.create({
-    ... ctx.request.body,
+    ...ctx.request.body,
     datum: new Date(ctx.request.body.datum),
+    aantalPlaatsen: Number(ctx.request.body.aantalPlaatsen),
   });
   ctx.body = newActiviteit;
 };
@@ -34,13 +35,15 @@ const createActiviteit = async (ctx: KoaContext<CreateActiviteitResponse, void, 
 const updateActiviteit = async (
   ctx: KoaContext<UpdateActiviteitResponse, IdParams, UpdateActiviteitRequest>,
 ) => {
-  ctx.body = { items: await activiteitService.updateById(
-    Number(ctx.params.id),
-    {
-      ...ctx.request.body,
-      id: Number(ctx.params.id),
-    },
-  )};
+  ctx.body = {
+    items: await activiteitService.updateById(
+      Number(ctx.params.id),
+      {
+        ...ctx.request.body,
+        id: Number(ctx.params.id),
+      },
+    )
+  };
 };
 
 const deleteActiviteit = async (

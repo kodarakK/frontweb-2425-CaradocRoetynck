@@ -15,8 +15,6 @@ const LeningItemsDetail = ({
   onDelete,
 }) => {
 
-  
-
   switch (type.toLowerCase()) {
     case 'jacket': {
       return (

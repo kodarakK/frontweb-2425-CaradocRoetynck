@@ -6,28 +6,28 @@ export default function Navbar() {
       <div className='container-fluid flex-column flex-sm-row align-items-start align-items-sm-center'>
         <div className='nav-item my-2 mx-sm-3 my-sm-0'>
           <NavLink className='nav-link' to='/home'>
-            Home 
+            Home
           </NavLink>
         </div>
         <div className='nav-item my-2 mx-sm-3 my-sm-0'>
-          <NavLink className='nav-link' to='/activiteitenWrapper'>
+          <NavLink className='nav-link' to='/activiteiten'>
             Activiteiten / Agenda
           </NavLink>
         </div>
         <div className='nav-item my-2 mx-sm-3 my-sm-0'>
           <NavLink className='nav-link' to='/inschrijvingen'>
-            Inschrijvingen 
+            Inschrijvingen
           </NavLink>
         </div>
         <div className='nav-item my-2 mx-sm-3 my-sm-0'>
           <NavLink className='nav-link' to='/leningen'>
             Uitleningen
           </NavLink>
-        </div>       
+        </div>
         {/* laatste pagina op navbar tijdelijk tegen admin auth */}
         <div className='nav-item my-2 mx-sm-3 my-sm-0'>
           <NavLink className='nav-link' to='/admin/inventaris'>
-            Inventaris 
+            Inventaris
           </NavLink>
         </div>
         <div className='flex-grow-1'></div>

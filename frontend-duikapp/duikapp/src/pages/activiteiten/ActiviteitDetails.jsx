@@ -3,8 +3,9 @@ import Duik from '../../components/activiteiten/Duik';
 import Training from '../../components/activiteiten/Training';
 import { Link } from 'react-router-dom';
 import { IoPencilOutline } from 'react-icons/io5';
+import { memo } from 'react';
 
-export default function ActiviteitDetails({
+const ActiviteitDetailsMemoized = memo(function ActiviteitDetails({
   id,
   type,
   naam,
@@ -19,13 +20,12 @@ export default function ActiviteitDetails({
     case 'duik': {
       return (
         <>
-        <div>
-          <Duik {...{ naam, beschrijving, datum, aantalPlaatsen, plaats, isJeugd }} />
-          <Link to={`/inschrijvingen/edit/${id}`} className='btn btn-primary'>
-            Schrijf in
-          </Link>
-          {/* <div>duik</div> */}
-        </div>
+          <div className='card'>
+            <Duik {...{ naam, beschrijving, datum, aantalPlaatsen, plaats, isJeugd }} />
+            <Link to={`/activiteiten/edit/${id}`} className='btn btn-primary clear-fix'>
+              <IoPencilOutline />
+            </Link>
+          </div >
         </>
       );
     }
@@ -33,11 +33,12 @@ export default function ActiviteitDetails({
     case 'training': {
       return (
         <>
-          <Training {...{ naam, beschrijving, datum, plaats, isJeugd }} />
-          <Link to={`/inschrijvingen/edit/${id}`} className='btn btn-primary'>
-            Schrijf in
-          </Link>
-          {/* <div>triaingng</div> */}
+          <div className='card'>
+            <Training {...{ naam, beschrijving, datum, plaats, isJeugd }} />
+            <Link to={`/activiteiten/edit/${id}`} className='btn btn-primary'>
+              <IoPencilOutline />
+            </Link>
+          </div>
         </>
       );
     }
@@ -45,24 +46,25 @@ export default function ActiviteitDetails({
     default:
       return (
         <>
-        <div>
-          <Activiteit
-            {...{
-              type,
-              naam,
-              beschrijving,
-              datum,
-              aantalPlaatsen,
-              plaats,
-              isJeugd,
-            }}
-          />
-          <Link to={`/inschrijvingen/edit/${id}`} className='btn btn-primary'>
-            {/* <IoPencilOutline /> */}
-            Schrijf in
-          </Link>
-        </div>
+          <div className='card'>
+            <Activiteit
+              {...{
+                type,
+                naam,
+                beschrijving,
+                datum,
+                aantalPlaatsen,
+                plaats,
+                isJeugd,
+              }}
+            />
+            <Link to={`/activiteiten/edit/${id}`} className='btn btn-primary'>
+              <IoPencilOutline />
+            </Link>
+          </div>
         </>
       );
   }
-}
+});
+
+export default ActiviteitDetailsMemoized;

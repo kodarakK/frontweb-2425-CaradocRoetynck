@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './index.css';
-import {createBrowserRouter, RouterProvider, Navigate} from 'react-router-dom';
+import { createBrowserRouter, RouterProvider, Navigate } from 'react-router-dom';
 import Layout from './pages/layout';
 import NotFound from './pages/notfound';
 import Home from './pages/home/home';
@@ -16,6 +16,7 @@ import InschrijvingsLijst from './pages/inschrijvingen/InschrijvingsLijst.jsx';
 import LeningItemsDetail from './pages/leningen/leningItemsdetail.jsx';
 import AddOrEditInschrijving from './pages/inschrijvingen/AddOrEditInschrijving';
 import InschrijvingDetail from './pages/inschrijvingen/inschrijvingDetail.jsx';
+import AddOrEditActiviteit from './pages/activiteiten/AddOrEditActiviteit.jsx';
 
 const router = createBrowserRouter([
   {
@@ -23,15 +24,28 @@ const router = createBrowserRouter([
     children: [
       {
         path: '/',
-        element: <Navigate  to='home'/>, 
+        element: <Navigate to='home' />,
       },
       {
         path: 'home',
         element: <Home />,
       },
       {
-        path: 'activiteitenWrapper',
-        element: <ActiviteitenWrapper />,
+        path: 'activiteiten',
+        children: [
+          {
+            index: true,
+            element: <ActiviteitenWrapper />
+          },
+          {
+            path: 'add',
+            element: <AddOrEditActiviteit />
+          },
+          {
+            path: 'edit/:id',
+            element: <AddOrEditActiviteit />
+          }
+        ]
       },
       {
         path: 'leningen',
@@ -55,17 +69,17 @@ const router = createBrowserRouter([
           },
           {
             path: ':id',
-            element: <InschrijvingDetail />
+            element: <InschrijvingDetail />,
           },
           {
             path: 'add',
-            element: <AddOrEditInschrijving />
+            element: <AddOrEditInschrijving />,
           },
           {
             path: 'edit/:id',
-            element: <AddOrEditInschrijving />
-          }
-        ]
+            element: <AddOrEditInschrijving />,
+          },
+        ],
       },
       {
         path: 'admin/inventaris',

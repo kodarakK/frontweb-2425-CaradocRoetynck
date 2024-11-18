@@ -14,7 +14,7 @@ export default function InschrijvingDetail({ inschrijving, onDelete }) {
 
   const handleDelete = () => {
     onDelete(id);
-  }
+  };
 
   return (
     <div className='card'>

@@ -1,0 +1,204 @@
+import { useForm } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
+
+const EMPTY_ACTIVITEIT = {
+  type: '',
+  naam: '',
+  beschrijving: '',
+  datum: new Date(),
+  isJeugd: false,
+  plaats: '',
+  aantalPlaatsen: 0,
+};
+
+const validationRules = {
+  type: {
+    required: 'type activiteit is vereist',
+    message: 'type activiteit is vereist',
+  },
+  naam: {
+    required: 'naam activiteit is vereist',
+    message: 'naam activiteit is vereist',
+  },
+  beschrijving: {
+    required: 'beschrijving activiteit is vereist',
+    message: 'beschrijving activiteit is vereist',
+  },
+  datum: {
+    required: 'datum activiteit is vereist',
+    message: 'datum activiteit is vereist',
+    valueAsDate: true,
+  },
+  plaats: {
+    required: 'plaats actviteit is vereist',
+    message: 'plaats actviteit is vereist',
+  },
+  aantalPlaatsen: {
+    required: 'aantal plaatsen is vereist',
+    message: 'aantal plaatsen is vereist',
+  },
+};
+
+const types = [
+  'Duik',
+  'Training',
+  'Uitstap',
+  'Opleiding',
+  'Bar',
+  'Droge Training',
+  'Vergadering',
+]
+
+export default function ActiviteitsForm({ activiteit = EMPTY_ACTIVITEIT, saveActiviteit }) {
+  const navigate = useNavigate();
+  // const activiteit = EMPTY_ACTIVITEIT;
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: {
+      errors,
+      isValid,
+    },
+  } = useForm({
+    mode: 'onBlur',
+    defaultValues: {
+      type: EMPTY_ACTIVITEIT.type,
+      naam: EMPTY_ACTIVITEIT.naam,
+      beschrijving: EMPTY_ACTIVITEIT.beschrijving,
+      datum: EMPTY_ACTIVITEIT.datum,
+      isJeugd: EMPTY_ACTIVITEIT.isJeugd,
+      plaats: EMPTY_ACTIVITEIT.plaats,
+      aantalPlaatsen: EMPTY_ACTIVITEIT.aantalPlaatsen,
+    },
+  });
+
+  const onSubmit = async (data) => {
+    if (!isValid) return;
+
+    await saveActiviteit(
+      {
+        id: activiteit?.id,
+        ...data,
+      },
+      {
+        throwOnError: true,
+        onSucces: () => navigate('activiteiten'),
+      });
+  };
+
+  return (
+    <>
+      <form onSubmit={handleSubmit(onSubmit)} className="w-50 mb-3">
+        {/* type */}
+        <div className="mb-3">
+          <label htmlFor="type" className="form-label">
+            Type Activiteit
+          </label>
+          <select
+            {...register('type', validationRules.type)}
+            name="type"
+            id="type"
+            className="form-select"
+            required
+          >
+            <option value="" disabled>Selecteer een type</option>
+            {types.map(type => (
+              <option value={type}>{type}</option>
+            ))}
+          </select>
+          {errors.type && <p className='form-text text-danger'>{errors.type.message}</p>}
+        </div>
+        {/* naam */}
+        <div className='mb-3'>
+          <label htmlFor="naam" className="form-label">
+            Naam
+          </label>
+          <input
+            {...register('naam', validationRules.naam)}
+            id='naam'
+            placeholder='naam'
+            type="text"
+            className="form-control"
+            required
+          />
+          {errors.naam && <p className='form-text text-danger'>{errors.naam.message}</p>}
+        </div>
+        <div className='mb-3'>
+          <label htmlFor="beschrijving" className="form-label">
+            Beschrijving
+          </label>
+          <input
+            {...register('beschrijving', validationRules.beschrijving)}
+            id='beschrijving'
+            placeholder='beschrijving'
+            type="text"
+            className="form-control"
+            required
+          />
+          {errors.beschrijving && <p className='form-text text-danger'>{errors.beschrijving.message}</p>}
+        </div>
+        <div className="mb-3">
+          <label htmlFor="datum" className="form-label">
+            Datum
+          </label>
+          <input
+            {...register('datum', validationRules.datum)}
+            type="date"
+            className="form-control"
+            id='datum'
+            placeholder='datum'
+          />
+          {errors.datum && <p className='form-text text-danger'>{errors.datum.message}</p>}
+        </div>
+        <div className='mb-3'>
+          <label htmlFor="plaats" className="form-label">
+            Plaats
+          </label>
+          <input
+            {...register('plaats', validationRules.plaats)}
+            id='plaats'
+            placeholder='plaats'
+            type="text"
+            className="form-control"
+            required
+          />
+          {errors.plaats && <p className='form-text text-danger'>{errors.plaats.message}</p>}
+        </div>
+        <div className='mb-3'>
+          <label htmlFor="aantalPlaatsen" className="form-label">
+            Plaats
+          </label>
+          <input
+            {...register('aantalPlaatsen', validationRules.aantalPlaatsen)}
+            id='aantalPlaatsen'
+            placeholder='aantalPlaatsen'
+            type="number"
+            className="form-control"
+            required
+          />
+          {errors.aantalPlaatsen && <p className='form-text text-danger'>{errors.aantalPlaatsen.message}</p>}
+        </div>
+        <div className="mb-3 form-check">
+          <label htmlFor="isJeugd" className="form-label">
+            Jeugd
+          </label>
+          <input
+            {...register('isJeugd')}
+            id='isJeugd'
+            type="checkbox"
+            className="form-check-input"
+          />
+          {errors.isJeugd && <p className='form-text text-danger'>{errors.isJeugd.message}</p>}
+        </div>
+        <button type="submit" className='btn btn-primary'>
+          {activiteit?.id
+            ? "Sla Acvtitviteit op"
+            : "Voeg Activiteit toe"
+          }
+        </button>
+      </form>
+    </>
+  );
+}
