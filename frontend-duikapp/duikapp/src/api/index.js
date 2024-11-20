@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios from "axios";
 
 const baseUrl = import.meta.env.VITE_API_URL;
 
@@ -7,24 +7,24 @@ export const getAll = async (url) => {
   return data.items;
 };
 
-export const deleteById = async (url, {arg: id}) => {
+export const deleteById = async (url, { arg: id }) => {
   await axios.delete(`${baseUrl}/${url}/${id}`);
 };
 
-export const getById = async (url, {arg: id}) => {
-  const {data} =  await axios.get(`${baseUrl}/${url}/${id}`);
-  return data.items;
+export const getById = async (url) => {
+  const { data } = await axios.get(`${baseUrl}/${url}`);
+  return data;
 };
 
-export const save = async (url, {arg: {id, ...data}}) => {
+export const save = async (url, { arg: { id, ...data } }) => {
   await axios({
-    method: id ? 'PUT' : 'POST',
-    url: `${baseUrl}/${url}/${id ??''}`,
+    method: id ? "PUT" : "POST",
+    url: `${baseUrl}/${url}/${id ?? ""}`,
     data,
   });
 };
 
-export const updateById = async (url, {arg: body}) => {
-  const { id, ...data} = body;
+export const updateById = async (url, { arg: body }) => {
+  const { id, ...data } = body;
   await axios.put(`${baseUrl}/${url}/${id}`, data);
 };

@@ -1,5 +1,9 @@
-import { prisma } from '../data';
-import type { Activiteit, ActiviteitCreateInput, ActiviteitUpdateInput } from '../types/activiteit';
+import { prisma } from "../data";
+import type {
+  Activiteit,
+  ActiviteitCreateInput,
+  ActiviteitUpdateInput,
+} from "../types/activiteit";
 
 export const getAll = async (): Promise<Activiteit[]> => {
   return await prisma.activiteit.findMany();
@@ -13,8 +17,15 @@ export const getById = async (id: number) => {
   });
 };
 
-export const create = async ({ naam, type,
-  beschrijving, datum, plaats, aantalPlaatsen, isJeugd }: any): Promise<ActiviteitCreateInput> => {
+export const create = async ({
+  naam,
+  type,
+  beschrijving,
+  datum,
+  plaats,
+  aantalPlaatsen,
+  isJeugd,
+}: any): Promise<ActiviteitCreateInput> => {
   return await prisma.activiteit.create({
     data: {
       type: type,
@@ -28,8 +39,10 @@ export const create = async ({ naam, type,
   });
 };
 
-export const updateById = (id: number, { naam,
-  beschrijving, datum, plaats, aantalPlaatsen, isJeugd }: any): Promise<ActiviteitUpdateInput> => {
+export const updateById = (
+  id: number,
+  { naam, beschrijving, datum, plaats, aantalPlaatsen, isJeugd }: any,
+): Promise<ActiviteitUpdateInput> => {
   return prisma.activiteit.update({
     where: {
       id,
@@ -39,7 +52,7 @@ export const updateById = (id: number, { naam,
       beschrijving: beschrijving,
       datum: datum,
       plaats: plaats,
-      aantalPlaatsen: aantalPlaatsen,
+      aantalPlaatsen: Number(aantalPlaatsen),
       isJeugd: isJeugd,
     },
   });
