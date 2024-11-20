@@ -1,8 +1,11 @@
 import type { ParameterizedContext } from 'koa';
 import type Application from 'koa';
 import type Router from '@koa/router';
+import type { SessionInfo } from './auth.js';
 
-export interface DuikAppState { }
+export interface DuikAppState {
+  session: SessionInfo;
+};
 
 export interface DuikAppContext<
   Params = unknown,
@@ -28,7 +31,7 @@ export type KoaContext<
   ResponseBody
 >;
 
-export interface KoaApplication 
+export interface KoaApplication
   extends Application<DuikAppState, DuikAppContext> { }
 
 export interface KoaRouter extends Router<DuikAppState, DuikAppContext> { }

@@ -6,6 +6,7 @@ import installActiviteitRouter from './activiteit';
 import installHealthRouter from './health';
 import installInschrijvingRouter from './inschrijving';
 import type { DuikAppContext, DuikAppState, KoaApplication } from '../types/koa';
+import installSessionRouter from './session.js';
 
 export default (app: KoaApplication) => {
   const router = new Router<DuikAppState, DuikAppContext>({ prefix: '/api' });
@@ -16,6 +17,7 @@ export default (app: KoaApplication) => {
   installActiviteitRouter(router);
   installHealthRouter(router);
   installInschrijvingRouter(router);
+  installSessionRouter(router);
 
   app.use(router.routes()).use(router.allowedMethods());
 };

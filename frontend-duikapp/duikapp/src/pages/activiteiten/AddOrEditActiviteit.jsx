@@ -21,7 +21,7 @@ export default function AddOrEditActiviteit() {
   return (
     <>
       <h1>Add Or Edit Activiteit</h1>
-      <AsyncData  error={saveError || activiteitError} isLoading={activiteitLoading}>
+      <AsyncData error={saveError || activiteitError} isLoading={activiteitLoading}>
         <ActiviteitsForm activiteit={activiteit} saveActiviteit={saveActiviteit} />
       </AsyncData>
     </>

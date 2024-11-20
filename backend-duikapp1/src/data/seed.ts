@@ -1,10 +1,13 @@
 import { PrismaClient } from '@prisma/client';
 import { getLogger } from '../core/logging.js';
+import { hashPassword } from '../core/password.js';
+import roles from '../core/roles.js';
 
 const prisma = new PrismaClient();
 
 async function main() {
   // seed Users
+  const passwordHash = await hashPassword('12345678');
   await prisma.user.createMany({
     data: [
       {
@@ -12,12 +15,40 @@ async function main() {
         email: 'mock@data.be',
         firstName: 'mock',
         lastName: 'data',
+        passwordHash: passwordHash,
+        roles: [roles.ADMIN, roles.USER],
       },
       {
         id: 2,
         email: 'data@mock.be',
         firstName: 'data',
         lastName: 'mock',
+        passwordHash: passwordHash,
+        roles: [roles.ADMIN, roles.USER],
+      },
+      {
+        id: 3,
+        email: 'thomas.aelbrecht@hogent.be',
+        firstName: 'Thomas',
+        lastName: 'Aelbrecht',
+        passwordHash: passwordHash,
+        roles: [roles.ADMIN, roles.USER],
+      },
+      {
+        id: 4,
+        email: 'pieter.vanderhelst@hogent.be',
+        firstName: 'Pieter',
+        lastName: 'Vanderhelst',
+        passwordHash: passwordHash,
+        roles: [roles.USER],
+      },
+      {
+        id: 5,
+        firstName: 'Karine',
+        lastName: 'Samyn',
+        email: 'karine.samyn@hogent.be',
+        passwordHash: passwordHash,
+        roles: [roles.USER],
       },
     ],
   });

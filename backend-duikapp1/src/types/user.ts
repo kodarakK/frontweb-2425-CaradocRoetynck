@@ -1,44 +1,47 @@
-import type { Entity, ListResponse } from './common';
+import type { Prisma } from "@prisma/client";
+import type { Entity, ListResponse } from "./common";
 
 export interface User extends Entity {
-  // id: number ;
-  firstName: string ;
-  lastName: string ;
-  email: string ;
+  firstName: string;
+  lastName: string;
+  email: string;
+  passwordHash: string;
+  roles: Prisma.JsonValue;
 }
+
+export interface PublicUser
+  extends Pick<User, "id" | "firstName" | "lastName" | "email"> {}
 
 export interface UserCreateInput {
-  firstName: string ;
-  lastName: string ;
-  email: string ;
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: string;
 }
 
-export interface UserUpdateInput extends UserCreateInput { }
+export interface UserUpdateInput
+  extends Pick<UserCreateInput, "email" | "firstName" | "lastName"> {}
 
-export interface UpdateUserRequest extends UserCreateInput { }
-export interface CreateUserRequest extends UserUpdateInput { }
+export interface CreateUserRequest {
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: string;
+}
 
-export interface GetAllUsersResponse extends ListResponse<User> { }
-export interface GetUserByIdResponse extends User {
-  items: User;
-  // {
-  // email: string;
-  // id: number;
-  // firstName: string;
-  // lastName: string; 
-  // user: User;
-  // };
-};
+export interface UpdateUserRequest
+  extends Pick<UserCreateInput, "firstName" | "lastName" | "email"> {}
 
-export interface CreateUserResponse extends GetUserByIdResponse {
-  items :{
+export interface GetAllUsersResponse extends ListResponse<PublicUser> {}
+export interface GetUserByIdResponse extends PublicUser {}
 
-    // email: string;
-    // // id: number;
-    // firstName: string;
-    // lastName: string; 
-    createdAt: Date;
-    updatedAt: Date;
-  }
-};
-export interface UpdateUserResponse extends GetUserByIdResponse { }
+export interface CreateUserResponse extends GetUserByIdResponse {}
+export interface UpdateUserResponse extends GetUserByIdResponse {}
+
+export interface LoginRequest {
+  email: string;
+  password: string;
+}
+export interface LoginResponse {
+  token: string;
+}

@@ -23,7 +23,7 @@ export default tseslint.config(
         },
       ],
       "@stylistic/indent": ["error", 2, { SwitchCase: 1 }],
-      "@stylistic/quotes": ["error", "single"],
+      // "@stylistic/quotes": ["error", "dubble"],
       "@stylistic/semi": ["error", "always"],
       "@stylistic/comma-dangle": ["error", "always-multiline"],
       "@stylistic/no-tabs": ["error"],
@@ -41,5 +41,5 @@ export default tseslint.config(
       "@typescript-eslint/consistent-type-imports": "error",
       "@typescript-eslint/no-empty-object-type": "off",
     },
-  }
+  },
 );

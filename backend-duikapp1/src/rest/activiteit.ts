@@ -42,7 +42,7 @@ const updateActiviteit = async (
         ...ctx.request.body,
         id: Number(ctx.params.id),
       },
-    )
+    ),
   };
 };
 
