@@ -1,4 +1,5 @@
-export default function Training({
+import { memo } from "react";
+const Training = memo(function Training({
   naam,
   beschrijving,
   datum,
@@ -16,4 +17,6 @@ export default function Training({
     </div>
     </>
   );
-}
+});
+
+export default Training;

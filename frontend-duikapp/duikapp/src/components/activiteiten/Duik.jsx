@@ -1,4 +1,5 @@
-export default function Duik({
+import { memo } from "react";
+const Duik = memo(function Duik({
   naam,
   beschrijving,
   datum,
@@ -18,4 +19,6 @@ export default function Duik({
       </div>
     </>
   );
-}
+});
+
+export default Duik;

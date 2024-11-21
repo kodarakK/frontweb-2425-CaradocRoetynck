@@ -1,4 +1,6 @@
-export default function Activiteit({
+import { memo } from "react";
+
+const ActiviteitMemoized = memo(function Activiteit({
   type,
   naam,
   beschrijving,
@@ -17,4 +19,6 @@ export default function Activiteit({
       <div>{isJeugd}</div>
     </>
   );
-}
+});
+
+export default ActiviteitMemoized;
