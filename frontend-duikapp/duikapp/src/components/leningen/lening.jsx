@@ -5,6 +5,7 @@ import LeningItemsdetail from '../../pages/leningen/leningItemsdetail';
 
 const Lening = ({ lening, onDelete }) => {
   const handleDelete = () => {
+    console.log(lening);
     onDelete(lening.id);
   };
   // console.log(lening.User);

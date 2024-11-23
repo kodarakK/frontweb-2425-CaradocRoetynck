@@ -11,7 +11,7 @@ export default function ActiviteitenLijst({
           .sort((a, b) => new Date(a.datum) - new Date(b.datum))
           .map((activiteit) => (
             <div className="mt-4">
-              <ActiviteitDetailsMemoized {...activiteit} />
+              <ActiviteitDetailsMemoized {...activiteit} onDelete={handleDeleteActiviteit} />
             </div>
           ))}
       </div>

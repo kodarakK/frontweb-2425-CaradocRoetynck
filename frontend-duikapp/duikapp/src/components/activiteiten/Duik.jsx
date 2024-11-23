@@ -10,7 +10,7 @@ const Duik = memo(function Duik({
   return (
     <>
       <div className="card-body">
-        <h3 className="card-title">{naam}</h3>
+        <h3 className="card-title" data-cy="duikNaam">{naam}</h3>
         <div className="card-subtitle mb-2">{beschrijving}</div>
         <div className="card-text">{new Date(datum).toLocaleString()}</div>
         <div className="card-text">Aantal plaatsen: {aantalPlaatsen}</div>

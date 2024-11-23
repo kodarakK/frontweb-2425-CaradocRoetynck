@@ -35,6 +35,7 @@ const createActiviteit = async (
     aantalPlaatsen: Number(ctx.request.body.aantalPlaatsen),
   });
   ctx.body = newActiviteit;
+  ctx.status = 200;
 };
 
 const updateActiviteit = async (
@@ -48,6 +49,7 @@ const updateActiviteit = async (
 
 const deleteActiviteit = async (ctx: KoaContext<void, IdParams>) => {
   await activiteitService.deleteById(Number(ctx.params.id));
+  ctx.status = 204;
 };
 
 export default (parent: KoaRouter) => {

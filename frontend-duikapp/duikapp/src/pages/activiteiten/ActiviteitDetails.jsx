@@ -14,9 +14,11 @@ const ActiviteitDetailsMemoized = memo(function ActiviteitDetails({
   aantalPlaatsen,
   plaats,
   isJeugd,
+  onDelete,
 }) {
   // console.log(id);
   switch (type.toLowerCase()) {
+    /*
     case 'duik': {
       return (
         <>
@@ -42,13 +44,14 @@ const ActiviteitDetailsMemoized = memo(function ActiviteitDetails({
         </>
       );
     }
-
+*/
     default:
       return (
         <>
           <div className='card'>
             <Activiteit
               {...{
+                id,
                 type,
                 naam,
                 beschrijving,
@@ -56,11 +59,10 @@ const ActiviteitDetailsMemoized = memo(function ActiviteitDetails({
                 aantalPlaatsen,
                 plaats,
                 isJeugd,
+                onDelete,
               }}
             />
-            <Link to={`/activiteiten/edit/${id}`} className='btn btn-primary'>
-              <IoPencilOutline />
-            </Link>
+            
           </div>
         </>
       );

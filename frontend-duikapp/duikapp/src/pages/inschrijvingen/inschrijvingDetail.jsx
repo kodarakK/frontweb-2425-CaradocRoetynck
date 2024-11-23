@@ -26,7 +26,7 @@ export default function InschrijvingDetail({ inschrijving, onDelete }) {
         <p className='card-text'>{inschrijving.Activiteit.naam}: {inschrijving.Activiteit.beschrijving}</p>
         <p className='card-text'>datum: {date.toLocaleString()}</p>
         <p className='card-text'>aantal plaatsen: {inschrijving.Activiteit.aantalPlaatsen}</p>
-        <button className='btn btn-danger'>
+        <button className='btn btn-danger' onClick={handleDelete}>
           Delete
         </button>
       </div>

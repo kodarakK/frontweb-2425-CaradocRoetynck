@@ -85,7 +85,7 @@ export default function InschrijvingsForm({ activiteiten = [], saveInschrijving,
             name="activiteitId"
             required
           >
-            <option value="">Selecteer een activiteit</option>
+            {/* <option value="">Selecteer een activiteit</option> */}
             {/* activiteiten.find(act => act.id === Number(id)) */}
             {activiteiten.filter((act) => act.id === Number(id)).map((activiteit) => (
               <option key={activiteit.id} value={activiteit.id}>

@@ -25,23 +25,7 @@ export default function ActiviteitenWrapper() {
   return (
     <>
       <h1>Activiteiten / Agenda</h1>
-      <div className="input-group mb-3 w-50">
-        <input
-          type="search"
-          id="search"
-          className="form-control rounded"
-          placeholder="Search"
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-        />
-        <button
-          type="button"
-          className="btn btn-outline-primary"
-          onClick={() => setSearch(text)}
-        >
-          Search
-        </button>
-      </div>
+
       <div className="clearfix">
         <Link to="/activiteiten/add" className="btn btn-primary">
           Voeg Activiteit toe

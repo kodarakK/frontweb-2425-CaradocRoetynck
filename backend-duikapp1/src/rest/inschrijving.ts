@@ -12,6 +12,8 @@ import type {
 import type { IdParams } from '../types/common.js';
 import Joi from 'joi';
 import validate from '../core/validation.js';
+import * as activiteitenService from '../service/activiteiten.js';
+import type { GetActiviteitByIdResponse } from '../types/activiteit.js';
 
 const getAllInschrijvingen = async (ctx: KoaContext<GetAllInschrijvingResponse>) => {
   ctx.body = {
@@ -68,7 +70,16 @@ updateInschrijving.validationScheme = {
 };
 
 const deleteInschrijving = async (ctx: KoaContext<void, IdParams>) => {
+  // const inschrijving = await inschrijvingService.getById(Number(ctx.params.id));
+  // console.log(inschrijving);
+  // const activiteit = await activiteitenService.getById(inschrijving.activiteit.id);
+  // const nieuweActiviteit = { 
+  //   ...activiteit,
+  //   aantalPlaatsen: activiteit.aantalPlaatsen + 1,
+  // };
+  // await activiteitenService.updateById(Number(activiteit.id), { ...nieuweActiviteit });
   await inschrijvingService.deleteById(Number(ctx.params.id));
+  ctx.status = 204;
 };
 
 export default (parent: KoaRouter) => {

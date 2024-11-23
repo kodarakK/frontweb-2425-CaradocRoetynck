@@ -54,9 +54,6 @@ export default function ActiviteitsForm({
   saveActiviteit,
 }) {
   const navigate = useNavigate();
-  // const activiteit = EMPTY_ACTIVITEIT;
-  //
-  console.log(activiteit);
 
   const {
     register,
@@ -65,7 +62,7 @@ export default function ActiviteitsForm({
     formState: { errors, isValid },
   } = useForm({
     mode: "onBlur",
-    defaultValues: {
+    values: {
       type: activiteit?.type,
       naam: activiteit?.naam,
       beschrijving: activiteit?.beschrijving,
@@ -86,7 +83,7 @@ export default function ActiviteitsForm({
       },
       {
         throwOnError: true,
-        onSucces: () => navigate("activiteiten"),
+        onSuccess: () => navigate("/activiteiten"),
       },
     );
   };
@@ -105,6 +102,7 @@ export default function ActiviteitsForm({
             id="type"
             className="form-select"
             required
+            data-cy="activiteitType"
           >
             <option value="" disabled>
               Selecteer een type
@@ -129,6 +127,7 @@ export default function ActiviteitsForm({
             type="text"
             className="form-control"
             required
+            data-cy="activiteitNaam"
           />
           {errors.naam && (
             <p className="form-text text-danger">{errors.naam.message}</p>
@@ -145,6 +144,7 @@ export default function ActiviteitsForm({
             type="text"
             className="form-control"
             required
+            data-cy="activiteitBeschrijving"
           />
           {errors.beschrijving && (
             <p className="form-text text-danger">
@@ -158,10 +158,11 @@ export default function ActiviteitsForm({
           </label>
           <input
             {...register("datum", validationRules.datum)}
-            type="date"
+            type="datetime-local"
             className="form-control"
             id="datum"
             placeholder="datum"
+            data-cy="activiteitDatum"
           />
           {errors.datum && (
             <p className="form-text text-danger">{errors.datum.message}</p>
@@ -178,6 +179,7 @@ export default function ActiviteitsForm({
             type="text"
             className="form-control"
             required
+            data-cy="activiteitPlaats"
           />
           {errors.plaats && (
             <p className="form-text text-danger">{errors.plaats.message}</p>
@@ -194,6 +196,7 @@ export default function ActiviteitsForm({
             type="number"
             className="form-control"
             required
+            data-cy="activiteitAantalPlaatsen"
           />
           {errors.aantalPlaatsen && (
             <p className="form-text text-danger">
@@ -210,12 +213,14 @@ export default function ActiviteitsForm({
             id="isJeugd"
             type="checkbox"
             className="form-check-input"
+            data-cy="activiteitIsJeugd"
           />
           {errors.isJeugd && (
             <p className="form-text text-danger">{errors.isJeugd.message}</p>
           )}
         </div>
-        <button type="submit" className="btn btn-primary">
+        <button type="submit" className="btn btn-primary"
+          data-cy="activiteitSubmit">
           {activiteit?.id ? "Sla Acvtitviteit op" : "Voeg Activiteit toe"}
         </button>
       </form>

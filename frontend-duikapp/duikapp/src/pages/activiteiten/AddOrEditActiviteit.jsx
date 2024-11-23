@@ -18,8 +18,6 @@ export default function AddOrEditActiviteit() {
     isLoading: activiteitLoading,
   } = useSWR(id ? `activiteiten/${id}` : null, getById);
 
-  console.log(activiteit);
-
   return (
     <>
       <h1>Add Or Edit Activiteit</h1>
