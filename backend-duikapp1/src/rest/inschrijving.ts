@@ -82,6 +82,14 @@ const deleteInschrijving = async (ctx: KoaContext<void, IdParams>) => {
   ctx.status = 204;
 };
 
+// const deleteByIdAndUpdate = async (ctx: KoaContext<void, IdParams>) => {
+//   const inschr = await inschrijvingService.getById(Number(ctx.params.id));
+//   console.log( await inschr);
+//   const act = await activiteitenService.getById(Number(inschr.Activiteit.id));
+//   await activiteitenService.updateById(Number(inschr.Activiteit.id), { aantalPlaatsen: act?.aantalPlaatsen + 1});
+//   await inschrijvingService.deleteById(Number(ctx.params.id));
+// };
+
 export default (parent: KoaRouter) => {
   const router = new Router<DuikAppState, DuikAppContext>({ prefix: '/inschrijvingen' });
 
@@ -90,6 +98,7 @@ export default (parent: KoaRouter) => {
   router.post('/', validate(createInschrijving.validationScheme), createInschrijving);
   router.put('/:id', validate(updateInschrijving.validationScheme), updateInschrijving);
   router.delete('/:id', deleteInschrijving);
+  // router.delete('/:id/inschrijvingen', deleteByIdAndUpdate);
 
   parent.use(router.routes()).use(router.allowedMethods());
 };

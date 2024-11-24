@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 
-export default function InschrijvingDetail({ inschrijving, onDelete }) {
+export default function InschrijvingDetail({ inschrijving, onDelete, updateActiviteit }) {
   const {
     id,
     firstName: voornaam,
@@ -12,7 +12,12 @@ export default function InschrijvingDetail({ inschrijving, onDelete }) {
   const dateInschrijving = new Date(inschrijving.datum);
   const date = new Date(inschrijving.Activiteit.datum);
 
-  const handleDelete = () => {
+  const handleDelete = async () => {
+    await updateActiviteit({
+      id: inschrijving.Activiteit.id,
+      ...inschrijving.Activiteit,
+      aantalPlaatsen: inschrijving.Activiteit.aantalPlaatsen + 1,
+    });
     onDelete(id);
   };
 

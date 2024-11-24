@@ -28,7 +28,7 @@ export default function InschrijvingsForm({ activiteiten = [], saveInschrijving,
 
   const { register, handleSubmit, reset, formState: { errors, isValid } } = useForm({
     mode: 'onBlur',
-    defaultValues: {
+    values: {
       userId: inschrijving?.userId,
       activiteitId: inschrijving?.activiteitId,
       datum: inschrijving?.datum,

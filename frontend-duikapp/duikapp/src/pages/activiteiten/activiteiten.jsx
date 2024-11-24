@@ -19,7 +19,7 @@ export default function ActiviteitenWrapper() {
 
   const { trigger: deleteActiviteit, error: deleteError } = useSWRMutation(
     "activiteiten",
-    deleteById,
+    deleteById  ,
   );
 
   return (

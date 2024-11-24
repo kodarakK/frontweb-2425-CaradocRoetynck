@@ -1,6 +1,6 @@
 import useSWR from "swr";
 import UseSWRMutation from "swr/mutation";
-import { save, getById } from "../../api";
+import { save, getById, getAll } from "../../api";
 import ActiviteitsForm from "../../components/activiteiten/ActiviteitForm";
 import AsyncData from "../../components/AsyncData";
 import { useParams } from "react-router-dom";
@@ -18,15 +18,29 @@ export default function AddOrEditActiviteit() {
     isLoading: activiteitLoading,
   } = useSWR(id ? `activiteiten/${id}` : null, getById);
 
+  const {
+    data: activiteiten,
+    error: activiteitenError,
+    isLoading: activiteitenLoading,
+  } = useSWR('activiteiten', getAll);
+
+  const {
+    trigger: updateActiviteit,
+    error: updateError,
+    isLoading: updateLoading,
+  } = UseSWRMutation('activiteiten', save);
+
   return (
     <>
       <h1>Add Or Edit Activiteit</h1>
       <AsyncData
-        error={saveError || activiteitError}
-        isLoading={activiteitLoading}
+        error={saveError || activiteitError || activiteitenError || updateError}
+        isLoading={activiteitLoading || activiteitenLoading || updateLoading}
       >
         <ActiviteitsForm
           activiteit={activiteit}
+          activiteiten={activiteiten}
+          updateActiviteit={updateActiviteit}
           saveActiviteit={saveActiviteit}
         />
       </AsyncData>

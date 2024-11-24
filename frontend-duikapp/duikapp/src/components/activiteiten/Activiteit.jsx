@@ -21,14 +21,14 @@ const ActiviteitMemoized = memo(function Activiteit({
 
   return (
     <>
-      <div>
+      <div className="card-body">
 
-        <h3 data-cy="activiteitNaamDetail">{naam}</h3>
-        <div data-cy="activiteitBeschrijvingDetail">{beschrijving}</div>
-        <div data-cy="activiteitDatumDetail">{datum}</div>
-        <div data-cy="activiteitAantalPlaatsenDetail">Aantal plaatsen: {aantalPlaatsen}</div>
-        <div data-cy="activiteitPlaatsDetail">{plaats}</div>
-        <div data-cy="activiteitIsJeugdDetail">{isJeugd ? 'jeugd' : 'volwassen'}</div>
+        <h3 className="card-title" data-cy="activiteitNaamDetail">{naam}</h3>
+        <div className="card-subtitle mb-2" data-cy="activiteitBeschrijvingDetail">{beschrijving}</div>
+        <div className="card-text" data-cy="activiteitDatumDetail">{new Date(datum).toDateString()} {new Date(datum).toTimeString().substring(0, 5)}</div>
+        <div className="card-text" data-cy="activiteitAantalPlaatsenDetail">Aantal plaatsen: {aantalPlaatsen}</div>
+        <div className="card-text" data-cy="activiteitPlaatsDetail">{plaats}</div>
+        <div className="card-text" data-cy="activiteitIsJeugdDetail">{isJeugd ? 'jeugd' : 'volwassen'}</div>
         <div>
           <span>
             <Link to={`/activiteiten/edit/${id}`} className='btn btn-primary'>

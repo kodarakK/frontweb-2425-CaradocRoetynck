@@ -8,9 +8,10 @@ export default function ActiviteitenLijst({
     <>
       <div>
         {activiteiten
+          .filter((d) => new Date(d.datum) > new Date())
           .sort((a, b) => new Date(a.datum) - new Date(b.datum))
           .map((activiteit) => (
-            <div className="mt-4">
+            <div className="mt-4" key={activiteit.id}>
               <ActiviteitDetailsMemoized {...activiteit} onDelete={handleDeleteActiviteit} />
             </div>
           ))}

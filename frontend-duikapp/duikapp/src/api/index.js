@@ -28,3 +28,7 @@ export const updateById = async (url, { arg: body }) => {
   const { id, ...data } = body;
   await axios.put(`${baseUrl}/${url}/${id}`, data);
 };
+
+// export const deleteAndUpdateInsch = async (url, {arg: body}) => {
+//   await axios.delete(`${baseUrl}/${url}/${body}/${url}`);
+// }

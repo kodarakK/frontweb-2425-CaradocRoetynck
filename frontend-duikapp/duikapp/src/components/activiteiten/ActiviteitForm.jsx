@@ -2,6 +2,7 @@ import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 
 const EMPTY_ACTIVITEIT = {
+  id: 0,
   type: "",
   naam: "",
   beschrijving: "",
@@ -52,6 +53,8 @@ const types = [
 export default function ActiviteitsForm({
   activiteit = EMPTY_ACTIVITEIT,
   saveActiviteit,
+  updateActiviteit,
+  activiteiten = [],
 }) {
   const navigate = useNavigate();
 
@@ -86,6 +89,8 @@ export default function ActiviteitsForm({
         onSuccess: () => navigate("/activiteiten"),
       },
     );
+
+
   };
 
   return (
