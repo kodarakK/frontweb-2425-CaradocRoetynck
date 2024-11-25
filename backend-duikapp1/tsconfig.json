@@ -20,7 +20,7 @@
   },
   "include": [
     "**/*.ts"
-, "src/data/sequelize.config.ts", "src/data/models/index.js"  ],
+, "src/data/sequelize.config.ts", "src/data/models/index.js", "__tests__/rest/inschrijvingen.spec.mts"  ],
   "exclude": [
     "test"
   ]

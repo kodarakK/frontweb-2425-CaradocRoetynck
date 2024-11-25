@@ -12,19 +12,21 @@ import type {
 import type { IdParams } from '../types/common.js';
 import Joi from 'joi';
 import validate from '../core/validation.js';
-import * as activiteitenService from '../service/activiteiten.js';
-import type { GetActiviteitByIdResponse } from '../types/activiteit.js';
 
 const getAllInschrijvingen = async (ctx: KoaContext<GetAllInschrijvingResponse>) => {
   ctx.body = {
-    items: await inschrijvingService.getAll(),
+    items: await inschrijvingService.getAll(ctx.state.session.userId, ctx.state.session.roles),
   };
 };
 
 getAllInschrijvingen.validationScheme = null;
 
 const getInsById = async (ctx: KoaContext<GetInschrijvingByIdResponse, IdParams>) => {
-  ctx.body = await inschrijvingService.getById(Number(ctx.params.id));
+  ctx.body = await inschrijvingService.getById(
+    Number(ctx.params.id), 
+    ctx.state.session.userId, 
+    ctx.state.session.roles,
+  );
 };
 
 getInsById.validationScheme = {
@@ -37,7 +39,7 @@ const createInschrijving = async (ctx: KoaContext<CreateInschrijvingResponse, vo
   const newItem = await inschrijvingService.create(
     {
       ...ctx.request.body,
-      userId: Number(ctx.request.body.userId),
+      userId: ctx.state.session.userId,
       activiteitId: Number(ctx.request.body.activiteitId),
       datum: new Date(ctx.request.body.datum),
     },
@@ -49,13 +51,15 @@ const createInschrijving = async (ctx: KoaContext<CreateInschrijvingResponse, vo
 createInschrijving.validationScheme = {
   body: {
     activiteitId: Joi.number().integer().positive(),
-    userId: Joi.number().integer().positive(),
     datum: Joi.date().less('now'),
   },
 };
 
 const updateInschrijving = async (ctx: KoaContext<UpdateInschrijvingResponse, IdParams, CreateInschrijvingRequest>) => {
-  ctx.body = await inschrijvingService.updateById(ctx.params.id, ctx.request.body);
+  ctx.body = await inschrijvingService.updateById(
+    ctx.params.id, 
+    { ...ctx.request.body, userId: ctx.state.session.userId},
+  );
 };
 
 updateInschrijving.validationScheme = {
@@ -64,31 +68,14 @@ updateInschrijving.validationScheme = {
   },
   body: {
     activiteitId: Joi.number().integer().positive(),
-    userId: Joi.number().integer().positive(),
     datum: Joi.date().less('now'),
   },
 };
 
 const deleteInschrijving = async (ctx: KoaContext<void, IdParams>) => {
-  // const inschrijving = await inschrijvingService.getById(Number(ctx.params.id));
-  // console.log(inschrijving);
-  // const activiteit = await activiteitenService.getById(inschrijving.activiteit.id);
-  // const nieuweActiviteit = { 
-  //   ...activiteit,
-  //   aantalPlaatsen: activiteit.aantalPlaatsen + 1,
-  // };
-  // await activiteitenService.updateById(Number(activiteit.id), { ...nieuweActiviteit });
-  await inschrijvingService.deleteById(Number(ctx.params.id));
+  await inschrijvingService.deleteById(Number(ctx.params.id), ctx.state.session.userId);
   ctx.status = 204;
 };
-
-// const deleteByIdAndUpdate = async (ctx: KoaContext<void, IdParams>) => {
-//   const inschr = await inschrijvingService.getById(Number(ctx.params.id));
-//   console.log( await inschr);
-//   const act = await activiteitenService.getById(Number(inschr.Activiteit.id));
-//   await activiteitenService.updateById(Number(inschr.Activiteit.id), { aantalPlaatsen: act?.aantalPlaatsen + 1});
-//   await inschrijvingService.deleteById(Number(ctx.params.id));
-// };
 
 export default (parent: KoaRouter) => {
   const router = new Router<DuikAppState, DuikAppContext>({ prefix: '/inschrijvingen' });
@@ -98,7 +85,6 @@ export default (parent: KoaRouter) => {
   router.post('/', validate(createInschrijving.validationScheme), createInschrijving);
   router.put('/:id', validate(updateInschrijving.validationScheme), updateInschrijving);
   router.delete('/:id', deleteInschrijving);
-  // router.delete('/:id/inschrijvingen', deleteByIdAndUpdate);
 
   parent.use(router.routes()).use(router.allowedMethods());
 };

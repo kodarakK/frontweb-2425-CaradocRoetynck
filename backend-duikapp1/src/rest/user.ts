@@ -5,17 +5,32 @@ import type { DuikAppContext, DuikAppState } from "../types/koa";
 import type { KoaContext, KoaRouter } from "../types/koa";
 import type {
   CreateUserRequest,
-  CreateUserResponse,
+  // CreateUserResponse,
   GetAllUsersResponse,
   GetUserByIdResponse,
+  GetUserRequest,
   LoginResponse,
-  PublicUser,
+  // PublicUser,
   UpdateUserRequest,
   UpdateUserResponse,
 } from "../types/user";
 import type { IdParams } from "../types/common";
 import Joi from "joi";
 import validate from "../core/validation.js";
+import { requireAuthentication, makeRequireRole } from "../core/auth";
+import Role from "../core/roles";
+import type { Next } from "koa";
+
+const checkUserId = async (ctx: KoaContext<unknown, GetUserRequest>, next: Next) => {
+  const { userId, roles } = ctx.state.session;
+  const { id } = ctx.params;
+
+  if (id != 'me' && id != userId && !roles.includes(Role.ADMIN)) {
+    return ctx.throw(403, 'You are not allowed to bniew this information', {code: "FORBIDDEN"});
+  }
+
+  return next();
+};
 
 const getAllUsers = async (ctx: KoaContext<GetAllUsersResponse>) => {
   ctx.body = {
@@ -25,13 +40,15 @@ const getAllUsers = async (ctx: KoaContext<GetAllUsersResponse>) => {
 
 getAllUsers.validationScheme = null;
 
-const getUserById = async (ctx: KoaContext<GetUserByIdResponse, IdParams>) => {
-  ctx.body = await userService.getById(Number(ctx.params.id));
+const getUserById = async (ctx: KoaContext<GetUserByIdResponse, GetUserRequest>) => {
+  const user = await userService.getById(ctx.params.id === "me" ? ctx.state.session.userId : Number(ctx.params.id));
+  ctx.status = 200;
+  ctx.body = user;
 };
 
 getUserById.validationScheme = {
   params: {
-    id: Joi.number().integer().positive(),
+    id: Joi.alternatives().try(Joi.number().integer().positive(), Joi.string().valid("me")),
   },
 };
 
@@ -55,7 +72,6 @@ createUser.validationScheme = {
 const updateUser = async (
   ctx: KoaContext<UpdateUserResponse, IdParams, UpdateUserRequest>,
 ) => {
-  const { email, password } = ctx.request.body;
   const user = await userService.updateById(
     Number(ctx.params.id),
     ctx.request.body,
@@ -87,11 +103,13 @@ deleteUser.validationScheme = {
 export default (parent: KoaRouter) => {
   const router = new Router<DuikAppState, DuikAppContext>({ prefix: "/users" });
 
-  router.get("/", validate(getAllUsers.validationScheme), getAllUsers);
-  router.get("/:id", validate(getUserById.validationScheme), getUserById);
+  const requireRoleAdmin = makeRequireRole(Role.ADMIN);
+
+  router.get("/", requireAuthentication, requireRoleAdmin, validate(getAllUsers.validationScheme), getAllUsers);
+  router.get("/:id", requireAuthentication, checkUserId, validate(getUserById.validationScheme), getUserById);
   router.post("/", validate(createUser.validationScheme), createUser);
-  router.put("/:id", validate(updateUser.validationScheme), updateUser);
-  router.delete("/:id", validate(deleteUser.validationScheme), deleteUser);
+  router.put("/:id", requireAuthentication, checkUserId, validate(updateUser.validationScheme), updateUser);
+  router.delete("/:id", requireAuthentication, checkUserId, validate(deleteUser.validationScheme), deleteUser);
 
   parent.use(router.routes()).use(router.allowedMethods());
 };

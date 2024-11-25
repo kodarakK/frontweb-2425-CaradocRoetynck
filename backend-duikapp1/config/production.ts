@@ -8,6 +8,7 @@ export default {
     maxAge: 3 * 60 * 60,
   },
   auth: {
+    maxDelay: 5000,
     jwt: {
       audience: 'duikapp.hogent.be',
       issuer: 'duikapp.hogent.be',

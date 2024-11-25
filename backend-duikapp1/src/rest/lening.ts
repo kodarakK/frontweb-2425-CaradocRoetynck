@@ -37,7 +37,7 @@ const createLening = async (ctx: KoaContext<CreateOntleningResponse, void, Creat
 
 const updateLening = async (ctx: KoaContext<CreateOntleningResponse, IdParams, CreateOntleningRequest>) => {
   ctx.body = {
-    items: await leningService.updateById(
+    item: await leningService.updateById(
       Number(ctx.params.id),
       {
         ...ctx.request.body,

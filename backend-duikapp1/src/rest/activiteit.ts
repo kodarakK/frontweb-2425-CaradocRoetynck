@@ -14,6 +14,7 @@ import type {
   UpdateActiviteitResponse,
 } from "../types/activiteit";
 import type { IdParams } from "../types/common";
+import { requireAuthentication } from "../core/auth";
 
 const getAllActiviteiten = async (ctx: KoaContext) => {
   ctx.body = {
@@ -56,6 +57,8 @@ export default (parent: KoaRouter) => {
   const router = new Router<DuikAppState, DuikAppContext>({
     prefix: "/activiteiten",
   });
+
+  router.use(requireAuthentication);
 
   router.get("/", getAllActiviteiten);
   router.get("/:id", getActiviteitById);

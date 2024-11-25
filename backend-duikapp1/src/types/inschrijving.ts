@@ -26,10 +26,12 @@ export interface InschrijvingCreateInput {
 
 export interface InschrijvingUpdateInput extends InschrijvingCreateInput { }
 
-export interface CreateInschrijvingRequest extends InschrijvingCreateInput { };
-export interface UpdateInschrijvingRequest extends InschrijvingUpdateInput { };
+export interface CreateInschrijvingRequest extends Omit<InschrijvingCreateInput, 'userId'> { };
+export interface UpdateInschrijvingRequest extends Omit<InschrijvingUpdateInput, 'userId'> { };
 
 export interface GetAllInschrijvingResponse extends ListResponse<Inschrijving> { }
-export interface GetInschrijvingByIdResponse extends Inschrijving { }
+export interface GetInschrijvingByIdResponse extends Inschrijving {
+  // user: User, activiteit: Activiteit 
+}
 export interface CreateInschrijvingResponse extends GetInschrijvingByIdResponse{ }
 export interface UpdateInschrijvingResponse extends GetInschrijvingByIdResponse{ }

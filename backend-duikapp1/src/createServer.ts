@@ -5,7 +5,7 @@ import { initializeData, shutdownData } from './data/index';
 import type { DuikAppContext, DuikAppState, KoaApplication } from './types/koa';
 import installMiddlewares from './core/installMiddlewares.js';
 
-interface Server {
+export interface Server {
   getApp(): KoaApplication,
   start(): Promise<void>,
   stop(): Promise<void>

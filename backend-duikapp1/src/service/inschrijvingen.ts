@@ -1,10 +1,13 @@
+import type { Inschrijving } from '@prisma/client';
 import ServiceError from '../core/serviceError.js';
 import { prisma } from '../data';
 import type { InschrijvingCreateInput, InschrijvingUpdateInput } from '../types/inschrijving.js';
 import handleDBError from './_handleDBErrors.js';
+import Role from '../core/roles';
 
-export const getAll = async () => {
+export const getAll = async (userId: number, roles: string[]): Promise<Inschrijving[]> => {
   return await prisma.inschrijving.findMany({
+    where: roles.includes(Role.ADMIN)? {} : {userId: userId},
     include: {
       User: true,
       Activiteit: true,
@@ -12,16 +15,19 @@ export const getAll = async () => {
   });
 };
 
-export const getById = async (id: number) => {
+export const getById = async (id: number, userId: number, roles: string[]): Promise<Inschrijving> => {
+  const extraFilter = roles.includes(Role.ADMIN)? {} : {userId: userId};
   const inschrijving = await prisma.inschrijving.findUnique(
     {
       where: {
         id: id,
+        ...extraFilter,
       },
     });
 
   if (!inschrijving)
     throw ServiceError.notFound('No inschrijving with this id exists');
+  return inschrijving;
 };
 
 export const create = async ({ activiteitId, userId, datum }: any): Promise<InschrijvingCreateInput> => {
@@ -47,11 +53,12 @@ export const create = async ({ activiteitId, userId, datum }: any): Promise<Insc
 };
 
 export const updateById =
-  async (id: number, { activiteit, user, inschrijvingsDatum }: any): Promise<InschrijvingUpdateInput> => {
+  async (id: number, { activiteit, user, inschrijvingsDatum, userId}: any): Promise<InschrijvingUpdateInput> => {
     try {
       return await prisma.inschrijving.update({
         where: {
           id,
+          userId: userId,
         },
         data: {
           datum: inschrijvingsDatum,
@@ -72,11 +79,12 @@ export const updateById =
     }
   };
 
-export const deleteById = async (id: number): Promise<void> => {
+export const deleteById = async (id: number, userId: number): Promise<void> => {
   try {
     await prisma.inschrijving.delete({
       where: {
         id,
+        userId: userId,
       },
     });
   } catch (error) {

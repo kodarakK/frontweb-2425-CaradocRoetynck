@@ -44,7 +44,6 @@ export const checkAndParseSession = async (
   }
 };
 
-// src/service/user.ts
 export const checkRole = (role: string, roles: string[]): void => {
   const hasPermission = roles.includes(role); // 👈 1
 
