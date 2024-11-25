@@ -1,16 +1,24 @@
-import { prisma } from '../data/index.js';
+import ServiceError from '../core/serviceError';
+import { prisma } from '../data/index';
+import type { Item } from '../types/item';
 
-export const getAll = async () => {
+export const getAll = async (): Promise<Item[]> => {
   return await prisma.item.findMany();
 };
 
-export const getById = async (id: number) => {
-  return await prisma.item.findUnique(
+export const getById = async (id: number): Promise<Item>=> {
+  const item = await prisma.item.findUnique(
     {
       where: {
         id: id,
       },
-    });
+    },
+  );
+
+  if (!item)
+    throw ServiceError.notFound("item is not found");
+
+  return item;
 };
 
 export const create = async ({ id, type, maat, liter, druk, isNitrox, isJeugd, isOctopus }: any) => {

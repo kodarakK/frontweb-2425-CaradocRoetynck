@@ -1,25 +1,29 @@
 import Router from '@koa/router';
 import * as itemService from '../service/items';
-import type { Context } from 'koa';
-import type { DuikAppContext, DuikAppState, KoaRouter } from '../types/koa';
+import type { DuikAppContext, DuikAppState, KoaContext, KoaRouter } from '../types/koa';
+import type { CreateItemRequest, CreateItemResponse, GetAllItemsResponse, GetItemByIdResponse, Item, UpdateItemRequest, UpdateItemResponse } from '../types/item';
+import type { IdParams } from '../types/common';
 
-const getAllItems = async (ctx: Context) => {
+const getAllItems = async (ctx: KoaContext<GetAllItemsResponse>) => {
   ctx.body = {
     items: await itemService.getAll(),
   };
 };
 
-const getItemById = async (ctx: Context) => {
+const getItemById = async (ctx: KoaContext<GetItemByIdResponse, IdParams>) => {
+  const item =  await itemService.getById(Number(ctx.params.id));
   ctx.body = {
-    items: await itemService.getById(Number(ctx.params.id)),
+    items: item,
   };
 };
 
-const createItem = async (ctx: Context) => {
-  const newItem = await itemService.create(
+const createItem = async (
+  ctx: KoaContext<CreateItemResponse, void, CreateItemRequest>, 
+) => {
+  const newItem: Item = await itemService.create(
     {
       ...ctx.request.body,
-      id: Number(ctx.request.body.id),
+      type: ctx.request.body.type,
       liter: Number(ctx.request.body.liter),
       druk: Number(ctx.request.body.druk),
       isNitrox: Boolean(ctx.request.body.isNitrox),
@@ -27,11 +31,17 @@ const createItem = async (ctx: Context) => {
       isOctopus: Boolean(ctx.request.body.isOctopus),
     },
   );
-  ctx.body = newItem;
+  ctx.body = {
+    items: {
+      ...newItem,
+    },
+  };
 };
 
-const updateItem = async (ctx: Context) => {
-  ctx.body = await itemService.updateById(
+const updateItem = async (
+  ctx: KoaContext<UpdateItemResponse, IdParams, UpdateItemRequest>, 
+) => {
+  const item = await itemService.updateById(
     Number(ctx.params.id),
     {
       ... ctx.request.body, 
@@ -42,9 +52,14 @@ const updateItem = async (ctx: Context) => {
       isOctopus: Boolean(ctx.request.body.isOctopus),
     },
   );
+  ctx.body = {
+    items: item,
+  };
 };
 
-const deleteItem = async (ctx: Context) => {
+const deleteItem = async (
+  ctx: KoaContext<void, IdParams>, 
+) => {
   ctx.body = await itemService.deleteById(ctx.params.id);
 };
 

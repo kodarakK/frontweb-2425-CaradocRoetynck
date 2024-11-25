@@ -5,24 +5,33 @@ import type { DuikAppContext, DuikAppState, KoaContext, KoaRouter } from '../typ
 import type { 
   CreateOntleningRequest, 
   CreateOntleningResponse, 
-  GetAllOntleningenResponse, 
-  GetOntleningByIdResponse, 
+  // GetAllOntleningenResponse, 
 } from '../types/ontlening';
 import type { IdParams } from '../types/common';
+import type { Context } from 'koa';
 
-const getAllLeningen = async (ctx: KoaContext<GetAllOntleningenResponse>) => {
+const getAllLeningen = async (ctx: Context,
+  // KoaContext<GetAllOntleningenResponse>
+) => {
   ctx.body = {
     items: await leningService.getAll(),
   };
 };
 
-const getLeningById = async (ctx: KoaContext<GetOntleningByIdResponse, IdParams>) => {
+const getLeningById = async (
+  ctx: Context,
+  // KoaContext<GetOntleningByIdResponse, IdParams>
+) => {
   ctx.body = {
     items: await leningService.getById(Number(ctx.params.id)),
   };
 };
 
-const createLening = async (ctx: KoaContext<CreateOntleningResponse, void, CreateOntleningRequest>) => {
+const createLening = async (
+  ctx: 
+  // Context
+  KoaContext<CreateOntleningResponse, void, CreateOntleningRequest>,
+) => {
   const newLening = await leningService.create(
     {
       ...ctx.request.body,
@@ -31,13 +40,16 @@ const createLening = async (ctx: KoaContext<CreateOntleningResponse, void, Creat
       userId: Number(ctx.request.body.userId),
       startDate: new Date(ctx.request.body.startDate),
       endDate: new Date(ctx.request.body.endDate),
+      
     });
-  ctx.body = newLening;
+  ctx.body = {
+    items: newLening,
+  };
 };
 
 const updateLening = async (ctx: KoaContext<CreateOntleningResponse, IdParams, CreateOntleningRequest>) => {
   ctx.body = {
-    item: await leningService.updateById(
+    items: await leningService.updateById(
       Number(ctx.params.id),
       {
         ...ctx.request.body,

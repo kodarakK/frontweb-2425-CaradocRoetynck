@@ -1,6 +1,6 @@
-import type { Entity, ListResponse } from './common';
+import type { ListResponse } from './common';
 
-export interface Item extends Entity {
+export interface Item {
   type: string;
   liter: number;
   druk: number;
@@ -10,19 +10,16 @@ export interface Item extends Entity {
   isOctopus: boolean;
 }
 
-export interface ItemCreateInput {
-  type: string | null;
-  liter: number | null;
-  druk: number | null;
-  maat: string | null;
-  isJeugd: boolean | null;
-  isNitrox: boolean | null;
-  isOctopus: boolean | null;
-}
-
+export interface ItemCreateInput extends Item { }
 export interface ItemUpdateInput extends ItemCreateInput { }
 
+export interface CreateItemRequest extends ItemCreateInput { }
+export interface UpdateItemRequest extends ItemUpdateInput { }
+
 export interface GetAllItemsResponse extends ListResponse<Item> { }
-export interface GetItemByIdResponse extends Item { }
-export interface CreateItemResponse extends GetItemByIdResponse{ }
-export interface UpdateItemResponse extends GetItemByIdResponse{ }
+export interface GetItemByIdResponse {
+  items: Item | null;
+}
+export interface CreateItemResponse extends GetItemByIdResponse {
+}
+export interface UpdateItemResponse extends GetItemByIdResponse { }

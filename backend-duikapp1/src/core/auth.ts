@@ -5,9 +5,9 @@ import config from 'config';
 import Role from '../core/roles';
 
 export const requireAuthentication = async (ctx: KoaContext, next: Next) => {
-  const { authorization } = ctx.headers;
+  // const { authorization } = ctx.headers;
 
-  ctx.state.session = { userId: 1, roles: [Role.ADMIN]}
+  ctx.state.session = { userId: 1, roles: [Role.ADMIN]};
   // await userService.checkAndParseSession(authorization);
 
   return next();

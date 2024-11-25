@@ -16,7 +16,7 @@ import type {
 } from "../types/user";
 import type { IdParams } from "../types/common";
 import Joi from "joi";
-import validate from "../core/validation.js";
+import validate from "../core/validation";
 import { requireAuthentication, makeRequireRole } from "../core/auth";
 import Role from "../core/roles";
 import type { Next } from "koa";

@@ -1,12 +1,12 @@
-import { generateJWT, verifyJWT } from "../core/jwt.js";
-import { getLogger } from "../core/logging.js";
-import { hashPassword, verifyPassword } from "../core/password.js";
-import roles from "../core/roles.js";
-import ServiceError from "../core/serviceError.js";
+import { generateJWT, verifyJWT } from "../core/jwt";
+import { getLogger } from "../core/logging";
+import { hashPassword, verifyPassword } from "../core/password";
+import roles from "../core/roles";
+import ServiceError from "../core/serviceError";
 import { prisma } from "../data";
-import type { SessionInfo } from "../types/auth.js";
+import type { SessionInfo } from "../types/auth";
 import type { PublicUser, User } from "../types/user";
-import handleDBError from "./_handleDBErrors.js";
+import handleDBError from "./_handleDBErrors";
 import jwt from "jsonwebtoken";
 
 export const checkAndParseSession = async (
@@ -45,9 +45,8 @@ export const checkAndParseSession = async (
 };
 
 export const checkRole = (role: string, roles: string[]): void => {
-  const hasPermission = roles.includes(role); // 👈 1
+  const hasPermission = roles.includes(role);
 
-  // 👇 2
   if (!hasPermission) {
     throw ServiceError.forbidden(
       "You are not allowed to view this part of the application",

@@ -1,5 +1,6 @@
-import createServer from '../../src/createServer';
-import type { Server } from '../../src/createServer';
+import type { Server } from '../src/createServer';
+import createServer from '../src/createServer';
+
 import supertest from 'supertest';
 
 describe('inschrijvingen', () => {

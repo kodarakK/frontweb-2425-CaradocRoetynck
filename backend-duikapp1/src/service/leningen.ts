@@ -1,9 +1,10 @@
-import type { Ontlening } from '@prisma/client';
 import { prisma } from '../data';
+import type { OntleningCreateInput } from '../types/ontlening';
 // import { LENINGEN, ITEMS, USERS } from '../data/mock_data';
 
-export const getAll = async (): Promise<Ontlening[]> => {
-  return await prisma.ontlening.findMany({
+export const getAll = async () => {
+  // : Promise<Ontlening[]> 
+  const ontlening = await prisma.ontlening.findMany({
     include: {
       User: {
         select: {
@@ -16,9 +17,11 @@ export const getAll = async (): Promise<Ontlening[]> => {
       Item: true,
     },
   });
+
+  return ontlening;
 };
 
-export const getById = async (id: number): Promise<Ontlening> => {
+export const getById = async (id: number): Promise<OntleningCreateInput> => {
   const activiteit = await prisma.ontlening.findUnique({
     where: {
       id: id,
@@ -39,7 +42,12 @@ export const getById = async (id: number): Promise<Ontlening> => {
   if (!activiteit) {
     throw new Error('Activiteit not found');
   }
-  return activiteit;
+  return {
+    endDate: activiteit?.endDate,
+    itemId: activiteit?.Item.id,
+    startDate: activiteit?.endDate,
+    userId: activiteit?.User.id,
+  };
 };
 
 export const create = async ({ id, idItem, idUser, vanDate, totDate }: any) => {
@@ -58,7 +66,7 @@ export const create = async ({ id, idItem, idUser, vanDate, totDate }: any) => {
     throw new Error('User not found');
   }
 
-  return await prisma.ontlening.create({
+  const ontlening = await prisma.ontlening.create({
     data: {
       User: {
         connect: {
@@ -74,6 +82,8 @@ export const create = async ({ id, idItem, idUser, vanDate, totDate }: any) => {
       endDate: totDate,
     },
   });
+
+  return ontlening;
 
 };
 
