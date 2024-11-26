@@ -3,7 +3,7 @@ import { getLogger } from './core/logging';
 import installRest from './rest';
 import { initializeData, shutdownData } from './data/index';
 import type { DuikAppContext, DuikAppState, KoaApplication } from './types/koa';
-import installMiddlewares from './core/installMiddlewares.js';
+import installMiddlewares from './core/installMiddlewares';
 
 export interface Server {
   getApp(): KoaApplication,

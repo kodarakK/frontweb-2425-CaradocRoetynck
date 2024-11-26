@@ -1,17 +1,16 @@
 import Router from '@koa/router';
-import handleDBError from '../service/_handleDBErrors.js';
-import * as inschrijvingService from '../service/inschrijvingen.js';
-import type { DuikAppContext, DuikAppState, KoaContext, KoaRouter } from '../types/koa.js';
+import * as inschrijvingService from '../service/inschrijvingen';
+import type { DuikAppContext, DuikAppState, KoaContext, KoaRouter } from '../types/koa';
 import type {
   CreateInschrijvingRequest,
   CreateInschrijvingResponse,
   GetAllInschrijvingResponse,
   GetInschrijvingByIdResponse,
   UpdateInschrijvingResponse,
-} from '../types/inschrijving.js';
-import type { IdParams } from '../types/common.js';
+} from '../types/inschrijving';
+import type { IdParams } from '../types/common';
 import Joi from 'joi';
-import validate from '../core/validation.js';
+import validate from '../core/validation';
 
 const getAllInschrijvingen = async (ctx: KoaContext<GetAllInschrijvingResponse>) => {
   ctx.body = {

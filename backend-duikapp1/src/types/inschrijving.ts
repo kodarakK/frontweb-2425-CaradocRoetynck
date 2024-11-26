@@ -29,8 +29,8 @@ export interface InschrijvingUpdateInput extends InschrijvingCreateInput { }
 export interface CreateInschrijvingRequest extends Omit<InschrijvingCreateInput, 'userId'> { };
 export interface UpdateInschrijvingRequest extends Omit<InschrijvingUpdateInput, 'userId'> { };
 
-export interface GetAllInschrijvingResponse extends ListResponse<Inschrijving> { }
-export interface GetInschrijvingByIdResponse extends Inschrijving {
+export interface GetAllInschrijvingResponse extends ListResponse<InschrijvingCreateInput> { }
+export interface GetInschrijvingByIdResponse extends InschrijvingCreateInput{
   // user: User, activiteit: Activiteit 
 }
 export interface CreateInschrijvingResponse extends GetInschrijvingByIdResponse{ }

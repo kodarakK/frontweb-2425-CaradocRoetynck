@@ -1,8 +1,8 @@
 import type { Inschrijving } from '@prisma/client';
-import ServiceError from '../core/serviceError.js';
+import ServiceError from '../core/serviceError';
 import { prisma } from '../data';
-import type { InschrijvingCreateInput, InschrijvingUpdateInput } from '../types/inschrijving.js';
-import handleDBError from './_handleDBErrors.js';
+import type { InschrijvingCreateInput, InschrijvingUpdateInput } from '../types/inschrijving';
+import handleDBError from './_handleDBErrors';
 import Role from '../core/roles';
 
 export const getAll = async (userId: number, roles: string[]): Promise<Inschrijving[]> => {
