@@ -18,8 +18,8 @@
 
 ### Lokaal
 
-- Gebruikersnaam/e-mailadres:
-- Wachtwoord:
+- Gebruikersnaam/e-mailadres: mock@data.be
+- Wachtwoord: 12345678
 
 ### Online
 

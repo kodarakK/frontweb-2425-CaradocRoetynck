@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 
@@ -56,6 +57,8 @@ export default function ActiviteitsForm({
   updateActiviteit,
   activiteiten = [],
 }) {
+  const [ type, setType] = useState('');
+
   const navigate = useNavigate();
 
   const {
@@ -108,6 +111,7 @@ export default function ActiviteitsForm({
             className="form-select"
             required
             data-cy="activiteitType"
+            onChange={setType(document.getElementById('type'))}
           >
             <option value="" disabled>
               Selecteer een type
@@ -190,6 +194,8 @@ export default function ActiviteitsForm({
             <p className="form-text text-danger">{errors.plaats.message}</p>
           )}
         </div>
+        {type !== "Training"? 
+        
         <div className="mb-3">
           <label htmlFor="aantalPlaatsen" className="form-label">
             Plaats
@@ -202,13 +208,16 @@ export default function ActiviteitsForm({
             className="form-control"
             required
             data-cy="activiteitAantalPlaatsen"
-          />
+            />
           {errors.aantalPlaatsen && (
             <p className="form-text text-danger">
               {errors.aantalPlaatsen.message}
             </p>
           )}
         </div>
+        :
+        null
+        }
         <div className="mb-3 form-check">
           <label htmlFor="isJeugd" className="form-label">
             Jeugd

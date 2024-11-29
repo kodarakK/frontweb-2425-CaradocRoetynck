@@ -43,7 +43,7 @@ export default function validate(scheme: RequestValidationsSchemeInput | null) {
     else
       ctx.query = queryValue;
 
-    console.log(errors);
+    // console.log(errors);
 
     if (errors.size > 0) {
       ctx.throw(400, 'validation failed, check details for more information', {

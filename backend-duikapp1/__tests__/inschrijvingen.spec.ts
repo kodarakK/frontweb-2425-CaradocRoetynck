@@ -21,6 +21,7 @@ describe('inschrijvingen', () => {
   describe("GET /api/inschrijvingen", () => {
     it('should return 200 and all inschrijvingen', async () => {
       const response = await request.get(url);
+      console.log(response);
       expect(response.status).toBe(200);
     });
   });
