@@ -8,8 +8,8 @@ import Home from './pages/home/home';
 import Inventaris from './pages/admin/inventaris';
 import ActiviteitenWrapper from './pages/activiteiten/activiteiten';
 import LeningWrapper from './pages/leningen/leningwrapper';
-import ItemsList from './pages/items/itemslist';
-import Item from './components/items/item';
+// import ItemsList from './pages/items/itemslist';
+// import Item from './components/items/item';
 import ItemsDetails from './pages/items/itemsdetail';
 import AddOrEditItem from './pages/items/AddOrEditItem.jsx';
 import InschrijvingsLijst from './pages/inschrijvingen/InschrijvingsLijst.jsx';
@@ -17,6 +17,10 @@ import LeningItemsDetail from './pages/leningen/leningItemsdetail.jsx';
 import AddOrEditInschrijving from './pages/inschrijvingen/AddOrEditInschrijving';
 import InschrijvingDetail from './pages/inschrijvingen/inschrijvingDetail.jsx';
 import AddOrEditActiviteit from './pages/activiteiten/AddOrEditActiviteit.jsx';
+import { AuthProvider } from './contexts/Auth.context.jsx';
+import Login from './pages/Login.jsx';
+import PrivateRoute from './components/PrivateRoute.jsx';
+import Logout from './pages/Logout.jsx';
 
 const router = createBrowserRouter([
   {
@@ -24,7 +28,15 @@ const router = createBrowserRouter([
     children: [
       {
         path: '/',
-        element: <Navigate to='home' />,
+        element: <Navigate replace to='home' />,
+      },
+      {
+        path: '/login',
+        element: <Login />,
+      },
+      {
+        path: '/logout',
+        element: <Logout />,
       },
       {
         path: 'home',
@@ -32,6 +44,7 @@ const router = createBrowserRouter([
       },
       {
         path: 'activiteiten',
+        // element: <PrivateRoute />,
         children: [
           {
             index: true,
@@ -49,6 +62,7 @@ const router = createBrowserRouter([
       },
       {
         path: 'leningen',
+        element: <PrivateRoute />,
         children: [
           {
             index: true,
@@ -62,6 +76,7 @@ const router = createBrowserRouter([
       },
       {
         path: 'inschrijvingen',
+        element: <PrivateRoute />,
         children: [
           {
             index: true,
@@ -83,6 +98,7 @@ const router = createBrowserRouter([
       },
       {
         path: 'admin/inventaris',
+        element: <PrivateRoute />,
         children: [
           {
             index: true,
@@ -112,6 +128,8 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>
   </StrictMode>,
 );

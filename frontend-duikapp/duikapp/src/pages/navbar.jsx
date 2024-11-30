@@ -1,6 +1,9 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink, Link } from 'react-router-dom';
+import { useAuth } from '../contexts/auth';
 
 export default function Navbar() {
+  const { isAuthed } = useAuth();
+
   return (
     <nav className='navbar sticky-top mb-4 navbar-light bg-light'>
       <div className='container-fluid flex-column flex-sm-row align-items-start align-items-sm-center'>
@@ -31,6 +34,21 @@ export default function Navbar() {
           </NavLink>
         </div>
         <div className='flex-grow-1'></div>
+        {
+          isAuthed ? (
+            <div className="nav-item my-2 mx-sm-3 my-sm-0">
+              <Link className='nav-link' to='/logout' >
+                Logout
+              </Link>
+            </div>
+          ) : (
+            <div className="nav-item my-2 mx-sm-3 my-sm-0">
+              <NavLink className="nav-link" to='/login'>
+                Login
+              </NavLink>
+            </div>
+          )
+        }
       </div>
     </nav>
   );

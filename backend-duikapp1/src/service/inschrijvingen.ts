@@ -30,6 +30,19 @@ export const getById = async (id: number, userId: number, roles: string[]): Prom
   return inschrijving;
 };
 
+export const getByUser = async (userId: number): Promise<Inschrijving[]> => {
+  const insch = await prisma.inschrijving.findMany({
+    where: {
+      userId: userId,
+    },
+  });
+
+  if (!insch)
+    throw ServiceError.notFound("No Inschrijving with this userid");
+
+  return insch;
+};
+
 export const create = async ({ activiteitId, userId, datum }: any): Promise<InschrijvingCreateInput> => {
   try {
     return await prisma.inschrijving.create({

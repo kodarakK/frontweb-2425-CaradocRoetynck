@@ -11,6 +11,9 @@ import type {
 import type { IdParams } from '../types/common';
 import Joi from 'joi';
 import validate from '../core/validation';
+import { makeRequireRole, requireAuthentication } from '../core/auth';
+import roles from '../core/roles';
+import { checkUserId } from './user';
 
 const getAllInschrijvingen = async (ctx: KoaContext<GetAllInschrijvingResponse>) => {
   ctx.body = {
@@ -19,6 +22,16 @@ const getAllInschrijvingen = async (ctx: KoaContext<GetAllInschrijvingResponse>)
 };
 
 getAllInschrijvingen.validationScheme = null;
+
+const getInschrijvingByUserId = async (ctx:
+KoaContext<GetAllInschrijvingResponse>,
+) => {
+  ctx.body = {
+    items: await inschrijvingService.getByUser(ctx.state.session.userId),
+  };
+};
+
+getInschrijvingByUserId.validationScheme = null;
 
 const getInsById = async (ctx: KoaContext<GetInschrijvingByIdResponse, IdParams>) => {
   ctx.body = await inschrijvingService.getById(
@@ -79,11 +92,42 @@ const deleteInschrijving = async (ctx: KoaContext<void, IdParams>) => {
 export default (parent: KoaRouter) => {
   const router = new Router<DuikAppState, DuikAppContext>({ prefix: '/inschrijvingen' });
 
-  router.get('/', validate(getAllInschrijvingen.validationScheme), getAllInschrijvingen);
-  router.get('/:id', validate(getInsById.validationScheme), getInsById);
+  const requireRoleAdmin = makeRequireRole(roles.ADMIN);
+
+  router.get('/', 
+    requireAuthentication, 
+    requireRoleAdmin, 
+    validate(getAllInschrijvingen.validationScheme), 
+    getAllInschrijvingen,
+  );
+
+  router.get('/user/:id',
+    requireAuthentication,
+    checkUserId,
+    validate(getInschrijvingByUserId.validationScheme),
+    getInschrijvingByUserId,
+  );
+
+  router.get('/:id', 
+    requireAuthentication,
+    checkUserId,
+    validate(getInsById.validationScheme), 
+    getInsById,
+  );
   router.post('/', validate(createInschrijving.validationScheme), createInschrijving);
-  router.put('/:id', validate(updateInschrijving.validationScheme), updateInschrijving);
-  router.delete('/:id', deleteInschrijving);
+
+  router.put('/:id', 
+    requireAuthentication,
+    checkUserId,
+    validate(updateInschrijving.validationScheme),
+    updateInschrijving,
+  );
+
+  router.delete('/:id', 
+    requireAuthentication,
+    checkUserId,
+    deleteInschrijving,
+  );
 
   parent.use(router.routes()).use(router.allowedMethods());
 };

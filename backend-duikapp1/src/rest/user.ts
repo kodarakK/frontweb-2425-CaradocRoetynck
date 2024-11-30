@@ -21,7 +21,7 @@ import { requireAuthentication, makeRequireRole } from "../core/auth";
 import Role from "../core/roles";
 import type { Next } from "koa";
 
-const checkUserId = async (ctx: KoaContext<unknown, GetUserRequest>, next: Next) => {
+export const checkUserId = async (ctx: KoaContext<unknown, GetUserRequest>, next: Next) => {
   const { userId, roles } = ctx.state.session;
   const { id } = ctx.params;
 
@@ -42,6 +42,7 @@ getAllUsers.validationScheme = null;
 
 const getUserById = async (ctx: KoaContext<GetUserByIdResponse, GetUserRequest>) => {
   const user = await userService.getById(ctx.params.id === "me" ? ctx.state.session.userId : Number(ctx.params.id));
+  console.log(ctx.state);
   ctx.status = 200;
   ctx.body = user;
 };

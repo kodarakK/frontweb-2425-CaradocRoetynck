@@ -12,6 +12,7 @@ import jwt from "jsonwebtoken";
 export const checkAndParseSession = async (
   authHeader?: string,
 ): Promise<SessionInfo> => {
+  console.log("starting parsing");
   if (!authHeader) {
     throw ServiceError.unauthorized("You need to be signed in");
   }
@@ -25,6 +26,7 @@ export const checkAndParseSession = async (
   try {
     const { roles, sub } = await verifyJWT(authToken);
 
+    console.log(roles, sub);
     return {
       userId: Number(sub),
       roles,

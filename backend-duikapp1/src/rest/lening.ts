@@ -4,7 +4,8 @@ import { prisma } from '../data';
 import type { DuikAppContext, DuikAppState, KoaContext, KoaRouter } from '../types/koa';
 import type { 
   CreateOntleningRequest, 
-  CreateOntleningResponse, 
+  CreateOntleningResponse,
+  GetOntleningByIdResponse, 
   // GetAllOntleningenResponse, 
 } from '../types/ontlening';
 import type { IdParams } from '../types/common';
@@ -19,8 +20,9 @@ const getAllLeningen = async (ctx: Context,
 };
 
 const getLeningById = async (
-  ctx: Context,
-  // KoaContext<GetOntleningByIdResponse, IdParams>
+  ctx: 
+  // Context,
+  KoaContext<GetOntleningByIdResponse, IdParams>,
 ) => {
   ctx.body = {
     items: await leningService.getById(Number(ctx.params.id)),

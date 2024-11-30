@@ -12,6 +12,10 @@ Ik verwacht dat volgende software reeds geïnstalleerd is:
 - [Yarn](https://yarnpkg.com)
 - [MySQL Community Server](https://dev.mysql.com/downloads/mysql/)
 
+
+nodeemailer
+schedulex
+
 ## Front-end
 
 ## Opstarten
