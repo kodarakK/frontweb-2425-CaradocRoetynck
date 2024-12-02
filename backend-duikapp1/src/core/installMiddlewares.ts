@@ -4,10 +4,16 @@ import koaCors from '@koa/cors';
 import bodyParser from 'koa-bodyparser';
 import { getLogger } from './logging';
 import ServiceError from './serviceError';
+import koaHelmet from 'koa-helmet';
+import { koaSwagger } from 'koa2-swagger-ui';
+import swaggerJsdoc from 'swagger-jsdoc';
+import swaggerOptions from '../../swagger.config';
+
 
 const CORS_ORIGINS = config.get<string[]>('cors.origins');
 const CORS_MAX_AGE = config.get<number>('cors.maxAge');
 const NODE_ENV = config.get<string>('env');
+const isDevelopment = NODE_ENV === 'development';
 
 export default function installMiddlewares(app: KoaApplication) {
   app.use(
@@ -42,6 +48,9 @@ export default function installMiddlewares(app: KoaApplication) {
   });
 
   app.use(bodyParser());
+  app.use(koaHelmet({
+    contentSecurityPolicy: !isDevelopment,
+  }));
 
   app.use(async (ctx, next) => {
     try {
@@ -87,6 +96,19 @@ export default function installMiddlewares(app: KoaApplication) {
       ctx.body = errorBody;
     }
   });
+
+  if (isDevelopment) {
+    const spec = swaggerJsdoc(swaggerOptions) as Record<string, unknown>;
+
+    app.use(
+      koaSwagger({
+        routePrefix: '/swagger',
+        specPrefix: '/swagger.json',
+        exposeSpec: true,
+        swaggerOptions: { spec },
+      }),
+    );
+  }
 
   app.use(async (ctx, next) => {
     await next();

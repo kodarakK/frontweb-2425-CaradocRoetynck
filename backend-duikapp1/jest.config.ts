@@ -3,7 +3,7 @@
  * https://jestjs.io/docs/configuration
  */
 
-import type {Config} from 'jest';
+import type { Config } from 'jest';
 
 const config: Config = {
   coverageProvider: "v8",
@@ -11,6 +11,11 @@ const config: Config = {
     "**/__tests__/**/?(*.)+(spec|test).[jt]s?(x)",
   ],
   preset: 'ts-jest',
+  collectCoverageFrom: [
+    './src/service/**/*.ts',
+    './src/rest/**/*.ts',
+  ],
+  coverageDirectory: '__tests__/coverage'
 };
 
 export default config;
