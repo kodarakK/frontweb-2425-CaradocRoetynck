@@ -4,12 +4,15 @@ import installRest from './rest';
 import { initializeData, shutdownData } from './data/index';
 import type { DuikAppContext, DuikAppState, KoaApplication } from './types/koa';
 import installMiddlewares from './core/installMiddlewares';
+import config from 'config';
 
 export interface Server {
   getApp(): KoaApplication,
   start(): Promise<void>,
   stop(): Promise<void>
 }
+
+const port = config.get<number>("port");
 
 export default async function createServer(): Promise<Server> {
 
@@ -27,8 +30,8 @@ export default async function createServer(): Promise<Server> {
     },
     start() {
       return new Promise<void>((resolve) => {
-        app.listen(9000, () => {
-          getLogger().info(' Server listening on http://127.0.0.1:9000');
+        app.listen(port, () => {
+          getLogger().info(` Server listening on http://127.0.0.1:${port}`);
         });
         resolve();
       });

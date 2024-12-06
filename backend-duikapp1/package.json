@@ -63,5 +63,9 @@
   "prisma": {
     "schema": "src/data/schema.prisma",
     "seed": "tsx ./src/data/seed.ts"
+  },
+  "engines": {
+    "node": "22.12.0",
+    "yarn": "4.5.1"
   }
 }
