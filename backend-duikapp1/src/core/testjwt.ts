@@ -27,7 +27,7 @@ async function main() {
     lastName: 'Aelbrecht',
     email: 'thomas.aelbrecht@hogent.be',
     roles: ['user'],
-    password_hash: 'ongeldigehash',
+    passwordHash: 'ongeldigehash',
   };
 
   const jwt = await generateJWT(fakeUser);
