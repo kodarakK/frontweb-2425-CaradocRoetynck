@@ -4,7 +4,7 @@ import withServer from '../helpers/withServer';
 import { loginAdmin } from '../helpers/login';
 import testAuthHeader from '../helpers/testAuthHeader';
 import { prisma } from '../../src/data';
-import { ACTIVITEITEN, INSCHRIJVINGEN, USERS } from '../../src/data/mock_data';
+import { ACTIVITEITEN, INSCHRIJVINGEN } from '../../src/data/mock_data';
 
 
 describe('inschrijvingen', () => {
