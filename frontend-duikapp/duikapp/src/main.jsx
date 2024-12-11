@@ -82,6 +82,10 @@ const router = createBrowserRouter([
             index: true,
             element: <InschrijvingsLijst />,
           },
+          // {
+          //   index: true,
+          //   element: <NotFound/>,
+          // },
           {
             path: ':id',
             element: <InschrijvingDetail />,

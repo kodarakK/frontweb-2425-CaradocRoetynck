@@ -14,6 +14,7 @@ export const AuthContext = createContext();
 export const AuthProvider = ({children}) => {
   const [token, setToken] = useState(localStorage.getItem(JWT_TOKEN_KEY));
 
+
   const {
     data: user,
     loading: userLoading,

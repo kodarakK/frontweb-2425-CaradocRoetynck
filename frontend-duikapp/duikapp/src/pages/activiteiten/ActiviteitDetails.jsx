@@ -4,6 +4,8 @@ import Training from '../../components/activiteiten/Training';
 import { Link } from 'react-router-dom';
 import { IoPencilOutline } from 'react-icons/io5';
 import { memo } from 'react';
+import AddOrEditInschrijving from '../inschrijvingen/AddOrEditInschrijving.jsx';
+import SchrijfIn from '../inschrijvingen/SchrijfIn.jsx';
 
 const ActiviteitDetailsMemoized = memo(function ActiviteitDetails({
   id,
@@ -15,7 +17,9 @@ const ActiviteitDetailsMemoized = memo(function ActiviteitDetails({
   plaats,
   isJeugd,
   onDelete,
+  saveActiviteit
 }) {
+  
   // console.log(id);
   switch (type.toLowerCase()) {
     /*
@@ -62,7 +66,7 @@ const ActiviteitDetailsMemoized = memo(function ActiviteitDetails({
                 onDelete,
               }}
             />
-            
+            <SchrijfIn activeitId={id} saveActiviteit={saveActiviteit} />
           </div>
         </>
       );
@@ -123,9 +127,10 @@ export function ActiviteitDetails({
                 isJeugd,
               }}
             />
-            <Link to={`/activiteiten/edit/${id}`} className='btn btn-primary'>
+            {/* <Link to={`/activiteiten/edit/${id}`} className='btn btn-primary'>
               <IoPencilOutline />
-            </Link>
+            </Link> */}
+            <AddOrEditInschrijving />
           </div>
         </>
       );

@@ -4,7 +4,7 @@ export default {
   definition: {
     openapi: '3.0.0',
     info: {
-      title: 'Budget API with Swagger',
+      title: 'api voor duikclub met CRUD operaties',
       version: '0.1.0',
       description:
         'This is a simple CRUD API application made with Koa and documented with Swagger',

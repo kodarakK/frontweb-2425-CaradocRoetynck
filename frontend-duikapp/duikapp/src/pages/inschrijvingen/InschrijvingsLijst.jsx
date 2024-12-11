@@ -3,27 +3,19 @@ import { getAll, deleteById, save, post, getByUserID, getById } from '../../api'
 import useSWRMutation from 'swr/mutation';
 import AsyncData from '../../components/AsyncData';
 import InschrijvingDetail from './inschrijvingDetail';
-import { useState } from 'react';
-import { JWT_TOKEN_KEY } from '../../contexts/Auth.context';
 
 export default function InschrijvingsLijst() {
-  const [token, setToken] = useState(localStorage.getItem(JWT_TOKEN_KEY)); 
   const {
-    data: user,
-    isLoading: userLoading,
-    error: userError,
-  } = useSWR(token ? 'users/me' : null, getById);
-
-  console.log(user);
-  const { 
-    data: inschrijvingen = [], 
-    isLoading, 
+    data: inschrijvingen = [],
+    isLoading,
     error,
-  } = useSWR(`inschrijvingen/user/${user.id}`, getByUserID);
+  } = useSWR(`inschrijvingen`, getAll);
+
+  console.log(inschrijvingen);
 
 
-  const { 
-    trigger: deleteItem, 
+  const {
+    trigger: deleteItem,
     error: deleteError,
   } = useSWRMutation('inschrijvingen', deleteById);
 
@@ -39,17 +31,15 @@ export default function InschrijvingsLijst() {
         .filter((d) => new Date(d.Activiteit.datum) > new Date())
         .sort((a, b) => a.id - b.id)
         .map((inschrijving) => (
-          <div className='mt-4'>
+          <div className='mt-4' key={inschrijving.id}>
             <AsyncData loading={
-              isLoading || 
-              updateLoading ||
-              userLoading
-              } 
+              isLoading ||
+              updateLoading
+            }
               error={
-                error || 
-                deleteError || 
-                updateError ||
-                userError
+                error ||
+                deleteError ||
+                updateError 
               }>
               {error ? null : <InschrijvingDetail updateActiviteit={updateActiviteit} inschrijving={inschrijving} onDelete={deleteItem} />}
             </AsyncData>

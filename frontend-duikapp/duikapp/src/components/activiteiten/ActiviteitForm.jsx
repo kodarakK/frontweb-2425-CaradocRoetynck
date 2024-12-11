@@ -54,8 +54,8 @@ const types = [
 export default function ActiviteitsForm({
   activiteit = EMPTY_ACTIVITEIT,
   saveActiviteit,
-  updateActiviteit,
-  activiteiten = [],
+  // updateActiviteit,
+  // activiteiten = [],
 }) {
   const [ type, setType] = useState('');
 
@@ -64,7 +64,7 @@ export default function ActiviteitsForm({
   const {
     register,
     handleSubmit,
-    reset,
+    // reset,
     formState: { errors, isValid },
   } = useForm({
     mode: "onBlur",
@@ -96,7 +96,7 @@ export default function ActiviteitsForm({
 
   };
 
-  return (
+  const returnValue = (
     <>
       <form onSubmit={handleSubmit(onSubmit)} className="w-50 mb-3">
         {/* type */}
@@ -240,4 +240,6 @@ export default function ActiviteitsForm({
       </form>
     </>
   );
+
+  return returnValue;
 }

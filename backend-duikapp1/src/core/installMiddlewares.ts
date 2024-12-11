@@ -9,7 +9,6 @@ import { koaSwagger } from 'koa2-swagger-ui';
 import swaggerJsdoc from 'swagger-jsdoc';
 import swaggerOptions from '../../swagger.config';
 
-
 const CORS_ORIGINS = config.get<string[]>('cors.origins');
 const CORS_MAX_AGE = config.get<number>('cors.maxAge');
 const NODE_ENV = config.get<string>('env');
@@ -48,6 +47,7 @@ export default function installMiddlewares(app: KoaApplication) {
   });
 
   app.use(bodyParser());
+
   app.use(koaHelmet({
     contentSecurityPolicy: !isDevelopment,
   }));

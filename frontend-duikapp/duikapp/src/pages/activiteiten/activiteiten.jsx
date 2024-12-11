@@ -1,7 +1,7 @@
 import ActiviteitDetails from "./ActiviteitDetails.jsx";
 import useSWR from "swr";
 import useSWRMutation from "swr/mutation";
-import { getAll, deleteById } from "../../api/index.js";
+import { getAll, deleteById, save } from "../../api/index.js";
 import AsyncData from "../../components/AsyncData.jsx";
 import { Link } from "react-router-dom";
 import { useMemo, useState } from "react";
@@ -22,6 +22,11 @@ export default function ActiviteitenWrapper() {
     deleteById  ,
   );
 
+  const { trigger: saveInschrijving, error: saveError} = useSWRMutation(
+    "activiteiten",
+    save,
+  );
+
   return (
     <>
       <h1>Activiteiten / Agenda</h1>
@@ -35,6 +40,7 @@ export default function ActiviteitenWrapper() {
         <ActiviteitenLijst
           activiteiten={activiteiten}
           handleDeleteActiviteit={deleteActiviteit}
+          saveInschrijving={saveInschrijving}
         />
       </AsyncData>
     </>

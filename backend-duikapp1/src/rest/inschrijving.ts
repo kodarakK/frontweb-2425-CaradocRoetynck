@@ -15,11 +15,110 @@ import { makeRequireRole, requireAuthentication } from '../core/auth';
 import roles from '../core/roles';
 import { checkUserId } from './user';
 
+/**
+ * @swagger
+ * tags:
+ *   name: Inschrijvingen
+ *   description: a Inschrijving can be created
+ * components:
+ *   schemas:
+ *     Inschrijving:
+ *       allOf:
+ *         - $ref: "#/components/schemas/Base"
+ *         - type: object
+ *           required:
+ *             - id
+ *             - datum
+ *             - userId
+ *             - activiteitId
+ *           properties:
+ *             datum:
+ *               type: "string"
+ *               format: "date"
+ *             userId:
+ *               type: "number"
+ *               format: "int32"
+ *             activiteitId:
+ *               type: "number"
+ *               format: "int32"
+ *           example:
+ *             id: 666
+ *             datum: "Mon Dec 09 2024 15:27:32 GMT+0100 (Midden-Europese standaardtijd)"
+ *             userId: 4
+ *             activiteitId: 4
+ *   requestBodies:
+ *     Inschrijving:
+ *       description: de info voor een inschrijving op te slaan
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               datum:
+ *                 type: "string"
+ *                 format: "date"
+ *               userId:
+ *                 type: "number"
+ *                 format: "int32"
+ *               activiteitId:
+ *                 type: "number"
+ *                 format: "int32"
+ *             required:
+ *               - datum
+ *               - userId
+ *               - activiteitId
+ */
+
+/**
+ * @swagger
+ * /api/activiteiten:
+ *   get:
+ *     summary: Get all actviteiten
+ *     tags:
+ *       - Inschrijvingen 
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: List of Inschrijvingen 
+ *       400:
+ *         $ref: '#/components/responses/400BadRequest'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ * */ 
+
 const getAllInschrijvingen = async (ctx: KoaContext<GetAllInschrijvingResponse>) => {
   ctx.body = {
     items: await inschrijvingService.getAll(ctx.state.session.userId, ctx.state.session.roles),
   };
 };
+
+/**
+ * @swagger
+ * /api/activiteiten/{id}:
+ *   get:
+ *     summary: Get a single activiteit 
+ *     tags:
+ *       - Activiteiten 
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - $ref: "#/components/parameters/idParam"
+ *     responses:
+ *       200:
+ *         description: The requested place
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: "#/components/schemas/InschrijvingDetail"
+ *       400:
+ *         $ref: '#/components/responses/400BadRequest'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ *       404:
+ *         $ref: '#/components/responses/404NotFound'
+ */
 
 getAllInschrijvingen.validationScheme = null;
 

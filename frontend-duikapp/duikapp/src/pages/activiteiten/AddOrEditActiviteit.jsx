@@ -32,7 +32,8 @@ export default function AddOrEditActiviteit() {
 
   return (
     <>
-      <h1>Add Or Edit Activiteit</h1>
+    
+      <h1>{id?`Edit`:`Add`} Activiteit</h1>
       <AsyncData
         error={saveError || activiteitError || activiteitenError || updateError}
         isLoading={activiteitLoading || activiteitenLoading || updateLoading}
