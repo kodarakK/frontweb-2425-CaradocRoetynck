@@ -1,9 +1,12 @@
-import ActiviteitDetailsMemoized, { ActiviteitDetails } from "./ActiviteitDetails";
+import ActiviteitDetailsMemoized, {
+  ActiviteitDetails,
+} from "./ActiviteitDetails";
 
 export default function ActiviteitenLijst({
   activiteiten = [],
   handleDeleteActiviteit,
-  saveInschrijving
+  saveActiviteit,
+  saveInschrijving,
 }) {
   return (
     <>
@@ -13,7 +16,12 @@ export default function ActiviteitenLijst({
           .sort((a, b) => new Date(a.datum) - new Date(b.datum))
           .map((activiteit) => (
             <div className="mt-4" key={activiteit.id}>
-              <ActiviteitDetailsMemoized saveActiviteit={saveInschrijving} {...activiteit} onDelete={handleDeleteActiviteit} />
+              <ActiviteitDetailsMemoized
+                saveActiviteit={saveActiviteit}
+                {...activiteit}
+                onDelete={handleDeleteActiviteit}
+                saveInschrijving={saveInschrijving}
+              />
             </div>
           ))}
       </div>

@@ -19,11 +19,16 @@ export default function ActiviteitenWrapper() {
 
   const { trigger: deleteActiviteit, error: deleteError } = useSWRMutation(
     "activiteiten",
-    deleteById  ,
+    deleteById,
   );
 
-  const { trigger: saveInschrijving, error: saveError} = useSWRMutation(
+  const { trigger: saveActiviteit, error: saveError } = useSWRMutation(
     "activiteiten",
+    save,
+  );
+
+  const { trigger: saveInschrijving, error: saveInsError } = useSWRMutation(
+    "inschrijvingen",
     save,
   );
 
@@ -41,6 +46,7 @@ export default function ActiviteitenWrapper() {
           activiteiten={activiteiten}
           handleDeleteActiviteit={deleteActiviteit}
           saveInschrijving={saveInschrijving}
+          saveActiviteit={saveActiviteit}
         />
       </AsyncData>
     </>

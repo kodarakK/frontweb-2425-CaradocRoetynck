@@ -57,7 +57,7 @@ export default function ActiviteitsForm({
   // updateActiviteit,
   // activiteiten = [],
 }) {
-  const [ type, setType] = useState('');
+  // const [type, setType] = useState("");
 
   const navigate = useNavigate();
 
@@ -92,8 +92,6 @@ export default function ActiviteitsForm({
         onSuccess: () => navigate("/activiteiten"),
       },
     );
-
-
   };
 
   const returnValue = (
@@ -111,7 +109,7 @@ export default function ActiviteitsForm({
             className="form-select"
             required
             data-cy="activiteitType"
-            onChange={setType(document.getElementById('type'))}
+            // onChange={setType(document.getElementById("type"))}
           >
             <option value="" disabled>
               Selecteer een type
@@ -194,8 +192,7 @@ export default function ActiviteitsForm({
             <p className="form-text text-danger">{errors.plaats.message}</p>
           )}
         </div>
-        {type !== "Training"? 
-        
+        {/* {type !== "Training" ? ( */}
         <div className="mb-3">
           <label htmlFor="aantalPlaatsen" className="form-label">
             Plaats
@@ -208,16 +205,14 @@ export default function ActiviteitsForm({
             className="form-control"
             required
             data-cy="activiteitAantalPlaatsen"
-            />
+          />
           {errors.aantalPlaatsen && (
             <p className="form-text text-danger">
               {errors.aantalPlaatsen.message}
             </p>
           )}
         </div>
-        :
-        null
-        }
+        {/* ) : null} */}
         <div className="mb-3 form-check">
           <label htmlFor="isJeugd" className="form-label">
             Jeugd
@@ -233,8 +228,11 @@ export default function ActiviteitsForm({
             <p className="form-text text-danger">{errors.isJeugd.message}</p>
           )}
         </div>
-        <button type="submit" className="btn btn-primary"
-          data-cy="activiteitSubmit">
+        <button
+          type="submit"
+          className="btn btn-primary"
+          data-cy="activiteitSubmit"
+        >
           {activiteit?.id ? "Sla Acvtitviteit op" : "Voeg Activiteit toe"}
         </button>
       </form>

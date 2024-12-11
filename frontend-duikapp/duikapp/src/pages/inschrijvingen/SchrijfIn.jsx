@@ -1,26 +1,42 @@
-import { useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+import { useForm } from "react-hook-form";
+import { useNavigate } from "react-router-dom";
 
-export default function SchrijfIn({ activeitId, saveActiviteit: saveInschrijving }) {
+export default function SchrijfIn({
+  activeit,
+  saveActiviteit: saveActiviteit,
+  saveInschrijving,
+}) {
   const navigate = useNavigate();
 
   const {
     register,
     handleSubmit,
     reset,
-    formState: {
-      errors,
-      isValid,
-    }
+    formState: { errors, isValid },
   } = useForm({
-    mode: 'onBlur',
+    mode: "onBlur",
   });
 
+  const newActiviteit = {
+    ...activeit,
+    aantalPlaatsen: activeit.aantalPlaatsen - 1,
+  };
+
   const onSubmit = async (data) => {
-    await saveInschrijving(data, {
+    await saveActiviteit(newActiviteit, {
       throwOnError: true,
-      onSucces: () => navigate('/inschrijvingen'),
+      onSucces: () => navigate("/inschrijvingen"),
     });
+    await saveInschrijving(
+      {
+        activiteitId: activeit.id,
+        datum: new Date(),
+      },
+      {
+        throwOnError: true,
+        onSucces: () => navigate("/activiteiten"),
+      },
+    );
   };
 
   return (
@@ -28,9 +44,7 @@ export default function SchrijfIn({ activeitId, saveActiviteit: saveInschrijving
       <form onSubmit={handleSubmit(onSubmit)} className="w-50 mb-3">
         <div className="clearfix">
           <div className="btn-group float-end">
-            <button className="btn btn-primary">
-              Schrijf In
-            </button>
+            <button className="btn btn-primary">Schrijf In</button>
           </div>
         </div>
       </form>

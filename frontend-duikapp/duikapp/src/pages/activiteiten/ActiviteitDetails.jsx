@@ -1,11 +1,11 @@
-import Activiteit from '../../components/activiteiten/Activiteit.jsx';
-import Duik from '../../components/activiteiten/Duik';
-import Training from '../../components/activiteiten/Training';
-import { Link } from 'react-router-dom';
-import { IoPencilOutline } from 'react-icons/io5';
-import { memo } from 'react';
-import AddOrEditInschrijving from '../inschrijvingen/AddOrEditInschrijving.jsx';
-import SchrijfIn from '../inschrijvingen/SchrijfIn.jsx';
+import Activiteit from "../../components/activiteiten/Activiteit.jsx";
+import Duik from "../../components/activiteiten/Duik";
+import Training from "../../components/activiteiten/Training";
+import { Link } from "react-router-dom";
+import { IoPencilOutline } from "react-icons/io5";
+import { memo } from "react";
+import AddOrEditInschrijving from "../inschrijvingen/AddOrEditInschrijving.jsx";
+import SchrijfIn from "../inschrijvingen/SchrijfIn.jsx";
 
 const ActiviteitDetailsMemoized = memo(function ActiviteitDetails({
   id,
@@ -17,42 +17,76 @@ const ActiviteitDetailsMemoized = memo(function ActiviteitDetails({
   plaats,
   isJeugd,
   onDelete,
-  saveActiviteit
+  saveActiviteit,
+  saveInschrijving,
 }) {
-  
+  const activeit = {
+    id,
+    type,
+    naam,
+    beschrijving,
+    datum,
+    aantalPlaatsen,
+    plaats,
+    isJeugd,
+    onDelete,
+    saveActiviteit,
+  };
   // console.log(id);
   switch (type.toLowerCase()) {
-    /*
-    case 'duik': {
+    case "duik": {
       return (
         <>
-          <div className='card'>
-            <Duik {...{ naam, beschrijving, datum, aantalPlaatsen, plaats, isJeugd }} />
-            <Link to={`/activiteiten/edit/${id}`} className='btn btn-primary clear-fix'>
+          <div className="card">
+            <Duik
+              {...{
+                naam,
+                beschrijving,
+                datum,
+                aantalPlaatsen,
+                plaats,
+                isJeugd,
+              }}
+            />
+            <Link
+              to={`/activiteiten/edit/${id}`}
+              className="btn btn-primary clear-fix"
+            >
               <IoPencilOutline />
             </Link>
-          </div >
-        </>
-      );
-    }
 
-    case 'training': {
-      return (
-        <>
-          <div className='card'>
-            <Training {...{ naam, beschrijving, datum, plaats, isJeugd }} />
-            <Link to={`/activiteiten/edit/${id}`} className='btn btn-primary'>
-              <IoPencilOutline />
-            </Link>
+            <SchrijfIn
+              activeit={activeit}
+              saveActiviteit={saveActiviteit}
+              saveInschrijving={saveInschrijving}
+            />
           </div>
         </>
       );
     }
-*/
+
+    case "training": {
+      return (
+        <>
+          <div className="card">
+            <Training {...{ naam, beschrijving, datum, plaats, isJeugd }} />
+            <Link to={`/activiteiten/edit/${id}`} className="btn btn-primary">
+              <IoPencilOutline />
+            </Link>
+
+            <SchrijfIn
+              activeit={activeit}
+              saveActiviteit={saveActiviteit}
+              saveInschrijving={saveInschrijving}
+            />
+          </div>
+        </>
+      );
+    }
     default:
       return (
         <>
-          <div className='card'>
+          <div className="card">
             <Activiteit
               {...{
                 id,
@@ -66,7 +100,11 @@ const ActiviteitDetailsMemoized = memo(function ActiviteitDetails({
                 onDelete,
               }}
             />
-            <SchrijfIn activeitId={id} saveActiviteit={saveActiviteit} />
+            <SchrijfIn
+              activeit={activeit}
+              saveActiviteit={saveActiviteit}
+              saveInschrijving={saveInschrijving}
+            />
           </div>
         </>
       );
@@ -86,25 +124,37 @@ export function ActiviteitDetails({
 }) {
   // console.log(id);
   switch (type.toLowerCase()) {
-    case 'duik': {
+    case "duik": {
       return (
         <>
-          <div className='card'>
-            <Duik {...{ naam, beschrijving, datum, aantalPlaatsen, plaats, isJeugd }} />
-            <Link to={`/activiteiten/edit/${id}`} className='btn btn-primary clear-fix'>
+          <div className="card">
+            <Duik
+              {...{
+                naam,
+                beschrijving,
+                datum,
+                aantalPlaatsen,
+                plaats,
+                isJeugd,
+              }}
+            />
+            <Link
+              to={`/activiteiten/edit/${id}`}
+              className="btn btn-primary clear-fix"
+            >
               <IoPencilOutline />
             </Link>
-          </div >
+          </div>
         </>
       );
     }
 
-    case 'training': {
+    case "training": {
       return (
         <>
-          <div className='card'>
+          <div className="card">
             <Training {...{ naam, beschrijving, datum, plaats, isJeugd }} />
-            <Link to={`/activiteiten/edit/${id}`} className='btn btn-primary'>
+            <Link to={`/activiteiten/edit/${id}`} className="btn btn-primary">
               <IoPencilOutline />
             </Link>
           </div>
@@ -115,7 +165,7 @@ export function ActiviteitDetails({
     default:
       return (
         <>
-          <div className='card'>
+          <div className="card">
             <Activiteit
               {...{
                 type,
@@ -135,4 +185,4 @@ export function ActiviteitDetails({
         </>
       );
   }
-};
+}

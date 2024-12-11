@@ -11,8 +11,8 @@ axios.interceptors.request.use((config) => {
   const token = localStorage.getItem(JWT_TOKEN_KEY);
 
   if (token) {
-    config.headers['Authorization'] = `Bearer ${token}`;
-  };
+    config.headers["Authorization"] = `Bearer ${token}`;
+  }
 
   return config;
 });
@@ -20,7 +20,7 @@ axios.interceptors.request.use((config) => {
 export const getByUserID = async (url, { arg: id }) => {
   const { data } = await axios.get(`${url}/${id}`);
   return data;
-}
+};
 
 export const getAll = async (url) => {
   const { data } = await axios.get(url);
@@ -50,6 +50,6 @@ export const updateById = async (url, { arg: body }) => {
 };
 
 export const post = async (url, { arg }) => {
-  const {data} = await axios.post(url, arg);
+  const { data } = await axios.post(url, arg);
   return data;
 };
