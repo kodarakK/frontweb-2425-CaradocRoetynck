@@ -35,10 +35,16 @@ export const getByUser = async (userId: number): Promise<Inschrijving[]> => {
     where: {
       userId: userId,
     },
+    include: {
+      User: true,
+      Activiteit: true,
+    },
   });
 
   if (!insch)
     throw ServiceError.notFound("No Inschrijving with this userid");
+
+  // console.log(insch);
 
   return insch;
 };

@@ -1,11 +1,10 @@
-import supertest from 'supertest';
+import type supertest from 'supertest';
 import withServer from '../helpers/withServer';
 // import { login } from '../helpers/login';
 import { loginAdmin } from '../helpers/login';
 import testAuthHeader from '../helpers/testAuthHeader';
 import { prisma } from '../../src/data';
 import { ACTIVITEITEN, INSCHRIJVINGEN } from '../../src/data/mock_data';
-
 
 describe('inschrijvingen', () => {
   let request: supertest.Agent;
@@ -74,7 +73,7 @@ describe('inschrijvingen', () => {
     });
 
     it.only('should 200 and returns the requested inschrijving', async () => {
-      const response = (await request.get(`${url}/1`).set('Authorization', authHeader))
+      const response = (await request.get(`${url}/1`).set('Authorization', authHeader));
       expect(response.status).toBe(200);
       expect(response.body).toEqual(
         {
@@ -83,13 +82,13 @@ describe('inschrijvingen', () => {
           activiteitId: 2,
           userId: 2,
         },
-      )
-    })
+      );
+    });
     afterAll(async () => {
       await prisma.inschrijving.deleteMany();
       await prisma.user.deleteMany();
       await prisma.activiteit.deleteMany();
 
     });
-  })
+  });
 });

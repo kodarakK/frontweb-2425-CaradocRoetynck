@@ -17,7 +17,7 @@ export default function LeningWrapper() {
       {leningen
         .sort((a, b) => a.id - b.id)
         .map((lening) => (
-          <div className='mt-4'>
+          <div className='mt-4' key={lening.id}>
             <AsyncData loading={isLoading} error={error || deleteError}>
               {error ? null : <Lening lening={lening} onDelete={deleteItem} />}
             </AsyncData>

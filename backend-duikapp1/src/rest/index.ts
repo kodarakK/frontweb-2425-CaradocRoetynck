@@ -10,7 +10,7 @@ import installSessionRouter from './session';
 
 export default (app: KoaApplication) => {
   const router = new Router<DuikAppState, DuikAppContext>({ prefix: '/api' });
-/**
+  /**
  * @swagger
  * components:
  *   schemas:
@@ -45,7 +45,6 @@ export default (app: KoaApplication) => {
  *     404NotFound:
  *       description: The requested resource could not be found
  */
-
 
   installUserRouter(router);
   installItemRouter(router);

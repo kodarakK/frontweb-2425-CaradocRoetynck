@@ -1,5 +1,6 @@
 import Router from "@koa/router";
 import * as userService from "../service/users";
+import * as inschrijvingService from "../service/inschrijvingen";
 
 import type { DuikAppContext, DuikAppState } from "../types/koa";
 import type { KoaContext, KoaRouter } from "../types/koa";
@@ -20,6 +21,7 @@ import validate from "../core/validation";
 import { requireAuthentication, makeRequireRole } from "../core/auth";
 import Role from "../core/roles";
 import type { Next } from "koa";
+import type { GetAllInschrijvingResponse } from "../types/inschrijving";
 
 export const checkUserId = async (ctx: KoaContext<unknown, GetUserRequest>, next: Next) => {
   const { userId, roles } = ctx.state.session;
@@ -51,6 +53,14 @@ getUserById.validationScheme = {
   params: {
     id: Joi.alternatives().try(Joi.number().integer().positive(), Joi.string().valid("me")),
   },
+};
+
+const getInschrijvingByUserId = async (
+  ctx: KoaContext<GetAllInschrijvingResponse>,
+) => {
+  ctx.body = {
+    items: await inschrijvingService.getByUser(ctx.state.session.userId),
+  };
 };
 
 const createUser = async (
@@ -111,6 +121,7 @@ export default (parent: KoaRouter) => {
   router.post("/", validate(createUser.validationScheme), createUser);
   router.put("/:id", requireAuthentication, checkUserId, validate(updateUser.validationScheme), updateUser);
   router.delete("/:id", requireAuthentication, checkUserId, validate(deleteUser.validationScheme), deleteUser);
+  router.get("/:id/inschrijvingen", requireAuthentication, checkUserId, getInschrijvingByUserId);
 
   parent.use(router.routes()).use(router.allowedMethods());
 };

@@ -32,7 +32,7 @@ export default function InschrijvingDetail({ inschrijving, onDelete, updateActiv
         <p className='card-text'>datum: {date.toLocaleString()}</p>
         <p className='card-text'>aantal plaatsen: {inschrijving.Activiteit.aantalPlaatsen}</p>
         <button className='btn btn-danger' onClick={handleDelete}>
-          Delete
+          Schrijf Uit 
         </button>
       </div>
     </div>

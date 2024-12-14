@@ -132,16 +132,6 @@ const getAllInschrijvingen = async (
 
 getAllInschrijvingen.validationScheme = null;
 
-const getInschrijvingByUserId = async (
-  ctx: KoaContext<GetAllInschrijvingResponse>,
-) => {
-  ctx.body = {
-    items: await inschrijvingService.getByUser(ctx.state.session.userId),
-  };
-};
-
-getInschrijvingByUserId.validationScheme = null;
-
 const getInsById = async (
   ctx: KoaContext<GetInschrijvingByIdResponse, IdParams>,
 ) => {
@@ -226,14 +216,6 @@ export default (parent: KoaRouter) => {
   );
 
   router.get(
-    "/user/:id",
-    requireAuthentication,
-    checkUserId,
-    validate(getInschrijvingByUserId.validationScheme),
-    getInschrijvingByUserId,
-  );
-
-  router.get(
     "/:id",
     requireAuthentication,
     checkUserId,
@@ -242,6 +224,7 @@ export default (parent: KoaRouter) => {
   );
   router.post(
     "/",
+    requireAuthentication,
     validate(createInschrijving.validationScheme),
     createInschrijving,
   );

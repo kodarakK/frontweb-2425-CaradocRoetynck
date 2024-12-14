@@ -2,14 +2,17 @@ import Router from '@koa/router';
 import * as leningService from '../service/leningen';
 import { prisma } from '../data';
 import type { DuikAppContext, DuikAppState, KoaContext, KoaRouter } from '../types/koa';
-import type { 
-  CreateOntleningRequest, 
+import type {
+  CreateOntleningRequest,
   CreateOntleningResponse,
-  GetOntleningByIdResponse, 
+  GetOntleningByIdResponse,
   // GetAllOntleningenResponse, 
 } from '../types/ontlening';
 import type { IdParams } from '../types/common';
 import type { Context } from 'koa';
+import { makeRequireRole, requireAuthentication } from '../core/auth';
+import roles from '../core/roles';
+import { checkUserId } from './user';
 
 const getAllLeningen = async (ctx: Context,
   // KoaContext<GetAllOntleningenResponse>
@@ -20,7 +23,7 @@ const getAllLeningen = async (ctx: Context,
 };
 
 const getLeningById = async (
-  ctx: 
+  ctx:
   // Context,
   KoaContext<GetOntleningByIdResponse, IdParams>,
 ) => {
@@ -30,7 +33,7 @@ const getLeningById = async (
 };
 
 const createLening = async (
-  ctx: 
+  ctx:
   // Context
   KoaContext<CreateOntleningResponse, void, CreateOntleningRequest>,
 ) => {
@@ -42,7 +45,7 @@ const createLening = async (
       userId: Number(ctx.request.body.userId),
       startDate: new Date(ctx.request.body.startDate),
       endDate: new Date(ctx.request.body.endDate),
-      
+
     });
   ctx.body = {
     items: newLening,
@@ -65,17 +68,38 @@ const updateLening = async (ctx: KoaContext<CreateOntleningResponse, IdParams, C
 };
 
 const deleteById = async (ctx: KoaContext<void, IdParams>) => {
-  await prisma.ontlening.delete({where: {id: Number(ctx.params.id)}});
+  await prisma.ontlening.delete({ where: { id: Number(ctx.params.id) } });
 };
 
 export default (parent: KoaRouter) => {
-  const router = new Router<DuikAppState, DuikAppContext>({prefix: '/leningen'});
+  const router = new Router<DuikAppState, DuikAppContext>({ prefix: '/leningen' });
 
-  router.get('/', getAllLeningen);
-  router.get('/:id', getLeningById);
-  router.post('/', createLening);
-  router.put('/:id', updateLening);
-  router.delete('/:id', deleteById);
+  const requireRoleAdmin = makeRequireRole(roles.ADMIN);
+
+  router.get('/',
+    requireAuthentication,
+    requireRoleAdmin,
+    getAllLeningen,
+  );
+  router.get('/:id', 
+    requireAuthentication,
+    checkUserId,
+    getLeningById,
+  );
+  router.post('/', 
+    requireAuthentication,
+    createLening,
+  );
+  router.put('/:id',
+    requireAuthentication,
+    checkUserId,
+    updateLening,
+  );
+  router.delete('/:id', 
+    requireAuthentication,
+    checkUserId,
+    deleteById,
+  );
 
   parent.use(router.routes()).use(router.allowedMethods());
 };

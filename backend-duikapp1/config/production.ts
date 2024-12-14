@@ -1,6 +1,6 @@
 export default {
   cors: {
-    origins: ['https://ccr-frontend-website.onrender.com', 'https://ccr-duikapp-api.onrender.com']
+    origins: ['https://ccr-frontend-website.onrender.com', 'https://ccr-duikapp-api.onrender.com'],
   },
   auth: {
     jwt: {

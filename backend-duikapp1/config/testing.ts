@@ -1,5 +1,5 @@
 export default {
- auth: {
+  auth: {
     maxDelay: 0,
     jwt: {
       expirationInterval: 60 * 60,

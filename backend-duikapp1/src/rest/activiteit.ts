@@ -217,7 +217,6 @@ const createActiviteit = async (
  *         $ref: '#/components/responses/404NotFound'
  */
 
-
 const updateActiviteit = async (
   ctx: KoaContext<UpdateActiviteitResponse, IdParams, UpdateActiviteitRequest>,
 ) => {

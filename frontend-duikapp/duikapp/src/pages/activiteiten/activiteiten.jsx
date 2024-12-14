@@ -1,7 +1,7 @@
 import ActiviteitDetails from "./ActiviteitDetails.jsx";
 import useSWR from "swr";
 import useSWRMutation from "swr/mutation";
-import { getAll, deleteById, save } from "../../api/index.js";
+import { getAll, deleteById, save, getByUserID } from "../../api/index.js";
 import AsyncData from "../../components/AsyncData.jsx";
 import { Link } from "react-router-dom";
 import { useMemo, useState } from "react";
@@ -10,7 +10,11 @@ import ActiviteitenLijst from "./ActiviteitenLijst.jsx";
 export default function ActiviteitenWrapper() {
   const [text, setText] = useState("");
   const [search, setSearch] = useState("");
-
+  const {
+    data: inschrijvingen = [],
+    isLoadingInschrijving,
+    errorInschrijving,
+  } = useSWR(`users/me/inschrijvingen`, getByUserID);
   const {
     data: activiteiten = [],
     isLoading,
@@ -32,6 +36,10 @@ export default function ActiviteitenWrapper() {
     save,
   );
 
+  const ingeschrevenActiviteiten = inschrijvingen.map(i => i.Activiteit);
+
+  console.log(ingeschrevenActiviteiten);
+
   return (
     <>
       <h1>Activiteiten / Agenda</h1>
@@ -47,6 +55,7 @@ export default function ActiviteitenWrapper() {
           handleDeleteActiviteit={deleteActiviteit}
           saveInschrijving={saveInschrijving}
           saveActiviteit={saveActiviteit}
+          ingeschrevenActiviteiten={ingeschrevenActiviteiten}
         />
       </AsyncData>
     </>

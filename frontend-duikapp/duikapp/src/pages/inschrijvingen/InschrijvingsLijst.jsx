@@ -9,10 +9,9 @@ export default function InschrijvingsLijst() {
     data: inschrijvingen = [],
     isLoading,
     error,
-  } = useSWR(`inschrijvingen`, getAll);
+  } = useSWR(`users/me/inschrijvingen`, getByUserID);
 
   console.log(inschrijvingen);
-
 
   const {
     trigger: deleteItem,

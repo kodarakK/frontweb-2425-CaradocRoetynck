@@ -17,9 +17,9 @@ axios.interceptors.request.use((config) => {
   return config;
 });
 
-export const getByUserID = async (url, { arg: id }) => {
-  const { data } = await axios.get(`${url}/${id}`);
-  return data;
+export const getByUserID = async (url) => {
+  const { data } = await axios.get(url);
+  return data.items;
 };
 
 export const getAll = async (url) => {
