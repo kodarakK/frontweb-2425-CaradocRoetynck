@@ -238,7 +238,7 @@ getInschrijvingByUserId.validationScheme = {
  *       401:
  *         $ref: '#/components/responses/401Unauthorized'
  */
-const getInschrijvingByUserId = async (
+const getLeningByUserId = async (
   ctx: KoaContext<GetAllOntleningenResponse>,
 ) => {
   ctx.body = {
@@ -412,6 +412,12 @@ export default (parent: KoaRouter) => {
     requireAuthentication,
     validate(getInschrijvingByUserId.validationScheme),
     getInschrijvingByUserId,
+  );
+
+  router.get('/me/leningen',
+    requireAuthentication,
+    validate(getInschrijvingByUserId.validationScheme),
+    getLeningByUserId,
   );
 
   router.post('/',
