@@ -5,7 +5,7 @@ import useSWRMutation from 'swr/mutation';
 import AsyncData from '../../components/AsyncData';
 
 export default function LeningWrapper() {
-  const { data: leningen = [], isLoading, error } = useSWR('leningen', getAll);
+  const { data: leningen = [], isLoading, error } = useSWR('users/me/leningen', getAll);
   const {
     trigger: deleteItem,
     error: deleteError,
