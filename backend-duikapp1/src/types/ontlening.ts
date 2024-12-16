@@ -5,8 +5,8 @@ import type { User } from './user';
 export interface Ontlening extends Entity {
   startDate: Date;
   endDate: Date;
-  user: Pick<User, 'id' | 'firstName' | 'lastName' | 'email'>;
-  item: Pick<Item, 'type' | 'druk' | 'isJeugd' | 'isNitrox' | 'isOctopus' | 'liter' | 'maat'>;
+  User: Pick<User, 'id' | 'firstName' | 'lastName' | 'email'>;
+  Item: Pick<Item, 'type' | 'druk' | 'isJeugd' | 'isNitrox' | 'isOctopus' | 'liter' | 'maat'>;
   // user: User;
   // item: Item;
 }

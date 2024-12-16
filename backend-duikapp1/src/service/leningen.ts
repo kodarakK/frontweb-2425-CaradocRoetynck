@@ -1,5 +1,6 @@
 import { prisma } from '../data';
 import type { OntleningCreateInput } from '../types/ontlening';
+import type { Ontlening } from '../types/ontlening';
 // import { LENINGEN, ITEMS, USERS } from '../data/mock_data';
 
 export const getAll = async () => {
@@ -117,12 +118,25 @@ export const deleteById = (id: number) => {
   });
 };
 
-export const getByUser = async (id: number) => {
-  return await prisma.ontlening.findMany({
+export const getByUser = async (id: number): Promise<Ontlening[]> => {
+  const len = await prisma.ontlening.findMany({
     where: {
       userId: id,
     },
+    include: {
+      User: {
+        select: {
+          id: true,
+          firstName: true,
+          lastName: true,
+          email: true,
+        },
+      },
+      Item: true,
+    },
   });
+
+  return len;
 };
 
 export const getByItem = (id: number) => {

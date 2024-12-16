@@ -22,6 +22,8 @@ import { requireAuthentication, makeRequireRole } from "../core/auth";
 import Role from "../core/roles";
 import type { Next } from "koa";
 import type { GetAllInschrijvingResponse } from "../types/inschrijving";
+import type { GetAllOntleningenResponse } from "../types/ontlening";
+import * as leningService from "../service/leningen";
 
 /**
  * @swagger
@@ -207,6 +209,40 @@ const getInschrijvingByUserId = async (
 ) => {
   ctx.body = {
     items: await inschrijvingService.getByUser(ctx.state.session.userId),
+  };
+};
+
+getInschrijvingByUserId.validationScheme = {
+  params: {
+    id: Joi.string().valid("me").required(),
+  },
+};
+
+/**
+ * @swagger
+ * /api/users/me/leningen:
+ *   get:
+ *     summary: Get leningen for the current user
+ *     tags: [Users]
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: List of leningen for the current user
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/GetAllLeningResponse'
+ *       400:
+ *         $ref: '#/components/responses/400BadRequest'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ */
+const getInschrijvingByUserId = async (
+  ctx: KoaContext<GetAllOntleningenResponse>,
+) => {
+  ctx.body = {
+    items: await leningService.getByUser(ctx.state.session.userId),
   };
 };
 
