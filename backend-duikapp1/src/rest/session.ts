@@ -72,6 +72,7 @@ const login = async (ctx: KoaContext<LoginResponse, void, LoginRequest>) => {
   ctx.status = 200;
   ctx.body = { token };
 };
+
 login.validationScheme = {
   body: {
     email: Joi.string().email(),
@@ -81,7 +82,7 @@ login.validationScheme = {
 
 export default function installSessionRouter(parent: KoaRouter) {
   const router = new Router<DuikAppState, DuikAppContext>({
-    prefix: '/api/sessions',
+    prefix: '/sessions',
   });
 
   router.post('/', authDelay, validate(login.validationScheme), login);
