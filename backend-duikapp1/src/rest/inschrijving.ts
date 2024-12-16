@@ -77,9 +77,9 @@ import { checkUserId } from "./user";
 
 /**
  * @swagger
- * /api/activiteiten:
+ * /api/inschrijvingen:
  *   get:
- *     summary: Get all actviteiten
+ *     summary: Get all inschrijvingen 
  *     tags:
  *       - Inschrijvingen
  *     security:
@@ -104,13 +104,15 @@ const getAllInschrijvingen = async (
   };
 };
 
+getAllInschrijvingen.validationScheme = null;
+
 /**
  * @swagger
- * /api/activiteiten/{id}:
+ * /api/inschrijvingen/{id}:
  *   get:
- *     summary: Get a single activiteit
+ *     summary: Get a single inschrijving 
  *     tags:
- *       - Activiteiten
+ *       - Inschrijvingen 
  *     security:
  *       - bearerAuth: []
  *     parameters:
@@ -121,7 +123,7 @@ const getAllInschrijvingen = async (
  *         content:
  *           application/json:
  *             schema:
- *               $ref: "#/components/schemas/InschrijvingDetail"
+ *               $ref: "#/components/schemas/Inschrijving"
  *       400:
  *         $ref: '#/components/responses/400BadRequest'
  *       401:
@@ -129,8 +131,6 @@ const getAllInschrijvingen = async (
  *       404:
  *         $ref: '#/components/responses/404NotFound'
  */
-
-getAllInschrijvingen.validationScheme = null;
 
 const getInsById = async (
   ctx: KoaContext<GetInschrijvingByIdResponse, IdParams>,
@@ -147,6 +147,30 @@ getInsById.validationScheme = {
     id: Joi.number().integer().positive(),
   },
 };
+
+/**
+ * @swagger
+ * /api/inschrijvingen:
+ *  post:
+ *    summary: Create a new inschrijving
+ *    tags:
+ *      - Inschrijvingen
+ *    security:
+ *      - bearerAuth: []
+ *    requestBody:
+ *      $ref: "#/components/requestBodies/Inschrijving"
+ *    responses:
+ *       200:
+ *         description: The created Inschrijving 
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: "#/components/schemas/Inschrijving"
+ *       400:
+ *         $ref: '#/components/responses/400BadRequest'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ */
 
 const createInschrijving = async (
   ctx: KoaContext<CreateInschrijvingResponse, void, CreateInschrijvingRequest>,
@@ -168,6 +192,34 @@ createInschrijving.validationScheme = {
     datum: Joi.date().less("now"),
   },
 };
+
+/**
+ * @swagger
+ * /api/inschrijvingen/{id}:
+ *   put:
+ *     summary: Update an existing inschrijving
+ *     tags:
+ *       - Inschrijvingen
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - $ref: "#/components/parameters/idParam"
+ *     requestBody:
+ *       $ref: "#/components/requestBodies/Inschrijving"
+ *     responses:
+ *       200:
+ *         description: The updated Inschrijving 
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: "#/components/schemas/Inschrijving"
+ *       400:
+ *         $ref: '#/components/responses/400BadRequest'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ *       404:
+ *         $ref: '#/components/responses/404NotFound'
+ */
 
 const updateInschrijving = async (
   ctx: KoaContext<
@@ -191,6 +243,28 @@ updateInschrijving.validationScheme = {
     datum: Joi.date().less("now"),
   },
 };
+
+/**
+ * @swagger
+ * /api/inschrijvingen/{id}:
+ *   delete:
+ *     summary: Delete a Inschrijving 
+ *     tags:
+ *       - Inschrijvingen 
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - $ref: "#/components/parameters/idParam"
+ *     responses:
+ *       204:
+ *         description: No response, the delete was successful
+ *       400:
+ *         $ref: '#/components/responses/400BadRequest'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ *       404:
+ *         $ref: '#/components/responses/404NotFound'
+ */
 
 const deleteInschrijving = async (ctx: KoaContext<void, IdParams>) => {
   await inschrijvingService.deleteById(

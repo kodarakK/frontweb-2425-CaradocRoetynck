@@ -136,11 +136,11 @@ const getAllActiviteiten = async (ctx: KoaContext) => {
  *       - $ref: "#/components/parameters/idParam"
  *     responses:
  *       200:
- *         description: The requested place
+ *         description: The requested activiteit 
  *         content:
  *           application/json:
  *             schema:
- *               $ref: "#/components/schemas/PlaceDetail"
+ *               $ref: "#/components/schemas/Activiteit"
  *       400:
  *         $ref: '#/components/responses/400BadRequest'
  *       401:
