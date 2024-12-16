@@ -103,6 +103,7 @@ import type { IdParams } from '../types/common';
  *         content:
  *           application/json:
  *             schema:
+ *               $ref: "#/components/schemas/Item"
  *       400:
  *         $ref: '#/components/responses/400BadRequest'
  *       401:

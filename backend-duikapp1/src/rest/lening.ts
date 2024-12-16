@@ -288,7 +288,7 @@ const deleteById = async (ctx: KoaContext<void, IdParams>) => {
 };
 
 export default (parent: KoaRouter) => {
-  const router = new Router<DuikAppState, DuikAppContext>({ prefix: '/api/leningen' });
+  const router = new Router<DuikAppState, DuikAppContext>({ prefix: '/leningen' });
 
   const requireRoleAdmin = makeRequireRole(roles.ADMIN);
 

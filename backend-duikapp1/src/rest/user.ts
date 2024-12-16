@@ -70,6 +70,20 @@ import * as leningService from "../service/leningen";
  *         name:
  *           type: string
  *           description: The user's name
+ *     UpdateUserResponse:
+  *       type: object
+ *       properties:
+ *         id:
+ *           type: integer
+ *           format: int32
+ *           description: The user ID
+ *         email:
+ *           type: string
+ *           format: email
+ *           description: The user's email
+ *         name:
+ *           type: string
+ *           description: The user's name
  *     GetAllUsersResponse:
  *       type: object
  *       properties:
@@ -77,6 +91,13 @@ import * as leningService from "../service/leningen";
  *           type: array
  *           items:
  *             $ref: '#/components/schemas/GetUserByIdResponse'
+ *     GetAllLeningResponse:
+ *       type: object
+ *       properties:
+ *         items:
+ *           type: array
+ *           items:
+ *             $ref: '#/components/schemas/Lening'
  *     GetAllInschrijvingResponse:
  *       type: object
  *       properties:
@@ -391,7 +412,7 @@ export const checkUserId = async (ctx: KoaContext<unknown, GetUserRequest>, next
 };
 
 export default (parent: KoaRouter) => {
-  const router = new Router<DuikAppState, DuikAppContext>({ prefix: '/api/users' });
+  const router = new Router<DuikAppState, DuikAppContext>({ prefix: '/users' });
 
   const requireRoleAdmin = makeRequireRole(Role.ADMIN);
 
@@ -403,20 +424,20 @@ export default (parent: KoaRouter) => {
 
   router.get('/:id',
     requireAuthentication,
-    checkUserId,
+    // checkUserId,
     validate(getUserById.validationScheme),
     getUserById,
   );
 
   router.get('/me/inschrijvingen',
     requireAuthentication,
-    validate(getInschrijvingByUserId.validationScheme),
+    // validate(getInschrijvingByUserId.validationScheme),
     getInschrijvingByUserId,
   );
 
   router.get('/me/leningen',
     requireAuthentication,
-    validate(getInschrijvingByUserId.validationScheme),
+    // validate(getInschrijvingByUserId.validationScheme),
     getLeningByUserId,
   );
 
