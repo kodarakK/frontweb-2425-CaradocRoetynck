@@ -1,8 +1,4 @@
 import { memo } from "react";
-import { IoTrashOutline } from 'react-icons/io5';
-import { Link } from 'react-router-dom';
-import { IoPencilOutline } from 'react-icons/io5';
-
 
 const ActiviteitMemoized = memo(function Activiteit({
   id,

@@ -11,6 +11,8 @@ import type {
   UpdateItemResponse, 
 } from '../types/item';
 import type { IdParams } from '../types/common';
+import { makeRequireRole } from '../core/auth';
+import roles from '../core/roles';
 
 /**
  * 
@@ -275,11 +277,13 @@ const deleteItem = async (
 export default (parent: KoaRouter) => {
   const router = new Router<DuikAppState, DuikAppContext>({ prefix: '/items' });
 
+  const requireAdmin = makeRequireRole(roles.ADMIN);
+
   router.get('/', getAllItems);
   router.get('/:id', getItemById);
-  router.post('/', createItem);
-  router.put('/:id', updateItem);
-  router.delete('/:id', deleteItem);
+  router.post('/', requireAdmin, createItem);
+  router.put('/:id', requireAdmin, updateItem);
+  router.delete('/:id', requireAdmin, deleteItem);
 
   parent.use(router.routes()).use(router.allowedMethods());
 };
