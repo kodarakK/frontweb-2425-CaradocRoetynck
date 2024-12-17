@@ -2,10 +2,11 @@ import Activiteit from "../../components/activiteiten/Activiteit.jsx";
 import Duik from "../../components/activiteiten/Duik";
 import Training from "../../components/activiteiten/Training";
 import { Link } from "react-router-dom";
-import { IoPencilOutline } from "react-icons/io5";
 import { memo } from "react";
 import AddOrEditInschrijving from "../inschrijvingen/AddOrEditInschrijving.jsx";
 import SchrijfIn from "../inschrijvingen/SchrijfIn.jsx";
+import { IoPencilOutline, IoTrashOutline } from 'react-icons/io5';
+
 
 const ActiviteitDetailsMemoized = memo(function ActiviteitDetails({
   id,
@@ -29,69 +30,71 @@ const ActiviteitDetailsMemoized = memo(function ActiviteitDetails({
     aantalPlaatsen,
     plaats,
     isJeugd,
-    onDelete,
-    saveActiviteit,
   };
+  1
+  const handleDelete = () => {
+    onDelete(id);
+  }
   // console.log(id);
   switch (type.toLowerCase()) {
-    case "duik": {
-      return (
-        <>
-          <div className="card">
-            <Duik
-              {...{
-                naam,
-                beschrijving,
-                datum,
-                aantalPlaatsen,
-                plaats,
-                isJeugd,
-              }}
-            />
-            <div>
+    // case "duik": {
+    //   return (
+    //     <>
+    //       <div className="card">
+    //         <Duik
+    //           {...{
+    //             naam,
+    //             beschrijving,
+    //             datum,
+    //             aantalPlaatsen,
+    //             plaats,
+    //             isJeugd,
+    //           }}
+    //         />
+    //         <div>
 
-              <div style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}>
+    //           <div style={{
+    //             display: 'flex',
+    //             alignItems: 'center',
+    //             justifyContent: 'center',
+    //           }}>
 
-                <Link
-                  to={`/activiteiten/edit/${id}`}
-                  className="btn btn-primary "
-                >
-                  <IoPencilOutline />
-                </Link>
-               <SchrijfIn
-                  activeit={activeit}
-                  saveActiviteit={saveActiviteit}
-                  saveInschrijving={saveInschrijving}
-                />
-              </div>
-            </div>
-          </div>
-        </>
-      );
-    }
+    //             <Link
+    //               to={`/activiteiten/edit/${id}`}
+    //               className="btn btn-primary "
+    //             >
+    //               <IoPencilOutline />
+    //             </Link>
+    //             <SchrijfIn
+    //               activeit={activeit}
+    //               saveActiviteit={saveActiviteit}
+    //               saveInschrijving={saveInschrijving}
+    //             />
+    //           </div>
+    //         </div>
+    //       </div>
+    //     </>
+    //   );
+    // }
 
-    case "training": {
-      return (
-        <>
-          <div className="card">
-            <Training {...{ naam, beschrijving, datum, plaats, isJeugd }} />
-            <Link to={`/activiteiten/edit/${id}`} className="btn btn-primary">
-              <IoPencilOutline />
-            </Link>
+    // case "training": {
+    //   return (
+    //     <>
+    //       <div className="card">
+    //         <Training {...{ naam, beschrijving, datum, plaats, isJeugd }} />
+    //         <Link to={`/activiteiten/edit/${id}`} className="btn btn-primary">
+    //           <IoPencilOutline />
+    //         </Link>
 
-            <SchrijfIn
-              activeit={activeit}
-              saveActiviteit={saveActiviteit}
-              saveInschrijving={saveInschrijving}
-            />
-          </div>
-        </>
-      );
-    }
+    //         <SchrijfIn
+    //           activeit={activeit}
+    //           saveActiviteit={saveActiviteit}
+    //           saveInschrijving={saveInschrijving}
+    //         />
+    //       </div>
+    //     </>
+    //   );
+    // }
     default:
       return (
         <>
@@ -109,15 +112,36 @@ const ActiviteitDetailsMemoized = memo(function ActiviteitDetails({
                 onDelete,
               }}
             />
-            <Link to={`/activiteiten/edit/${id}`} className="btn btn-primary">
-              <IoPencilOutline />
-            </Link>
+            <div>
+              <table style={{width: '100%'}}>
+                <tr>
+                  <td style={{textAlign: 'left'}}>
+                    <span>
+                      <Link to={`/activiteiten/edit/${id}`} className='btn btn-primary'>
+                        <IoPencilOutline />
+                      </Link>
+                    </span>
+                  </td>
+                  <td style={{textAlign: 'center'}}>
+                    <span>
+                      <SchrijfIn
+                        activeit={activeit}
+                        saveActiviteit={saveActiviteit}
+                        saveInschrijving={saveInschrijving}
+                      />
+                    </span>
+                  </td>
+                  <td style={{textAlign: 'right', marginRight: '1.5em'}}>
+                    <span>
+                      <button className='btn btn-danger clearfix' onClick={handleDelete}>
+                        <IoTrashOutline />
+                      </button>
+                    </span>
+                  </td>
+                </tr>
+              </table>
+            </div>
 
-            <SchrijfIn
-              activeit={activeit}
-              saveActiviteit={saveActiviteit}
-              saveInschrijving={saveInschrijving}
-            />
           </div>
         </>
       );

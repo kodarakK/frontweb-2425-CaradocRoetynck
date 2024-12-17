@@ -1,6 +1,17 @@
 import { useForm} from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 
+const validationRules = {
+  startDatum: {
+    required: 'start datum is vereist',
+    message: 'start datum is vereist',
+  },
+  endDatum: {
+    required: 'eind datum is vereist',
+    message: 'eind datum is vereist',
+  },
+}
+
 export default function LeenUit({
   item,
   lening,

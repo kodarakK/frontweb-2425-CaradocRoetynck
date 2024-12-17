@@ -40,7 +40,6 @@ export default function SchrijfIn({
   };
 
   return (
-    <>
       <form onSubmit={handleSubmit(onSubmit)} className="w-50 mb-3">
         <div className="clearfix">
           <div className="btn-group float-end">
@@ -48,6 +47,5 @@ export default function SchrijfIn({
           </div>
         </div>
       </form>
-    </>
   );
 }
