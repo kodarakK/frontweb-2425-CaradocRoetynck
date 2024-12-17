@@ -14,6 +14,8 @@ import type {
   UpdateActiviteitResponse,
 } from "../types/activiteit";
 import type { IdParams } from "../types/common";
+import { makeRequireRole } from "../core/auth";
+import roles from "../core/roles";
 
 /**
  * @swagger
@@ -259,13 +261,15 @@ export default (parent: KoaRouter) => {
     prefix: "/activiteiten",
   });
 
+  const requireAdmin = makeRequireRole(roles.ADMIN);
+
   // router.use(requireAuthentication);
 
   router.get("/", getAllActiviteiten);
   router.get("/:id", getActiviteitById);
-  router.post("/", createActiviteit);
-  router.put("/:id", updateActiviteit);
-  router.delete("/:id", deleteActiviteit);
+  router.post("/", requireAdmin, createActiviteit);
+  router.put("/:id", requireAdmin, updateActiviteit);
+  router.delete("/:id", requireAdmin, deleteActiviteit);
 
   parent.use(router.routes()).use(router.allowedMethods());
 };
