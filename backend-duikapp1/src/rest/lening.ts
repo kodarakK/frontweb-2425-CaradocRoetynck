@@ -25,12 +25,6 @@ import { checkUserId } from './user';
  *           type: integer
  *           format: int32
  *           description: The lening ID
- *         name:
- *           type: string
- *           description: The name of the lening
- *         amount:
- *           type: number
- *           description: The amount of the lening
  *         itemId:
  *           type: integer
  *           format: int32
@@ -50,12 +44,6 @@ import { checkUserId } from './user';
  *     CreateOntleningRequest:
  *       type: object
  *       properties:
- *         name:
- *           type: string
- *           description: The name of the lening
- *         amount:
- *           type: number
- *           description: The amount of the lening
  *         itemId:
  *           type: integer
  *           format: int32
@@ -79,12 +67,6 @@ import { checkUserId } from './user';
  *           type: integer
  *           format: int32
  *           description: The lening ID
- *         name:
- *           type: string
- *           description: The name of the lening
- *         amount:
- *           type: number
- *           description: The amount of the lening
  *         itemId:
  *           type: integer
  *           format: int32
