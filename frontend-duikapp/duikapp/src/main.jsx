@@ -21,7 +21,7 @@ import { AuthProvider } from './contexts/Auth.context.jsx';
 import Login from './pages/Login.jsx';
 import PrivateRoute from './components/PrivateRoute.jsx';
 import Logout from './pages/Logout.jsx';
-import LeenUit from './components/leningen/LeenUit.jsx';
+import LeenUit from './pages/leningen/LeenUit.jsx';
 import AddOrEditLening from './pages/leningen/AddOrEditLening.jsx';
 
 const router = createBrowserRouter([
@@ -80,6 +80,10 @@ const router = createBrowserRouter([
           },
           {
             path: 'add',
+            element: <AddOrEditLening/>
+          },
+          {
+            path: 'add/:id',
             element: <AddOrEditLening/>
           }
         ],

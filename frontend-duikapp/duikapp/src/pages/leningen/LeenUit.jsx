@@ -1,5 +1,7 @@
 import { useForm} from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
+import useSWR from 'swr';
+import { getById } from '../../api';
 
 const validationRules = {
   startDatum: {
@@ -13,11 +15,12 @@ const validationRules = {
 }
 
 export default function LeenUit({
-  item,
+  // item,
   lening,
   saveLening,
 }) {
   const navigate = useNavigate();
+  const { id: itemId } = useParams();
 
   const {
     register,
@@ -28,10 +31,16 @@ export default function LeenUit({
     mode: 'onBlur',
   });
 
+  const {
+    data: item,
+    error: itemError,
+    isLoading: itemIsLoading,
+  } = useSWR(`/items/${itemId}`, getById);
+
   const onSubmit = async (data) => {
     await saveLening(
       {
-        item: item.id,
+        item: itemId,
 
       },
       {

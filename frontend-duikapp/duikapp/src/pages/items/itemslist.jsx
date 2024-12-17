@@ -7,7 +7,7 @@ import ItemsDetail from './itemsdetail';
 import AsyncData from '../../components/AsyncData';
 import './items.css';
 import { Link } from 'react-router-dom';
-import LeenUit from '../../components/leningen/LeenUit';
+import LeenUit from '../leningen/LeenUit';
 
 const ItemsList = () => {
   // const [items, setItems] = useState(ITEMS);

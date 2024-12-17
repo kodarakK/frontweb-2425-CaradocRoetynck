@@ -1,6 +1,6 @@
 import { useParams } from 'react-router-dom';
 import AsyncData from '../../components/AsyncData';
-import LeenUit from '../../components/leningen/LeenUit';
+import LeenUit from '../leningen/LeenUit';
 import useSWR from 'swr';
 import useSWRMutation from 'swr/mutation';
 import { getById, save, post } from '../../api';

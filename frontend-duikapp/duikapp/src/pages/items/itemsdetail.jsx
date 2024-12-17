@@ -9,9 +9,15 @@ const ItemsDetail = ({ id, type, maat, liter, druk, isNitrox, isJeugd, isOctopus
     case 'jacket': {
       return (
         <>
-          <Jacket {...{maat, isJeugd}} />
-          <Link to={`/admin/inventaris/edit/${id}`} className='btn btn-primary'>Edit</Link>
-          <Link to={`/leningen/edit/${id}`} className='btn btn-primary'>Leen uit</Link>
+          <Jacket {...{ maat, isJeugd }} />
+          <table>
+            <td>
+              <Link to={`/admin/inventaris/edit/${id}`} className='btn btn-primary'>Edit</Link>
+            </td>
+            <td>
+              <Link to={`/leningen/add/${id}`} className='btn btn-primary'>Leen uit</Link>
+            </td>
+          </table>
         </>
       );
     }
@@ -19,9 +25,15 @@ const ItemsDetail = ({ id, type, maat, liter, druk, isNitrox, isJeugd, isOctopus
     case 'fles': {
       return (
         <>
-          <Fles {...{ liter, druk, isNitrox, isJeugd}} />
-          <Link to={`/admin/inventaris/edit/${id}`} className='btn btn-primary'>Edit</Link>
-          <Link to={`/leningen/edit/${id}`} className='btn btn-primary'>Leen uit</Link>
+          <Fles {...{ liter, druk, isNitrox, isJeugd }} />
+          <table>
+            <td>
+              <Link to={`/admin/inventaris/edit/${id}`} className='btn btn-primary'>Edit</Link>
+            </td>
+            <td>
+              <Link to={`/leningen/add/${id}`} className='btn btn-primary'>Leen uit</Link>
+            </td>
+          </table>
         </>
       );
     }
@@ -29,9 +41,15 @@ const ItemsDetail = ({ id, type, maat, liter, druk, isNitrox, isJeugd, isOctopus
     case 'ontspanner': {
       return (
         <>
-          <Ontspanner {...{druk, id, isJeugd, isNitrox, isOctopus}} />
-          <Link to={`/admin/inventaris/edit/${id}`} className='btn btn-primary'>Edit</Link>
-          <Link to={`/leningen/edit/${id}`} className='btn btn-primary'>Leen uit</Link>
+          <Ontspanner {...{ druk, id, isJeugd, isNitrox, isOctopus }} />
+          <table>
+            <td>
+              <Link to={`/admin/inventaris/edit/${id}`} className='btn btn-primary'>Edit</Link>
+            </td>
+            <td>
+              <Link to={`/leningen/add/${id}`} className='btn btn-primary'>Leen uit</Link>
+            </td>
+          </table>
         </>
       );
     }
@@ -39,9 +57,15 @@ const ItemsDetail = ({ id, type, maat, liter, druk, isNitrox, isJeugd, isOctopus
     default: {
       return (
         <>
-          <Item {...{id, type, maat, liter, druk, isNitrox, isJeugd, isOctopus}} />
-          <Link to={`/admin/inventaris/edit/${id}`} className='btn btn-primary'>Edit</Link>
-          <Link to={`/leningen/edit/${id}`} className='btn btn-primary'>Leen uit</Link>
+          <Item {...{ id, type, maat, liter, druk, isNitrox, isJeugd, isOctopus }} />
+          <table>
+            <td>
+              <Link to={`/admin/inventaris/edit/${id}`} className='btn btn-primary'>Edit</Link>
+            </td>
+            <td>
+              <Link to={`/leningen/edit/${id}`} className='btn btn-primary'>Leen uit</Link>
+            </td>
+          </table>
         </>
       );
     }
