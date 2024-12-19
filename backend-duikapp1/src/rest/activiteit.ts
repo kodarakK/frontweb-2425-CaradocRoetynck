@@ -159,9 +159,9 @@ const getActiviteitById = async (ctx: Context) => {
 };
 
 getActiviteitById.validationScheme = {
-  params: Joi.object({
+  params: {
     id: Joi.number().required(),
-  }),
+  },
 };
 
 /**
@@ -201,7 +201,7 @@ const createActiviteit = async (
 };
 
 createActiviteit.validationScheme = {
-  body: Joi.object({
+  body: ({
     naam: Joi.string().required(),
     type: Joi.string().required(),
     beschrijving: Joi.string().required(),
@@ -306,7 +306,7 @@ export default (parent: KoaRouter) => {
 
   // router.use(requireAuthentication);
 
-  router.get("/", validate(getActiviteitById.validationScheme), getAllActiviteiten);
+  router.get("/", validate(getAllActiviteiten.validationScheme), getAllActiviteiten);
   router.get("/:id",  validate(getActiviteitById.validationScheme),getActiviteitById);
   router.post("/",  validate(createActiviteit.validationScheme),createActiviteit);
   router.put("/:id",  validate(updateActiviteit.validationScheme),updateActiviteit);

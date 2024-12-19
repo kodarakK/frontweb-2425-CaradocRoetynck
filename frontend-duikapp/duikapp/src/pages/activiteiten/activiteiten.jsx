@@ -36,8 +36,6 @@ export default function ActiviteitenWrapper() {
 
   const ingeschrevenActiviteiten = inschrijvingen.map(i => i.Activiteit);
 
-  console.log(ingeschrevenActiviteiten);
-
   return (
     <>
       <h1>Activiteiten / Agenda</h1>
