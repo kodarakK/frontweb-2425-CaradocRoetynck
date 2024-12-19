@@ -13,14 +13,12 @@ Ik verwacht dat volgende software reeds geïnstalleerd is:
 - [MySQL Community Server](https://dev.mysql.com/downloads/mysql/)
 
 
-nodeemailer
-schedulex
 
 ## Front-end
 
 ## Opstarten
 
-Maak een `.env` bestand aan
+1. Maak een `.env` bestand aan
 
 In het `.env` bestand moet `VITE_API_URL` instellen.
 

@@ -289,7 +289,7 @@ export const USERS = [
     email: 'mock@data.be',
     passwordHash: 'password',
     //geboortedatum: '2021-05-08T00:00:00.000Z',
-      roles: ['ADMIN', 'USER']
+    roles: ['ADMIN', 'USER'],
   },
   {
     id: 2,
@@ -298,6 +298,6 @@ export const USERS = [
     email: 'data@mock.be',
     passwordHash: 'password',
     //geboortedatum: '2021-05-08T00:00:00.000Z',
-      roles: ['ADMIN', 'USER']
+    roles: ['ADMIN', 'USER'],
   },
 ];

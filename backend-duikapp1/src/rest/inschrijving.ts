@@ -183,13 +183,15 @@ const createInschrijving = async (
     datum: new Date(ctx.request.body.datum),
   });
 
+  ctx.status = 201;
+
   ctx.body = newItem;
 };
 
 createInschrijving.validationScheme = {
   body: {
     activiteitId: Joi.number().integer().positive(),
-    datum: Joi.date().less("now"),
+    datum: Joi.date(),
   },
 };
 

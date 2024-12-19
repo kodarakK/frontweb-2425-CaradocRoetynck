@@ -26,7 +26,7 @@ export const create = async ({
   aantalPlaatsen,
   isJeugd,
 }: any): Promise<ActiviteitCreateInput> => {
-  return await prisma.activiteit.create({
+  const act = await prisma.activiteit.create({
     data: {
       type: type,
       naam: naam,
@@ -37,6 +37,8 @@ export const create = async ({
       isJeugd: isJeugd,
     },
   });
+
+  return act;
 };
 
 export const updateById = (

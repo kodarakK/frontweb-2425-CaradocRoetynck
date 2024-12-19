@@ -8,8 +8,6 @@ import { useMemo, useState } from "react";
 import ActiviteitenLijst from "./ActiviteitenLijst.jsx";
 
 export default function ActiviteitenWrapper() {
-  const [text, setText] = useState("");
-  const [search, setSearch] = useState("");
   const {
     data: inschrijvingen = [],
     isLoadingInschrijving,
@@ -49,7 +47,7 @@ export default function ActiviteitenWrapper() {
           Voeg Activiteit toe
         </Link>
       </div>
-      <AsyncData loading={isLoading} error={error || deleteError}>
+      <AsyncData loading={isLoading} error={error || deleteError || saveError || saveInsError || errorInschrijving}>
         <ActiviteitenLijst
           activiteiten={activiteiten}
           handleDeleteActiviteit={deleteActiviteit}

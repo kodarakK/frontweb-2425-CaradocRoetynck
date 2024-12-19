@@ -14,8 +14,8 @@ import type {
   UpdateActiviteitResponse,
 } from "../types/activiteit";
 import type { IdParams } from "../types/common";
-import { makeRequireRole } from "../core/auth";
-import roles from "../core/roles";
+// import { makeRequireRole } from "../core/auth";
+// import roles from "../core/roles";
 
 /**
  * @swagger
@@ -189,7 +189,7 @@ const createActiviteit = async (
     aantalPlaatsen: Number(ctx.request.body.aantalPlaatsen),
   });
   ctx.body = newActiviteit;
-  ctx.status = 200;
+  ctx.status = 201;
 };
 
 /**
@@ -261,15 +261,15 @@ export default (parent: KoaRouter) => {
     prefix: "/activiteiten",
   });
 
-  const requireAdmin = makeRequireRole(roles.ADMIN);
+  // const requireAdmin = makeRequireRole(roles.ADMIN);
 
   // router.use(requireAuthentication);
 
   router.get("/", getAllActiviteiten);
   router.get("/:id", getActiviteitById);
-  router.post("/", requireAdmin, createActiviteit);
+  router.post("/", createActiviteit);
   router.put("/:id", updateActiviteit);
-  router.delete("/:id", requireAdmin, deleteActiviteit);
+  router.delete("/:id", deleteActiviteit);
 
   parent.use(router.routes()).use(router.allowedMethods());
 };
