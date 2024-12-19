@@ -42,3 +42,10 @@ migrate de databank via dit commando: `yarn prisma migrate dev`, dit zou de data
 voer dan `yarn start:dev` uit om het te laten runnen
 
 ## Testen
+
+voor de backend, zorg voor een `.env.test` met `NODE_ENV=testing` en de `DATABASE_URL` in het zelfde formaat, maar met de test database
+
+voer dan `yarn migrate:test` uit. 
+
+om de testen uit te voeren type je dit: `yarn test`
+
