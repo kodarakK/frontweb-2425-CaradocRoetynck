@@ -14,8 +14,8 @@ import type {
   UpdateActiviteitResponse,
 } from "../types/activiteit";
 import type { IdParams } from "../types/common";
-// import { makeRequireRole } from "../core/auth";
-// import roles from "../core/roles";
+import Joi from "joi";
+import validate from "../core/validation";
 
 /**
  * @swagger
@@ -126,6 +126,8 @@ const getAllActiviteiten = async (ctx: KoaContext) => {
   // await console.log(ctx.body);
 };
 
+getAllActiviteiten.validationScheme = null;
+
 /**
  * @swagger
  * /api/activiteiten/{id}:
@@ -154,6 +156,12 @@ const getAllActiviteiten = async (ctx: KoaContext) => {
 
 const getActiviteitById = async (ctx: Context) => {
   ctx.body = await activiteitService.getById(Number(ctx.params.id));
+};
+
+getActiviteitById.validationScheme = {
+  params: Joi.object({
+    id: Joi.number().required(),
+  }),
 };
 
 /**
@@ -190,6 +198,18 @@ const createActiviteit = async (
   });
   ctx.body = newActiviteit;
   ctx.status = 201;
+};
+
+createActiviteit.validationScheme = {
+  body: Joi.object({
+    naam: Joi.string().required(),
+    type: Joi.string().required(),
+    beschrijving: Joi.string().required(),
+    datum: Joi.date().required(),
+    isJeugd: Joi.bool().required(),
+    plaats: Joi.string().required(),
+    aantalPlaatsen: Joi.number().required(),
+  }),
 };
 
 /**
@@ -229,6 +249,21 @@ const updateActiviteit = async (
   );
 };
 
+updateActiviteit.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive(),
+  },
+  body: {
+    naam: Joi.string().required(),
+    type: Joi.string().required(),
+    beschrijving: Joi.string().required(),
+    datum: Joi.date().required(),
+    isJeugd: Joi.bool().required(),
+    plaats: Joi.string().required(),
+    aantalPlaatsen: Joi.number().required(),
+  },
+};
+
 /**
  * @swagger
  * /api/activiteiten/{id}:
@@ -256,6 +291,12 @@ const deleteActiviteit = async (ctx: KoaContext<void, IdParams>) => {
   ctx.status = 204;
 };
 
+deleteActiviteit.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive(),
+  },
+};
+
 export default (parent: KoaRouter) => {
   const router = new Router<DuikAppState, DuikAppContext>({
     prefix: "/activiteiten",
@@ -265,11 +306,11 @@ export default (parent: KoaRouter) => {
 
   // router.use(requireAuthentication);
 
-  router.get("/", getAllActiviteiten);
-  router.get("/:id", getActiviteitById);
-  router.post("/", createActiviteit);
-  router.put("/:id", updateActiviteit);
-  router.delete("/:id", deleteActiviteit);
+  router.get("/", validate(getActiviteitById.validationScheme), getAllActiviteiten);
+  router.get("/:id",  validate(getActiviteitById.validationScheme),getActiviteitById);
+  router.post("/",  validate(createActiviteit.validationScheme),createActiviteit);
+  router.put("/:id",  validate(updateActiviteit.validationScheme),updateActiviteit);
+  router.delete("/:id",  validate(deleteActiviteit.validationScheme),deleteActiviteit);
 
   parent.use(router.routes()).use(router.allowedMethods());
 };
