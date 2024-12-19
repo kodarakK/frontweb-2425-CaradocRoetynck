@@ -287,7 +287,7 @@ export default (parent: KoaRouter) => {
   );
 
   router.post('/',
-    requireAuthentication,
+    // requireAuthentication,
     createLening,
   );
 

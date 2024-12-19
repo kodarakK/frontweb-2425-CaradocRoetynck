@@ -284,18 +284,20 @@ export const INSCHRIJVINGEN = [
 export const USERS = [
   {
     id: 1,
-    voornaam: 'mock',
-    achternaam: 'data',
+    firstName: 'mock',
+    lastName: 'data',
     email: 'mock@data.be',
-    password: 'password',
-    geboortedatum: '2021-05-08T00:00:00.000Z',
+    passwordHash: 'password',
+    //geboortedatum: '2021-05-08T00:00:00.000Z',
+      roles: ['ADMIN', 'USER']
   },
   {
     id: 2,
-    voornaam: 'data',
-    achternaam: 'mock',
+    firstName: 'data',
+    lastName: 'mock',
     email: 'data@mock.be',
-    password: 'password',
-    geboortedatum: '2021-05-08T00:00:00.000Z',
+    passwordHash: 'password',
+    //geboortedatum: '2021-05-08T00:00:00.000Z',
+      roles: ['ADMIN', 'USER']
   },
 ];

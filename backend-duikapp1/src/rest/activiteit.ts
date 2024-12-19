@@ -268,7 +268,7 @@ export default (parent: KoaRouter) => {
   router.get("/", getAllActiviteiten);
   router.get("/:id", getActiviteitById);
   router.post("/", requireAdmin, createActiviteit);
-  router.put("/:id", requireAdmin, updateActiviteit);
+  router.put("/:id", updateActiviteit);
   router.delete("/:id", requireAdmin, deleteActiviteit);
 
   parent.use(router.routes()).use(router.allowedMethods());
