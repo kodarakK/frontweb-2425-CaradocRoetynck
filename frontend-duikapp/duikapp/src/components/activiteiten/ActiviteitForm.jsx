@@ -109,7 +109,6 @@ export default function ActiviteitsForm({
             className="form-select"
             required
             data-cy="activiteitType"
-            // onChange={setType(document.getElementById("type"))}
           >
             <option value="" disabled>
               Selecteer een type

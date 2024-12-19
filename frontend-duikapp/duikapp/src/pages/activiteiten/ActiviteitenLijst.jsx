@@ -21,7 +21,7 @@ export default function ActiviteitenLijst({
           .filter((d) => new Date(d.datum) > new Date())
           .sort((a, b) => new Date(a.datum) - new Date(b.datum))
           .map((activiteit) => (
-            <div className="mt-4" key={activiteit.id}>
+            <div className="mt-4" key={activiteit.id} data-cy='activiteiten'>
               <ActiviteitDetailsMemoized
                 saveActiviteit={saveActiviteit}
                 {...activiteit}

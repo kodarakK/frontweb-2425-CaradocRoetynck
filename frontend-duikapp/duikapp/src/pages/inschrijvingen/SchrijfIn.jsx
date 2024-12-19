@@ -23,20 +23,21 @@ export default function SchrijfIn({
   };
 
   const onSubmit = async (data) => {
-    await saveActiviteit(newActiviteit, {
-      throwOnError: true,
-      onSucces: () => navigate("/inschrijvingen"),
-    });
-    await saveInschrijving(
-      {
-        activiteitId: activeit.id,
-        datum: new Date(),
-      },
-      {
-        throwOnError: true,
-        onSucces: () => navigate("/activiteiten"),
-      },
-    );
+	  const saveInsch = await saveInschrijving({
+		  activiteitId: activeit.id,
+		  datum: new Date(),
+	      },
+	      {
+		  throwOnError: false,
+		  onSucces: () => navigate("/activiteiten"),
+	      },
+      );
+
+    // await saveActiviteit(newActiviteit, {
+    //   throwOnError: true,
+    //   onSucces: () => navigate("/inschrijvingen"),
+    // });
+    
   };
 
   return (

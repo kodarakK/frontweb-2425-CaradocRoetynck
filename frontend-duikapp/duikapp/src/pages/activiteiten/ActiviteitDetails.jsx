@@ -35,67 +35,6 @@ const ActiviteitDetailsMemoized = memo(function ActiviteitDetails({
   const handleDelete = () => {
     onDelete(id);
   }
-  // console.log(id);
-  switch (type.toLowerCase()) {
-    // case "duik": {
-    //   return (
-    //     <>
-    //       <div className="card">
-    //         <Duik
-    //           {...{
-    //             naam,
-    //             beschrijving,
-    //             datum,
-    //             aantalPlaatsen,
-    //             plaats,
-    //             isJeugd,
-    //           }}
-    //         />
-    //         <div>
-
-    //           <div style={{
-    //             display: 'flex',
-    //             alignItems: 'center',
-    //             justifyContent: 'center',
-    //           }}>
-
-    //             <Link
-    //               to={`/activiteiten/edit/${id}`}
-    //               className="btn btn-primary "
-    //             >
-    //               <IoPencilOutline />
-    //             </Link>
-    //             <SchrijfIn
-    //               activeit={activeit}
-    //               saveActiviteit={saveActiviteit}
-    //               saveInschrijving={saveInschrijving}
-    //             />
-    //           </div>
-    //         </div>
-    //       </div>
-    //     </>
-    //   );
-    // }
-
-    // case "training": {
-    //   return (
-    //     <>
-    //       <div className="card">
-    //         <Training {...{ naam, beschrijving, datum, plaats, isJeugd }} />
-    //         <Link to={`/activiteiten/edit/${id}`} className="btn btn-primary">
-    //           <IoPencilOutline />
-    //         </Link>
-
-    //         <SchrijfIn
-    //           activeit={activeit}
-    //           saveActiviteit={saveActiviteit}
-    //           saveInschrijving={saveInschrijving}
-    //         />
-    //       </div>
-    //     </>
-    //   );
-    // }
-    default:
       return (
         <>
           <div className="card">
@@ -133,7 +72,7 @@ const ActiviteitDetailsMemoized = memo(function ActiviteitDetails({
                   </td>
                   <td style={{textAlign: 'right', marginRight: '1.5em'}}>
                     <span>
-                      <button className='btn btn-danger clearfix' onClick={handleDelete}>
+                      <button data-cy='activiteitVerwijderKnop' className='btn btn-danger clearfix' onClick={handleDelete}>
                         <IoTrashOutline />
                       </button>
                     </span>
@@ -145,81 +84,6 @@ const ActiviteitDetailsMemoized = memo(function ActiviteitDetails({
           </div>
         </>
       );
-  }
 });
 
 export default ActiviteitDetailsMemoized;
-// export const ActiviteitDetails = ({
-//   id,
-//   type,
-//   naam,
-//   beschrijving,
-//   datum,
-//   aantalPlaatsen,
-//   plaats,
-//   isJeugd,
-// }) => {
-//   // console.log(id);
-//   switch (type.toLowerCase()) {
-//     case "duik": {
-//       return (
-//         <>
-//           <div className="card">
-//             <Duik
-//               {...{
-//                 naam,
-//                 beschrijving,
-//                 datum,
-//                 aantalPlaatsen,
-//                 plaats,
-//                 isJeugd,
-//               }}
-//             />
-//             <Link
-//               to={`/activiteiten/edit/${id}`}
-//               className="btn btn-primary clear-fix"
-//             >
-//               <IoPencilOutline />
-//             </Link>
-//           </div>
-//         </>
-//       );
-//     }
-
-//     case "training": {
-//       return (
-//         <>
-//           <div className="card">
-//             <Training {...{ naam, beschrijving, datum, plaats, isJeugd }} />
-//             <Link to={`/activiteiten/edit/${id}`} className="btn btn-primary">
-//               <IoPencilOutline />
-//             </Link>
-//           </div>
-//         </>
-//       );
-//     }
-
-//     default:
-//       return (
-//         <>
-//           <div className="card">
-//             <Activiteit
-//               {...{
-//                 type,
-//                 naam,
-//                 beschrijving,
-//                 datum,
-//                 aantalPlaatsen,
-//                 plaats,
-//                 isJeugd,
-//               }}
-//             />
-//             {/* <Link to={`/activiteiten/edit/${id}`} className='btn btn-primary'>
-//               <IoPencilOutline />
-//             </Link> */}
-//             <AddOrEditInschrijving />
-//           </div>
-//         </>
-//       );
-//   }
-// }
