@@ -4,11 +4,11 @@ import useSWR from 'swr';
 import { getById } from '../../api';
 
 const validationRules = {
-  startDatum: {
+  startDate: {
     required: 'start datum is vereist',
     message: 'start datum is vereist',
   },
-  endDatum: {
+  endDate: {
     required: 'eind datum is vereist',
     message: 'eind datum is vereist',
   },
@@ -38,10 +38,11 @@ export default function LeenUit({
   } = useSWR(`/items/${itemId}`, getById);
 
   const onSubmit = async (data) => {
+    console.log(data);
     await saveLening(
       {
-        item: itemId,
-
+        ...data,
+        itemId,
       },
       {
         throwOnError: true,
@@ -54,32 +55,32 @@ export default function LeenUit({
     <>
       <form onSubmit={handleSubmit(onSubmit)} className='w-50 mb-3'>
         <div className="mb-3">
-          <label htmlFor="startDatum" className="form-label">
+          <label htmlFor="startDate" className="form-label">
             Start Datum
           </label>
           <input
-            {...register("datum", validationRules.datum)}
+            {...register("startDate", validationRules.datum)}
             type="datetime-local"
             className="form-control"
-            id="datum"
-            placeholder="datum"
-            data-cy="startDatum"
+            id="startDate"
+            placeholder="startDate"
+            data-cy="startDate"
           />
           {errors.startDatum && (
             <p className="form-text text-danger">{errors.startDatum.message}</p>
           )}
         </div>
         <div className="mb-3">
-          <label htmlFor="endDatum" className="form-label">
-            Start Datum
+          <label htmlFor="endDate" className="form-label">
+            End Datum
           </label>
           <input
-            {...register("endDatum", validationRules.datum)}
+            {...register("endDate", validationRules.datum)}
             type="datetime-local"
             className="form-control"
-            id="datum"
-            placeholder="datum"
-            data-cy="endDatum"
+            id="endDate"
+            placeholder="endDate"
+            data-cy="endDate"
           />
           {errors.endDatum && (
             <p className="form-text text-danger">{errors.endDatum.message}</p>

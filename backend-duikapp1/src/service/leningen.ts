@@ -51,13 +51,9 @@ export const getById = async (id: number): Promise<OntleningCreateInput> => {
   };
 };
 
-export const create = async ({ id, idItem, idUser, vanDate, totDate }: any) => {
-  const existingItem = await prisma.item.findUnique({ where: { id: idItem } });
-  const existingUser = await prisma.user.findUnique({ where: { id: idUser } });
-  const existingLening = await prisma.ontlening.findUnique({ where: { id: id } });
-
-  if (existingLening)
-    throw new Error('Lening exists');
+export const create = async ({ itemId, userId, startDate, endDate}: any) => {
+  const existingItem = await prisma.item.findUnique({ where: { id: itemId} });
+  const existingUser = await prisma.user.findUnique({ where: { id: userId} });
 
   if (!existingItem) {
     throw new Error('Item not found');
@@ -67,20 +63,31 @@ export const create = async ({ id, idItem, idUser, vanDate, totDate }: any) => {
     throw new Error('User not found');
   }
 
+  const existingLening = await prisma.ontlening.findMany({
+    where: {
+      itemId: itemId,
+      userId: userId,
+    },
+  });
+
+  if (existingLening.length > 0) {
+    throw new Error('Lening already exists');
+  }
+
   const ontlening = await prisma.ontlening.create({
     data: {
       User: {
         connect: {
-          id: idUser,
+          id: userId,
         },
       },
       Item: {
         connect: {
-          id: idItem,
+          id: itemId,
         },
       },
-      startDate: vanDate,
-      endDate: totDate,
+      startDate,
+      endDate,
     },
   });
 

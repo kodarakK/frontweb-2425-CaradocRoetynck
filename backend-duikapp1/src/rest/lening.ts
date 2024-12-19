@@ -178,17 +178,19 @@ const getLeningById = async (
 const createLening = async (
   ctx: KoaContext<CreateOntleningResponse, void, CreateOntleningRequest>,
 ) => {
+  console.log(ctx.state.session.userId);
+  console.log(`body:`);  
+  console.log(ctx.request.body);
   const newLening = await leningService.create(
     {
-      ...ctx.request.body,
       itemId: Number(ctx.request.body.itemId),
-      userId: Number(ctx.request.body.userId),
+      userId: Number(ctx.state.session.userId),
       startDate: new Date(ctx.request.body.startDate),
       endDate: new Date(ctx.request.body.endDate),
     },
   );
   ctx.body = {
-    items: newLening,
+    newLening,
   };
 };
 
@@ -274,31 +276,28 @@ export default (parent: KoaRouter) => {
 
   const requireRoleAdmin = makeRequireRole(roles.ADMIN);
 
+  router.use(requireAuthentication);
+
   router.get('/',
-    requireAuthentication,
     requireRoleAdmin,
     getAllLeningen,
   );
 
   router.get('/:id',
-    requireAuthentication,
     checkUserId,
     getLeningById,
   );
 
   router.post('/',
-    // requireAuthentication,
     createLening,
   );
 
   router.put('/:id',
-    requireAuthentication,
     checkUserId,
     updateLening,
   );
 
   router.delete('/:id',
-    requireAuthentication,
     checkUserId,
     deleteById,
   );

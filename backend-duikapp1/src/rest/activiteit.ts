@@ -15,7 +15,6 @@ import type {
 } from "../types/activiteit";
 import type { IdParams } from "../types/common";
 import Joi from "joi";
-import validate from "../core/validation";
 
 /**
  * @swagger
@@ -201,15 +200,15 @@ const createActiviteit = async (
 };
 
 createActiviteit.validationScheme = {
-  body: ({
-    naam: Joi.string().required(),
-    type: Joi.string().required(),
-    beschrijving: Joi.string().required(),
-    datum: Joi.date().required(),
-    isJeugd: Joi.bool().required(),
-    plaats: Joi.string().required(),
-    aantalPlaatsen: Joi.number().required(),
-  }),
+  body: {
+    naam: Joi.string(),
+    type: Joi.string(),
+    beschrijving: Joi.string(),
+    datum: Joi.date(),
+    isJeugd: Joi.bool(),
+    plaats: Joi.string(),
+    aantalPlaatsen: Joi.number(),
+  },
 };
 
 /**
@@ -306,11 +305,11 @@ export default (parent: KoaRouter) => {
 
   // router.use(requireAuthentication);
 
-  router.get("/", validate(getAllActiviteiten.validationScheme), getAllActiviteiten);
-  router.get("/:id",  validate(getActiviteitById.validationScheme),getActiviteitById);
-  router.post("/",  validate(createActiviteit.validationScheme),createActiviteit);
-  router.put("/:id",  validate(updateActiviteit.validationScheme),updateActiviteit);
-  router.delete("/:id",  validate(deleteActiviteit.validationScheme),deleteActiviteit);
+  router.get("/", getAllActiviteiten);
+  router.get("/:id", getActiviteitById);
+  router.post("/",  createActiviteit);
+  router.put("/:id",updateActiviteit);
+  router.delete("/:id",deleteActiviteit);
 
   parent.use(router.routes()).use(router.allowedMethods());
 };

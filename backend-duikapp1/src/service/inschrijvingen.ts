@@ -51,7 +51,7 @@ export const getByUser = async (userId: number): Promise<Inschrijving[]> => {
 
 export const create = async ({ activiteitId, userId, datum }: any): Promise<InschrijvingCreateInput> => {
   try {
-    return await prisma.inschrijving.create({
+    const insch = await prisma.inschrijving.create({
       data: {
         datum: datum,
         User: {
@@ -66,6 +66,19 @@ export const create = async ({ activiteitId, userId, datum }: any): Promise<Insc
         },
       },
     });
+
+    await prisma.activiteit.update({
+      where: {
+        id: activiteitId,
+      },
+      data: {
+        aantalPlaatsen: {
+          decrement: 1,
+        },
+      },
+    });
+
+    return insch;
   } catch (error) {
     throw handleDBError(error);
   }
