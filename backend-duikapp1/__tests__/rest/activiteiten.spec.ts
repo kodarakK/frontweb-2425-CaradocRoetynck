@@ -85,7 +85,6 @@ describe('activiteiten', () => {
     describe('DELETE /api/activiteiten/:id', () => {
       it('should 204 and return the new activiteit', async () => {
         const response = await request.post(`${url}/5`);
-        console.log(response.body);
         expect(response.status).toBe(405);
       });
       afterAll(async () => {

@@ -11,8 +11,8 @@ import type {
   UpdateItemResponse, 
 } from '../types/item';
 import type { IdParams } from '../types/common';
-import { makeRequireRole } from '../core/auth';
-import roles from '../core/roles';
+import Joi from 'joi';
+import validate from '../core/validation';
 
 /**
  * 
@@ -119,6 +119,8 @@ const getAllItems = async (ctx: KoaContext<GetAllItemsResponse>) => {
   };
 };
 
+getAllItems.validationScheme = null;
+
 /**
  * 
  * @swagger 
@@ -153,6 +155,13 @@ const getItemById = async (ctx: KoaContext<GetItemByIdResponse, IdParams>) => {
     items: item,
   };
 };
+
+getItemById.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive(),
+  },
+};
+
 /**
  * @swagger
  * /api/items:
@@ -196,6 +205,18 @@ const createItem = async (
       ...newItem,
     },
   };
+};
+
+createItem.validationScheme = {
+  body: {
+    type: Joi.string().required(),
+    liter: Joi.number().integer().positive().required(),
+    druk: Joi.number().integer().positive().required(),
+    maat: Joi.string().required(),
+    isNitrox: Joi.boolean().required(),
+    isJeugd: Joi.boolean().required(),
+    isOctopus: Joi.boolean().required(),
+  },
 };
 
 /**
@@ -246,6 +267,21 @@ const updateItem = async (
   };
 };
 
+updateItem.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive(),
+  },
+  body: {
+    type: Joi.string(),
+    liter: Joi.number().integer().positive(),
+    druk: Joi.number().integer().positive(),
+    maat: Joi.string(),
+    isNitrox: Joi.boolean(),
+    isJeugd: Joi.boolean(),
+    isOctopus: Joi.boolean(),
+  },
+};
+
 /**
  * @swagger
  * /api/items/{id}:
@@ -274,16 +310,41 @@ const deleteItem = async (
   ctx.body = await itemService.deleteById(ctx.params.id);
 };
 
+deleteItem.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive(),
+  },
+};
+
 export default (parent: KoaRouter) => {
   const router = new Router<DuikAppState, DuikAppContext>({ prefix: '/items' });
 
-  const requireAdmin = makeRequireRole(roles.ADMIN);
+  // const requireAdmin = makeRequireRole(roles.ADMIN);
 
-  router.get('/', getAllItems);
-  router.get('/:id', getItemById);
-  router.post('/', requireAdmin, createItem);
-  router.put('/:id', requireAdmin, updateItem);
-  router.delete('/:id', requireAdmin, deleteItem);
+  router.get('/', 
+    validate(getAllItems.validationScheme),
+    getAllItems,
+  );
+
+  router.get('/:id', 
+    validate(getItemById.validationScheme),
+    getItemById,
+  );
+
+  router.post('/',
+    validate(createItem.validationScheme),
+    createItem,
+  );
+
+  router.put('/:id',
+    validate(updateItem.validationScheme),
+    updateItem,
+  );
+
+  router.delete('/:id',
+    validate(deleteItem.validationScheme),
+    deleteItem,
+  );
 
   parent.use(router.routes()).use(router.allowedMethods());
 };

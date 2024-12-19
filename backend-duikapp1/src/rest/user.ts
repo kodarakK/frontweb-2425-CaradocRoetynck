@@ -301,6 +301,7 @@ const createUser = async (
   ctx: KoaContext<LoginResponse, void, CreateUserRequest>,
 ) => {
   const token = await userService.register(ctx.request.body);
+  ctx.status = 200;
 
   ctx.body = { token };
 };
@@ -424,7 +425,7 @@ export default (parent: KoaRouter) => {
 
   router.get('/:id',
     requireAuthentication,
-    // checkUserId,
+    checkUserId,
     validate(getUserById.validationScheme),
     getUserById,
   );

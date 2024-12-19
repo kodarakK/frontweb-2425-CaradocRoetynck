@@ -175,7 +175,6 @@ getInsById.validationScheme = {
 const createInschrijving = async (
   ctx: KoaContext<CreateInschrijvingResponse, void, CreateInschrijvingRequest>,
 ) => {
-  console.log(ctx.state.session);
   const newItem = await inschrijvingService.create({
     ...ctx.request.body,
     userId: ctx.state.session.userId,
