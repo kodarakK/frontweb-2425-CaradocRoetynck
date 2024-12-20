@@ -21,12 +21,7 @@ export const getById = async (id: number): Promise<Item>=> {
   return item;
 };
 
-export const create = async ({ id, type, maat, liter, druk, isNitrox, isJeugd, isOctopus }: any) => {
-  const existingItem = await prisma.item.findUnique({ where: { id: id } });
-
-  if (existingItem)
-    throw new Error('Item exists');
-
+export const create = async ({ type, maat, liter, druk, isNitrox, isJeugd, isOctopus }: any) => {
   const newItem = {
     type,
     maat,

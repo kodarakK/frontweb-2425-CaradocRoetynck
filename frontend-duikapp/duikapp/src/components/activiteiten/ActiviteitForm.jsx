@@ -216,7 +216,7 @@ export default function ActiviteitsForm({
           <label htmlFor="isJeugd" className="form-label">
             Jeugd
           </label>
-          <Input
+          <input
             {...register('isJeugd')}
             id="isJeugd"
             type="checkbox"

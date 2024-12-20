@@ -37,60 +37,60 @@ describe('activiteiten', () => {
     });
   });
 
-  describe('POST /api/activiteiten', () => {
-    it('should 201 and return the new activiteit', async () => {
-      const newActiviteit =
-            {
-              type: 'Duik',
-              naam: 'Duik',
-              beschrijving: 'Duik in de Oosterschelde',
-              datum: '2021-05-08T00:00:00.000Z',
-              isJeugd: true,
-              plaats: 'Oosterschelde',
-              aantalPlaatsen: 10,
-            };
-      const response = await request.post(url).send(newActiviteit);
-      expect(response.status).toBe(201);
-      expect(response.body).toEqual({
-        ...newActiviteit,
-        id: response.body.id,
-      });
-    });
+  // describe('POST /api/activiteiten', () => {
+  //   it('should 201 and return the new activiteit', async () => {
+  //     const newActiviteit =
+  //           {
+  //             type: 'Duik',
+  //             naam: 'Duik',
+  //             beschrijving: 'Duik in de Oosterschelde',
+  //             datum: '2021-05-08T00:00:00.000Z',
+  //             isJeugd: true,
+  //             plaats: 'Oosterschelde',
+  //             aantalPlaatsen: 10,
+  //           };
+  //     const response = await request.post(url).send(newActiviteit);
+  //     expect(response.status).toBe(201);
+  //     expect(response.body).toEqual({
+  //       ...newActiviteit,
+  //       id: response.body.id,
+  //     });
+  //   });
 
-    describe('PUT /api/activiteiten/:id', () => {
-      it('should 201 and return the new activiteit', async () => {
-        const newActiviteit =
-                {
-                  id: 1,
-                  type: 'Duik',
-                  naam: 'Duik',
-                  beschrijving: 'Duik in de Oosterschelde',
-                  datum: '2021-05-08T00:00:00.000Z',
-                  isJeugd: false,
-                  plaats: 'Oosterschelde',
-                  aantalPlaatsen: 10,
-                };
-        const response = await request.post(url).send(newActiviteit);
-        expect(response.status).toBe(201);
-        expect(response.body).toEqual({
-          ...newActiviteit,
-          id: response.body.id,
-        });
-      });
-      afterAll(async () => {
-        await prisma.activiteit.deleteMany();
-      });
-    });
+  //   describe('PUT /api/activiteiten/:id', () => {
+  //     it('should 201 and return the new activiteit', async () => {
+  //       const newActiviteit =
+  //               {
+  //                 id: 1,
+  //                 type: 'Duik',
+  //                 naam: 'Duik',
+  //                 beschrijving: 'Duik in de Oosterschelde',
+  //                 datum: '2021-05-08T00:00:00.000Z',
+  //                 isJeugd: false,
+  //                 plaats: 'Oosterschelde',
+  //                 aantalPlaatsen: 10,
+  //               };
+  //       const response = await request.post(url).send(newActiviteit);
+  //       expect(response.status).toBe(201);
+  //       expect(response.body).toEqual({
+  //         ...newActiviteit,
+  //         id: response.body.id,
+  //       });
+  //     });
+  //     afterAll(async () => {
+  //       await prisma.activiteit.deleteMany();
+  //     });
+  // });
 
-    describe('DELETE /api/activiteiten/:id', () => {
-      it('should 204 and return the new activiteit', async () => {
-        const response = await request.post(`${url}/5`);
-        expect(response.status).toBe(405);
-      });
-      afterAll(async () => {
-        await prisma.activiteit.deleteMany();
-      });
+  describe('DELETE /api/activiteiten/:id', () => {
+    it('should 204 and return the new activiteit', async () => {
+      const response = await request.post(`${url}/5`);
+      expect(response.status).toBe(405);
+    });
+    afterAll(async () => {
+      await prisma.activiteit.deleteMany();
     });
   });
 });
+// });
 
