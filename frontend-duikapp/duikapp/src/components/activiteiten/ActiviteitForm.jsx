@@ -1,6 +1,6 @@
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
-import { Button, Select } from '@mui/base';
+import { Button, Select, Input } from '@mui/base';
 
 const EMPTY_ACTIVITEIT = {
   id: 0,
@@ -126,7 +126,7 @@ export default function ActiviteitsForm({
           <label htmlFor="naam" className="form-label">
             Naam
           </label>
-          <input
+          <Input
             {...register("naam", validationRules.naam)}
             id="naam"
             placeholder="naam"
@@ -143,7 +143,7 @@ export default function ActiviteitsForm({
           <label htmlFor="beschrijving" className="form-label">
             Beschrijving
           </label>
-          <input
+          <Input
             {...register("beschrijving", validationRules.beschrijving)}
             id="beschrijving"
             placeholder="beschrijving"
@@ -162,7 +162,7 @@ export default function ActiviteitsForm({
           <label htmlFor="datum" className="form-label">
             Datum
           </label>
-          <input
+          <Input
             {...register("datum", validationRules.datum)}
             type="datetime-local"
             className="form-control"
@@ -178,7 +178,7 @@ export default function ActiviteitsForm({
           <label htmlFor="plaats" className="form-label">
             Plaats
           </label>
-          <input
+          <Input
             {...register("plaats", validationRules.plaats)}
             id="plaats"
             placeholder="plaats"
@@ -194,9 +194,9 @@ export default function ActiviteitsForm({
         {/* {type !== "Training" ? ( */}
         <div className="mb-3">
           <label htmlFor="aantalPlaatsen" className="form-label">
-            Plaats
+            Aantal plaatsen
           </label>
-          <input
+          <Input
             {...register("aantalPlaatsen", validationRules.aantalPlaatsen)}
             id="aantalPlaatsen"
             placeholder="aantalPlaatsen"
