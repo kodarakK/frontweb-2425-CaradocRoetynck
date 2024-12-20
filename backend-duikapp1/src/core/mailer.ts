@@ -17,7 +17,7 @@ export async function sendEmail() {
     from: '"duikschool ADDalton" <sender@example.com>', 
     to: "bar@example.com, baz@example.com", 
     subject: "niewe activitiet",
-    html: "<b>Hello world?</b>",
+    html: "Er is een nieuwe activiteit aangemaakt!",
   });
 
   console.log("Message sent: %s", info.messageId);

@@ -9,7 +9,7 @@ export default function InschrijvingsLijst() {
     data: inschrijvingen = [],
     isLoading,
     error,
-  } = useSWR('users/me/inschrijvingen', getByUserID);
+  } = useSWRMutation('users/me/inschrijvingen', getByUserID);
 
   console.log(inschrijvingen);
 

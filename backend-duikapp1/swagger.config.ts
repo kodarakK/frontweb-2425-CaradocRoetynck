@@ -13,6 +13,6 @@ export default {
         url: 'https://spdx.org/licenses/MIT.html',
       },
     },
-    servers: [{ url: 'http://localhost:9000/' }],
+    servers: [{ url: ['http://localhost:9000/','https://ccr-duikapp-api.onrender.com']}],
   },
 };

@@ -1,159 +1,216 @@
 # Dossier
 
-> Duid aan welke vakken je volgt en vermeld voor deze vakken de link naar jouw GitHub repository. In het geval je slechts één vak volgt, verwijder alle inhoud omtrent het andere vak uit dit document.
-> Lees <https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet> om te weten hoe een Markdown-bestand opgemaakt moet worden.
-> Verwijder alle instructies (lijnen die starten met >).
-
 - Student: Caradoc Roetynck
 - Studentennummer: 202396574
 - E-mailadres: <mailto:caradoc.roetynck@student.hogent.be>
 - Demo: <DEMO_LINK_HIER>
-- GitHub-repository: 
+- GitHub-repository: https://github.com/HOGENT-frontendweb/frontendweb-2425-CaradocRoetynck.git
 - Front-end Web Development
-  - Online versie: <LINK_ONLINE_VERSIE_HIER>
+  - Online versie: [link naar online website](https://ccr-frontend-website.onrender.com) 
+  > https://ccr-frontend-website.onrender.com
 - Web Services:
-  - Online versie: <LINK_ONLINE_VERSIE_HIER>
+  - Online versie: [link naar online api](https://ccr-duikapp-api.onrender.com): 
+  > https://ccr-duikapp-api.onrender.com
 
 ## Logingegevens
 
 ### Lokaal
 
+#### User
+- Gebruikersnaam/e-mailadres: bartdb@telenet.com
+- Wachtwoord: 12345678
+
+#### Admin 
 - Gebruikersnaam/e-mailadres: mock@data.be
 - Wachtwoord: 12345678
 
+
 ### Online
 
-- Gebruikersnaam/e-mailadres:
-- Wachtwoord:
+#### User
+- Gebruikersnaam/e-mailadres: bartdb@telenet.com
+- Wachtwoord: 12345678
 
-> Vul eventueel aan met extra accounts voor administrators of andere rollen.
+#### Admin 
+- Gebruikersnaam/e-mailadres: mock@data.be
+- Wachtwoord: 12345678
 
 ## Projectbeschrijving
 
-> Omschrijf hier duidelijk waarover jouw project gaat. Voeg een domeinmodel (of EERD) toe om jouw entiteiten te verduidelijken.
+Ik heb de vraag gehad van mijn duikclub: 'zie jij het zitten om een nieuwe website te maken?'.
+Ik heb in de grote vakantie zaken opgezogd, en toen moest ik een project kiezen voor school.
+Ik dacht direct aan mijn duikclub.
+
+Dit is een site waarop je activiteiten kunt aanmaken, verwijderen en je erop kan inschrijven.
+Deze inschrijvingen kan je ook verwijderen (uitschrijven). 
+Dit zorgt ervoor dat er een soort agenda systeem is om activiteiten en inschrijvingen bij te houden.
+
+Naast de activiteiten en inschrijvingen heb je ook items die je kan uitlenen. 
+De items zijn updatebaar en de leningen verwijderbaar.
+
+![erd](./screenshots/erd.png)
 
 ## Screenshots
 
-> Voeg enkele (nuttige!) screenshots toe die tonen wat de app doet.
-> Dit is weinig zinvol indien je enkel Web Services volgt, verwijder dan deze sectie.
+![de email (van ethereal) wordt verzonden](./screenshots/screenshot-email-gets-send.png)
 
 ## API calls
 
-> Maak hier een oplijsting van alle API cals in jouw applicatie. Groepeer dit per entiteit. Hieronder een voorbeeld.
-> Dit is weinig zinvol indien je enkel Front-end Web Development volgt, verwijder dan deze sectie.
-> Indien je als extra Swagger koos, dan voeg je hier een link toe naar jouw online documentatie. Swagger geeft nl. exact (en nog veel meer) wat je hieronder moet schrijven.
+run de backend -> http://localhost:9000/api/swagger
+
+### Activiteiten
+
+- `GET /api/activiteiten`: alle activiteiten ophalen
+- `GET /api/activiteiten/:id`: 1 activiteit ophalen met bepaald id
+- `POST /api/activiteiten`: een activiteit aanmaken
+- `PUT /api/activiteiten/:id`: een activiteit updaten met een bepaald id
+- `DELETE /api/activiteiten/:id`: een activiteiten verwijderen met een bepaald id
+
+### Inschrijvingen
+
+- `GET /api/inschrijvingen`: alle inschrijvingen ophalen
+- `GET /api/inschrijvingen/:id`: 1 inschrijving ophalen met bepaald id
+- `POST /api/inschrijvingen`: een inschrijving aanmaken
+- `PUT /api/inschrijvingen/:id`: een inschrijving updaten met een bepaald id
+- `DELETE /api/inschrijvingen/:id`: een inschrijving verwijderen met een bepaald id
+
+### Items 
+
+- `GET /api/items`: alle items ophalen
+- `GET /api/items/:id`: 1 item ophalen met bepaald id
+- `POST /api/items`: een item aanmaken
+- `PUT /api/items/:id`: een item updaten met een bepaald id
+- `DELETE /api/items/:id`: een item verwijderen met een bepaald id
+
+### Leningen 
+
+- `GET /api/leningen`: alle leningen ophalen
+- `GET /api/leningen/:id`: 1 lening ophalen met bepaald id
+- `POST /api/leningen`: een lening aanmaken
+- `PUT /api/leningen/:id`: een lening updaten met een bepaald id
+- `DELETE /api/leningen/:id`: een lening verwijderen met een bepaald id
 
 ### Gebruikers
 
 - `GET /api/users`: alle gebruikers ophalen
 - `GET /api/users/:id`: gebruiker met een bepaald id ophalen
+- `POST /api/users`: een user aanmaken
+- `PUT /api/users/:id`: een user updaten met een bepaald id
+- `DELETE /api/user/:id`: een user verwijderen met een bepaald id
+- `GET /api/users/me/inschrijvingen`: alle inschrijvingen van de ingelogde user ophalen
+- `GET /api/users/me/leningen`: alle leningen van de ingelogde user ophalen
+
+### Health 
+
+- `GET /api/health/ping`: kijken hoe het staat met de service
+- `GET /api/health/version`: de versie ophalen
+
 
 ## Behaalde minimumvereisten
-
-> Duid per vak aan welke minimumvereisten je denkt behaald te hebben
 
 ### Front-end Web Development
 
 #### Componenten
 
-- [ ] heeft meerdere componenten - dom & slim (naast login/register)
-- [ ] applicatie is voldoende complex
-- [ ] definieert constanten (variabelen, functies en componenten) buiten de component
-- [ ] minstens één form met meerdere velden met validatie (naast login/register)
-- [ ] login systeem
+- [x] heeft meerdere componenten - dom & slim (naast login/register)
+- [x] applicatie is voldoende complex
+- [x] definieert constanten (variabelen, functies en componenten) buiten de component
+- [x] minstens één form met meerdere velden met validatie (naast login/register)
+- [x] login systeem
 
 #### Routing
 
-- [ ] heeft minstens 2 pagina's (naast login/register)
-- [ ] routes worden afgeschermd met authenticatie en autorisatie
+- [x] heeft minstens 2 pagina's (naast login/register)
+- [x] routes worden afgeschermd met authenticatie en autorisatie
 
 #### State management
 
-- [ ] meerdere API calls (naast login/register)
-- [ ] degelijke foutmeldingen indien API-call faalt
-- [ ] gebruikt useState enkel voor lokale state
-- [ ] gebruikt gepast state management voor globale state - indien van toepassing
+- [x] meerdere API calls (naast login/register)
+- [x] degelijke foutmeldingen indien API-call faalt
+- [x] gebruikt useState enkel voor lokale state
+- [x] gebruikt gepast state management voor globale state - indien van toepassing
 
 #### Hooks
 
-- [ ] gebruikt de hooks op de juiste manier
+- [x] gebruikt de hooks op de juiste manier
 
 #### Algemeen
 
-- [ ] een aantal niet-triviale én werkende e2e testen
-- [ ] minstens één extra technologie
-- [ ] node_modules, .env, productiecredentials... werden niet gepushed op GitHub
-- [ ] maakt gebruik van de laatste ES-features (async/await, object destructuring, spread operator...)
-- [ ] de applicatie start zonder problemen op gebruikmakend van de instructies in de README
-- [ ] de applicatie draait online
-- [ ] duidelijke en volledige README.md
-- [ ] er werden voldoende (kleine) commits gemaakt
-- [ ] volledig en tijdig ingediend dossier
+- [x] een aantal niet-triviale én werkende e2e testen
+- [x] minstens één extra technologie
+- [x] node_modules, .env, productiecredentials... werden niet gepushed op GitHub
+- [x] maakt gebruik van de laatste ES-features (async/await, object destructuring, spread operator...)
+- [x] de applicatie start zonder problemen op gebruikmakend van de instructies in de README
+- [x] de applicatie draait online
+- [x] duidelijke en volledige README.md
+- [x] er werden voldoende (kleine) commits gemaakt
+- [x] volledig en tijdig ingediend dossier
 
 ### Web Services
 
 #### Datalaag
 
-- [ ] voldoende complex en correct (meer dan één tabel (naast de user tabel), tabellen bevatten meerdere kolommen, 2 een-op-veel of veel-op-veel relaties)
-- [ ] één module beheert de connectie + connectie wordt gesloten bij sluiten server
-- [ ] heeft migraties - indien van toepassing
-- [ ] heeft seeds
+- [x] voldoende complex en correct (meer dan één tabel (naast de user tabel), tabellen bevatten meerdere kolommen, 2 een-op-veel of veel-op-veel relaties)
+- [x] één module beheert de connectie + connectie wordt gesloten bij sluiten server
+- [x] heeft migraties - indien van toepassing
+- [x] heeft seeds
 
 #### Repositorylaag
 
-- [ ] definieert één repository per entiteit - indien van toepassing
-- [ ] mapt OO-rijke data naar relationele tabellen en vice versa - indien van toepassing
-- [ ] er worden kindrelaties opgevraagd (m.b.v. JOINs) - indien van toepassing
+- [x] definieert één repository per entiteit - indien van toepassing
+- [x] mapt OO-rijke data naar relationele tabellen en vice versa - indien van toepassing
+- [x] er worden kindrelaties opgevraagd (m.b.v. JOINs) - indien van toepassing
 
 #### Servicelaag met een zekere complexiteit
 
-- [ ] bevat alle domeinlogica
-- [ ] er wordt gerelateerde data uit meerdere tabellen opgevraagd
-- [ ] bevat geen services voor entiteiten die geen zin hebben zonder hun ouder (bv. tussentabellen)
-- [ ] bevat geen SQL-queries of databank-gerelateerde code
+- [x] bevat alle domeinlogica
+- [x] er wordt gerelateerde data uit meerdere tabellen opgevraagd
+- [x] bevat geen services voor entiteiten die geen zin hebben zonder hun ouder (bv. tussentabellen)
+- [x] bevat geen SQL-queries of databank-gerelateerde code
 
 #### REST-laag
 
-- [ ] meerdere routes met invoervalidatie
-- [ ] meerdere entiteiten met alle CRUD-operaties
-- [ ] degelijke foutboodschappen
-- [ ] volgt de conventies van een RESTful API
-- [ ] bevat geen domeinlogica
-- [ ] geen API calls voor entiteiten die geen zin hebben zonder hun ouder (bv. tussentabellen)
+- [x] meerdere routes met invoervalidatie
+- [x] meerdere entiteiten met alle CRUD-operaties
+- [x] degelijke foutboodschappen
+- [x] volgt de conventies van een RESTful API
+- [x] bevat geen domeinlogica
+- [x] geen API calls voor entiteiten die geen zin hebben zonder hun ouder (bv. tussentabellen)
 - [ ] degelijke autorisatie/authenticatie op alle routes
 
 #### Algemeen
 
-- [ ] er is een minimum aan logging en configuratie voorzien
-- [ ] een aantal niet-triviale én werkende integratietesten (min. 1 entiteit in REST-laag >= 90% coverage, naast de user testen)
-- [ ] node_modules, .env, productiecredentials... werden niet gepushed op GitHub
-- [ ] minstens één extra technologie die we niet gezien hebben in de les
-- [ ] maakt gebruik van de laatste ES-features (async/await, object destructuring, spread operator...)
-- [ ] de applicatie start zonder problemen op gebruikmakend van de instructies in de README
-- [ ] de API draait online
-- [ ] duidelijke en volledige README.md
-- [ ] er werden voldoende (kleine) commits gemaakt
-- [ ] volledig en tijdig ingediend dossier
+- [x] er is een minimum aan logging en configuratie voorzien
+- [x] een aantal niet-triviale én werkende integratietesten (min. 1 entiteit in REST-laag >= 90% coverage, naast de user testen)
+- [x] node_modules, .env, productiecredentials... werden niet gepushed op GitHub
+- [x] minstens één extra technologie die we niet gezien hebben in de les
+- [x] maakt gebruik van de laatste ES-features (async/await, object destructuring, spread operator...)
+- [x] de applicatie start zonder problemen op gebruikmakend van de instructies in de README
+- [x] de API draait online
+- [x] duidelijke en volledige README.md
+- [x] er werden voldoende (kleine) commits gemaakt
+- [x] volledig en tijdig ingediend dossier
 
 ## Projectstructuur
 
 ### Front-end Web Development
 
-> Hoe heb je jouw applicatie gestructureerd (mappen, design patterns, hiërarchie van componenten, state...)?
+Ik heb de structuur van de voorbeeld applicatie overgenomen. Ik vond die duidelijk en gemakkelijk te verstaan.
+In de src verschillende mappen met een descriptieve naam. In componentens de domme componenten en in pages de slimme. In de data map zit de mock data, in de api map alle api calls. Ik heb geen design pattern bewust gebruikt. In de pages en componenten mappen zitten alle componenten verdeeld over hun types, vb. alles van de activiteiten in de activiteiten map, hetzelfde voor alle andere soorten componenten.
 
 ### Web Services
 
-> Hoe heb je jouw applicatie gestructureerd (mappen, design patterns...)?
+Ik heb opnieuw de structuur overgenomen van de voorbeeld applicatie. Alles dat met de database te maken heeft in de data map, de service laag apart van de rest laag en de types ook in een aparte map.
 
 ## Extra technologie
 
 ### Front-end Web Development
 
-> Wat is de extra technologie? Hoe werkt het? Voeg een link naar het npm package toe!
+Voor de frontend heb ik gekozen voor [@mui/base](https://www.npmjs.com/package/@mui/base), dit is een library met react componenten. 
 
 ### Web Services
 
-> Wat is de extra technologie? Hoe werkt het? Voeg een link naar het npm package toe!
+Voor de backend heb ik gekozen voor [nodemailer]() samenwerkend met [ethereal](ethereal.com), dit een package voor mails te sturen. Ethereal onderschept die mail en zorgt dat je uw mails kan testen zonder effectief mails te versturen (zie screenshot). 
 
 ## Gekende bugs
 
@@ -163,9 +220,12 @@
 
 ### Web Services
 
-> Zijn er gekende bugs?
+Nodemailer heeft problemen bij de online versie, dus die is daar niet aangezet.
+Als u de applicatie zelf draait (local), dan is deze wel mogelijk.
 
 ## Reflectie
 
-> Wat vond je van dit project? Wat heb je geleerd? Wat zou je anders doen? Wat vond je goed? Wat vond je minder goed?
-> Wat zou je aanpassen aan de cursus? Wat zou je behouden? Wat zou je toevoegen?
+Ik vond het project wel tof. Ik heb al lang interesse in programmeren en ook websites maken, maar het bleef bij statische sites. Ik ben ook geen designer, dus ik heb altijd al moeite gehad met het ontwerpen. Ik heb er wel zeer veel uit geleerd. Dit is iets wat ik zeker wou proberen, deels omdat de duikclub gevraagd heeft om een nieuwe website te maken. Nu heb ik de kennis om iets deftigs te maken. Ik zou mijn project, als het mogelijk zou zijn, iets kleiner maken, want ik heb wel veel moeten doen.
+
+In de cursus was het niet altijd duidelijk wat waar moest staan. Het is zeker te doen om het individueel te maken, maar de lessen waren zeker handig om bij te volgen.
+
