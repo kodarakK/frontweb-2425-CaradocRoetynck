@@ -51,6 +51,16 @@ export const getByUser = async (userId: number): Promise<Inschrijving[]> => {
 
 export const create = async ({ activiteitId, userId, datum }: any): Promise<InschrijvingCreateInput> => {
   try {
+    const existingInschrijving = await prisma.inschrijving.findMany({
+      where: {
+        userId: userId,
+        activiteitId: activiteitId,
+      },
+    });
+
+    if (existingInschrijving.length > 0) 
+      throw new Error('Already inschrijving for this activiteit');
+
     const insch = await prisma.inschrijving.create({
       data: {
         datum: datum,

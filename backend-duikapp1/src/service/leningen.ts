@@ -71,7 +71,7 @@ export const create = async ({ itemId, userId, startDate, endDate}: any) => {
   });
 
   if (existingLening.length > 0) {
-    throw new Error('Lening already exists');
+    throw new Error('Item al uitgeleend');
   }
 
   const ontlening = await prisma.ontlening.create({
