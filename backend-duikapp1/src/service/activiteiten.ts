@@ -1,3 +1,4 @@
+import { sendEmail } from "../core/mailer";
 import { prisma } from "../data";
 import type {
   Activiteit,
@@ -38,6 +39,7 @@ export const create = async ({
     },
   });
 
+  await sendEmail();
   return act;
 };
 
