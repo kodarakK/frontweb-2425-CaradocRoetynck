@@ -51,7 +51,7 @@ const router = createBrowserRouter([
       },
       {
         path: 'activiteiten',
-        // element: <PrivateRoute />,
+        element: <PrivateRoute />,
         children: [
           {
             index: true,

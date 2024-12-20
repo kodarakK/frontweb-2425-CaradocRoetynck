@@ -63,6 +63,7 @@ export default function Login() {
               type="text"
               name="email"
               placeholder="your@email.com"
+              data-cy="loginEmail"
               validationRules={validationRules.email}
             />
 
@@ -70,6 +71,7 @@ export default function Login() {
               label="password"
               type="password"
               name="password"
+              data-cy="loginPassword"
               validationRules={validationRules.password}
             />
 
@@ -78,6 +80,7 @@ export default function Login() {
                 <button
                   type="submit"
                   className="btn btn-primary"
+                  data-cy="loginSubmit"
                   disabled={loading}
                 >
                   Sign in

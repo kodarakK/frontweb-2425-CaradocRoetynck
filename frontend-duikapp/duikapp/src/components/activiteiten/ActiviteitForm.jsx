@@ -10,7 +10,7 @@ const EMPTY_ACTIVITEIT = {
   datum: new Date(),
   isJeugd: false,
   plaats: "",
-  aantalPlaatsen: 0,
+  aantalPlaatsen: undefined,
 };
 
 const validationRules = {
@@ -118,7 +118,7 @@ export default function ActiviteitsForm({
             ))}
           </select>
           {errors.type && (
-            <p className="form-text text-danger">{errors.type.message}</p>
+            <p className="form-text text-danger" data-cy='activiteit_add_select_type_error'>{errors.type.message}</p>
           )}
         </div>
         {/* naam */}
@@ -136,7 +136,7 @@ export default function ActiviteitsForm({
             data-cy="activiteitNaam"
           />
           {errors.naam && (
-            <p className="form-text text-danger">{errors.naam.message}</p>
+            <p className="form-text text-danger"data-cy='activiteit_add_string_input_naam_error'>{errors.naam.message}</p>
           )}
         </div>
         <div className="mb-3">
@@ -153,7 +153,7 @@ export default function ActiviteitsForm({
             data-cy="activiteitBeschrijving"
           />
           {errors.beschrijving && (
-            <p className="form-text text-danger">
+            <p className="form-text text-danger"data-cy='activiteit_add_string_beschrijving_error'>
               {errors.beschrijving.message}
             </p>
           )}
@@ -171,7 +171,7 @@ export default function ActiviteitsForm({
             data-cy="activiteitDatum"
           />
           {errors.datum && (
-            <p className="form-text text-danger">{errors.datum.message}</p>
+            <p className="form-text text-danger"data-cy='activiteit_add_datum_input_datum_error'>{errors.datum.message}</p>
           )}
         </div>
         <div className="mb-3">
@@ -188,7 +188,7 @@ export default function ActiviteitsForm({
             data-cy="activiteitPlaats"
           />
           {errors.plaats && (
-            <p className="form-text text-danger">{errors.plaats.message}</p>
+            <p className="form-text text-danger"data-cy='activiteit_add_string_input_plaats_error'>{errors.plaats.message}</p>
           )}
         </div>
         {/* {type !== "Training" ? ( */}
@@ -206,7 +206,7 @@ export default function ActiviteitsForm({
             data-cy="activiteitAantalPlaatsen"
           />
           {errors.aantalPlaatsen && (
-            <p className="form-text text-danger">
+            <p className="form-text text-danger"data-cy='activiteit_add_number_input_aantalPlaatsen_error'>
               {errors.aantalPlaatsen.message}
             </p>
           )}
@@ -224,7 +224,7 @@ export default function ActiviteitsForm({
             data-cy="activiteitIsJeugd"
           />
           {errors.isJeugd && (
-            <p className="form-text text-danger">{errors.isJeugd.message}</p>
+            <p className="form-text text-danger"data-cy='activiteit_add_check_isJeugd_error'>{errors.isJeugd.message}</p>
           )}
         </div>
         <button
