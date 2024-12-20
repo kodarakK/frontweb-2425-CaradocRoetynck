@@ -7,4 +7,7 @@ export default {
       expirationInterval: 60 * 60,
     },
   },
+  log: {
+    level: 'silly',
+  },
 };
