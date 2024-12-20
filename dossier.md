@@ -3,7 +3,7 @@
 - Student: Caradoc Roetynck
 - Studentennummer: 202396574
 - E-mailadres: <mailto:caradoc.roetynck@student.hogent.be>
-- Demo: <DEMO_LINK_HIER>
+- Demo: https://hogent.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=fa524d4d-ad2b-4084-a32b-b24c016c0ab9 
 - GitHub-repository: https://github.com/HOGENT-frontendweb/frontendweb-2425-CaradocRoetynck.git
 - Front-end Web Development
   - Online versie: [link naar online website](https://ccr-frontend-website.onrender.com) 
@@ -17,7 +17,7 @@
 ### Lokaal
 
 #### User
-- Gebruikersnaam/e-mailadres: bartdb@telenet.com
+- Gebruikersnaam/e-mailadres: karine.samyn@hogent.be
 - Wachtwoord: 12345678
 
 #### Admin 
@@ -28,7 +28,7 @@
 ### Online
 
 #### User
-- Gebruikersnaam/e-mailadres: bartdb@telenet.com
+- Gebruikersnaam/e-mailadres: karine.samyn@hogent.be
 - Wachtwoord: 12345678
 
 #### Admin 
@@ -216,7 +216,7 @@ Voor de backend heb ik gekozen voor [nodemailer]() samenwerkend met [ethereal](e
 
 ### Front-end Web Development
 
-> Zijn er gekende bugs?
+Inschrijvingen komen niet terug, heeft gewerkt.
 
 ### Web Services
 
