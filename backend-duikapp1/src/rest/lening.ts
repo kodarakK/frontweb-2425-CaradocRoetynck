@@ -13,6 +13,7 @@ import type { Context } from 'koa';
 import { makeRequireRole, requireAuthentication } from '../core/auth';
 import roles from '../core/roles';
 import { checkUserId } from './user';
+import Joi from 'joi';
 
 /**
  * @swagger
@@ -192,6 +193,14 @@ const createLening = async (
   ctx.body = {
     newLening,
   };
+};
+
+createLening.validationScheme = {
+  body: {
+    itemId: Joi.number().integer().positive().required(),
+    startDate: Joi.date().required(),
+    endDate: Joi.date().required(),
+  },
 };
 
 /**

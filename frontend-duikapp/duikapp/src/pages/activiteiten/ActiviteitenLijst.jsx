@@ -1,6 +1,7 @@
 import ActiviteitDetailsMemoized, {
   // ActiviteitDetails,
 } from "./ActiviteitDetails";
+import '../items/items.css';
 
 export default function ActiviteitenLijst({
   activiteiten = [],
@@ -15,13 +16,13 @@ export default function ActiviteitenLijst({
 
   return (
     <>
-      <div>
+      <div className="container">
         {activiteiten
           // .filter( a => !ingeschrevenActiviteitenIds.includes(a.id)) 
           .filter((d) => new Date(d.datum) > new Date())
           .sort((a, b) => new Date(a.datum) - new Date(b.datum))
           .map((activiteit) => (
-            <div className="mt-4" key={activiteit.id} data-cy='activiteiten'>
+            <div key={activiteit.id} data-cy='activiteiten'>
               <ActiviteitDetailsMemoized
                 saveActiviteit={saveActiviteit}
                 {...activiteit}
