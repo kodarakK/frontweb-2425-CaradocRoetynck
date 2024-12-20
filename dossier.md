@@ -227,5 +227,5 @@ Als u de applicatie zelf draait (local), dan is deze wel mogelijk.
 
 Ik vond het project wel tof. Ik heb al lang interesse in programmeren en ook websites maken, maar het bleef bij statische sites. Ik ben ook geen designer, dus ik heb altijd al moeite gehad met het ontwerpen. Ik heb er wel zeer veel uit geleerd. Dit is iets wat ik zeker wou proberen, deels omdat de duikclub gevraagd heeft om een nieuwe website te maken. Nu heb ik de kennis om iets deftigs te maken. Ik zou mijn project, als het mogelijk zou zijn, iets kleiner maken, want ik heb wel veel moeten doen.
 
-In de cursus was het niet altijd duidelijk wat waar moest staan. Het is zeker te doen om het individueel te maken, maar de lessen waren zeker handig om bij te volgen.
+In de cursus was het niet altijd duidelijk wat waar moest staan. Het is zeker te doen om het individueel te maken, maar de lessen waren zeker handig om bij te volgen. Ook meer duidelijk maken wat er wordt verwacht van de demo enz...
 
