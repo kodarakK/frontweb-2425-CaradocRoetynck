@@ -16,6 +16,7 @@ import type {
 import type { IdParams } from "../types/common";
 import Joi from "joi";
 import { checkUserId } from "./user";
+import { sendEmail } from "../core/mailer";
 
 /**
  * @swagger
@@ -197,6 +198,7 @@ const createActiviteit = async (
     aantalPlaatsen: Number(ctx.request.body.aantalPlaatsen),
   });
   ctx.body = newActiviteit;
+  await sendEmail();
   ctx.status = 201;
 };
 

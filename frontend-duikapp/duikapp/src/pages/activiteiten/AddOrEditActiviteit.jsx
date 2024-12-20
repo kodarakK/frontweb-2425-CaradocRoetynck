@@ -40,8 +40,8 @@ export default function AddOrEditActiviteit() {
     <>
       <h1>{id ? `Edit` : `Add`} Activiteit</h1>
       <AsyncData
-        error={saveError || activiteitError || activiteitenError || updateError}
-        isLoading={activiteitLoading || activiteitenLoading || updateLoading}
+        error={saveError || activiteitError || activiteitenError || updateError || postActError}
+        isLoading={activiteitLoading || activiteitenLoading || updateLoading || postActLoading}
       >
         <ActiviteitsForm
           activiteit={activiteit}

@@ -159,3 +159,9 @@ export const login = async (
     );
   return await generateJWT(user);
 };
+
+export const getAllEmails = async ()/*: Promise<string[]>*/ => {
+  const users = await prisma.user.findMany();
+  console.log(users.map((user) => user.email));
+  // return users.map((user) => user.email);
+};
