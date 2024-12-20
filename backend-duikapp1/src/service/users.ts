@@ -35,7 +35,7 @@ export const checkAndParseSession = async (
     getLogger().error(error.message, { error });
 
     if (error instanceof jwt.TokenExpiredError) {
-      throw ServiceError.unauthorized("The token has expired");
+      throw ServiceError.unauthorized("Log op nieuw in.");
     } else if (error instanceof jwt.JsonWebTokenError) {
       throw ServiceError.unauthorized(
         `Invalid authentication token: ${error.message}`,

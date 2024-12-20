@@ -15,6 +15,7 @@ import type {
 } from "../types/activiteit";
 import type { IdParams } from "../types/common";
 import Joi from "joi";
+import { checkUserId } from "./user";
 
 /**
  * @swagger
@@ -308,7 +309,7 @@ export default (parent: KoaRouter) => {
   router.get("/", getAllActiviteiten);
   router.get("/:id", getActiviteitById);
   router.post("/",  createActiviteit);
-  router.put("/:id",updateActiviteit);
+  router.put("/:id",checkUserId, updateActiviteit);
   router.delete("/:id",deleteActiviteit);
 
   parent.use(router.routes()).use(router.allowedMethods());
