@@ -26,10 +26,9 @@ export default function AddOrEditLening() {
     isLoading: saveLoading,
   } = useSWRMutation('leningen', save);
 
-
   return (
     <>
-      <h1>{id ? `Edit` : `Add`} Lening</h1>
+      <h1>Leen uit</h1>
       <AsyncData error={itemError || postError || saveError} isLoading={itemLoading || postLoading || saveLoading}
       >
         <LeenUit
@@ -38,5 +37,5 @@ export default function AddOrEditLening() {
         />
       </AsyncData>
     </>
-  )
+  );
 }

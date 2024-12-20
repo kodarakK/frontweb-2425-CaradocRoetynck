@@ -9,7 +9,7 @@ export default function InschrijvingsLijst() {
     data: inschrijvingen = [],
     isLoading,
     error,
-  } = useSWR(`users/me/inschrijvingen`, getByUserID);
+  } = useSWR('users/me/inschrijvingen', getByUserID);
 
   console.log(inschrijvingen);
 
@@ -35,11 +35,11 @@ export default function InschrijvingsLijst() {
               isLoading ||
               updateLoading
             }
-              error={
-                error ||
+            error={
+              error ||
                 deleteError ||
                 updateError 
-              }>
+            }>
               {error ? null : <InschrijvingDetail updateActiviteit={updateActiviteit} inschrijving={inschrijving} onDelete={deleteItem} />}
             </AsyncData>
           </div>

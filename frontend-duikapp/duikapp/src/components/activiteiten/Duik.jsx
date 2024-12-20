@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { memo } from 'react';
 const Duik = memo(function Duik({
   naam,
   beschrijving,

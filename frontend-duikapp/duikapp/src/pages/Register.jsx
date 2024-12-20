@@ -1,9 +1,9 @@
-import { useCallback, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
-import { FormProvider, useForm } from "react-hook-form";
-import LabelInput from "../components/LabelInput";
-import { useAuth } from "../contexts/auth";
-import Error from "../components/Error";
+import { useCallback, useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { FormProvider, useForm } from 'react-hook-form';
+import LabelInput from '../components/LabelInput';
+import { useAuth } from '../contexts/auth';
+import Error from '../components/Error';
 
 export default function Register() {
   const { error, loading, register } = useAuth();
@@ -18,48 +18,48 @@ export default function Register() {
 
   const handeRegister = useCallback(
     async ({ firstName, lastName, email, password }) => {
-      console.log("Registering", { firstName, lastName, email, password });
+      console.log('Registering', { firstName, lastName, email, password });
 
       const loggedIn = await register({firstName, lastName, email, password});
 
       if (loggedIn) {
         navigate({
-          pathname: "/",
+          pathname: '/',
           replace: true,
         });
       }
-    }
+    },
   );
 
   const validationRules = useMemo(
     () => ({
       firstName: {
-        required: "firstname is required",
+        required: 'firstname is required',
       },
       lastName: {
-        required: "lastname is required",
+        required: 'lastname is required',
       },
       email: {
-        required: "Email is required",
+        required: 'Email is required',
         pattern: {
           value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i,
-          message: "Invalid email address",
+          message: 'Invalid email address',
         },
       },
       password: {
-        required: "Password is required",
+        required: 'Password is required',
         minLength: {
           value: 6,
-          message: "Password must be at least 6 characters",
+          message: 'Password must be at least 6 characters',
         },
       },
       confirmPassword: {
-        required: "Confirm password is required",
+        required: 'Confirm password is required',
         validate: (value) =>
-          value === getValues("password") || "Passwords do not match",
+          value === getValues('password') || 'Passwords do not match',
       },
     }),
-    [getValues]
+    [getValues],
   );
 
   return (
@@ -112,7 +112,6 @@ export default function Register() {
               name="confirmPassword"
               validationRules={validationRules.confirmPassword}
             />
-
 
             <div className="clearfix">
               <div className="btn-group float-end">

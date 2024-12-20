@@ -1,6 +1,6 @@
 import ActiviteitDetailsMemoized, {
-  // ActiviteitDetails,
-} from "./ActiviteitDetails";
+// ActiviteitDetails,
+} from './ActiviteitDetails';
 import '../items/items.css';
 
 export default function ActiviteitenLijst({
@@ -11,8 +11,8 @@ export default function ActiviteitenLijst({
   saveInschrijving,
 }) {
 
-  let ingeschrevenActiviteitenIds = ingeschrevenActiviteiten.map(a => a.id);
-  let activiteitenIds = activiteiten.map(a => a.id);
+  let ingeschrevenActiviteitenIds = ingeschrevenActiviteiten.map((a) => a.id);
+  let activiteitenIds = activiteiten.map((a) => a.id);
 
   return (
     <>

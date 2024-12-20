@@ -1,5 +1,5 @@
-import { useForm } from "react-hook-form";
-import { useNavigate } from "react-router-dom";
+import { useForm } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
 
 const EMPTY_INSCHRIJVING = {
   userId: 0,
@@ -9,8 +9,8 @@ const EMPTY_INSCHRIJVING = {
 
 const validationRules = {
   userId: {
-    required: "User ID is required",
-    min: { value: 1, message: "User ID mag niet 0 zijn" },
+    required: 'User ID is required',
+    min: { value: 1, message: 'User ID mag niet 0 zijn' },
   },
 };
 
@@ -39,7 +39,7 @@ export default function InschrijvingsForm({
     reset,
     formState: { errors, isValid },
   } = useForm({
-    mode: "onBlur",
+    mode: 'onBlur',
     values: {
       userId: inschrijving?.userId,
       activiteitId: inschrijving?.activiteitId,
@@ -53,7 +53,7 @@ export default function InschrijvingsForm({
     // console.log(JSON.stringify(data));
     await saveInschrijving(data, {
       throwOnError: true,
-      onSuccess: () => navigate("/inschrijvingen"),
+      onSuccess: () => navigate('/inschrijvingen'),
     });
     await updateActiviteit(
       {
@@ -62,7 +62,7 @@ export default function InschrijvingsForm({
       },
       {
         throwOnError: false,
-        onSuccess: () => navigate("/inschrijvingen"),
+        onSuccess: () => navigate('/inschrijvingen'),
       },
     );
   };
@@ -75,7 +75,7 @@ export default function InschrijvingsForm({
             User ID
           </label>
           <input
-            {...register("userId", validationRules.userId)}
+            {...register('userId', validationRules.userId)}
             id="userId"
             name="userId"
             type="number"
@@ -93,7 +93,7 @@ export default function InschrijvingsForm({
             Activiteit
           </label>
           <select
-            {...register("activiteitId")}
+            {...register('activiteitId')}
             className="form-select"
             id="activitieten"
             name="activiteitId"
@@ -105,7 +105,7 @@ export default function InschrijvingsForm({
               .filter((act) => act.id === Number(id))
               .map((activiteit) => (
                 <option key={activiteit.id} value={activiteit.id}>
-                  {activiteit.naam}: {activiteit.beschrijving} |{" "}
+                  {activiteit.naam}: {activiteit.beschrijving} |{' '}
                   {new Date(activiteit.datum).toLocaleString()}
                 </option>
               ))}

@@ -7,7 +7,7 @@ describe('Activiteiten lijst', () => {
     cy.wait('@slow_response');
     cy.intercept(
       'GET',
-      { fixture: 'activiteiten.json' }
+      { fixture: 'activiteiten.json' },
     );
     cy.get('[data-cy=activiteiten]').should('have.length', 6);
   });

@@ -1,17 +1,17 @@
-import { FormProvider, useForm } from "react-hook-form";
-import LabelInput from "../components/LabelInput";
-import { useCallback } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
-import { useAuth } from "../contexts/auth";
-import Error from "../components/Error";
-import { Link }from "react-router-dom";
+import { FormProvider, useForm } from 'react-hook-form';
+import LabelInput from '../components/LabelInput';
+import { useCallback } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
+import { useAuth } from '../contexts/auth';
+import Error from '../components/Error';
+import { Link }from 'react-router-dom';
 
 const validationRules = {
   email: {
-    required: "Email is required",
+    required: 'Email is required',
   },
   password: {
-    required: "Password is required",
+    required: 'Password is required',
   },
 };
 
@@ -22,8 +22,8 @@ export default function Login() {
 
   const methods = useForm({
     defaultValues: {
-      email: "mock@data.be",
-      password: "12345678",
+      email: 'mock@data.be',
+      password: '12345678',
     },
   });
 
@@ -40,12 +40,12 @@ export default function Login() {
       if (loggedIn) {
         const params = new URLSearchParams(search);
         navigate({
-          pathname: params.get("redirect") || "/",
+          pathname: params.get('redirect') || '/',
           replace: true,
         });
       }
     },
-    [login, navigate, search]
+    [login, navigate, search],
   );
 
   return (

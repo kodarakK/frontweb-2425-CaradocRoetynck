@@ -1,5 +1,5 @@
-import axiosRoot from "axios";
-import { JWT_TOKEN_KEY } from "../contexts/Auth.context";
+import axiosRoot from 'axios';
+import { JWT_TOKEN_KEY } from '../contexts/Auth.context';
 // import got from 'got';
 
 // const options = {
@@ -19,7 +19,7 @@ axios.interceptors.request.use((config) => {
   const token = localStorage.getItem(JWT_TOKEN_KEY);
 
   if (token) {
-    config.headers["Authorization"] = `Bearer ${token}`;
+    config.headers['Authorization'] = `Bearer ${token}`;
   }
 
   return config;
@@ -46,8 +46,8 @@ export const getById = async (url) => {
 
 export const save = async (url, { arg: { id, ...data } }) => {
   await axios({
-    method: id ? "PUT" : "POST",
-    url: `${url}/${id ?? ""}`,
+    method: id ? 'PUT' : 'POST',
+    url: `${url}/${id ?? ''}`,
     data,
   });
 };

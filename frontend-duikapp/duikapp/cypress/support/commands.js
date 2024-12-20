@@ -41,8 +41,8 @@ Cypress.Commands.add('login', (email, password) => {
     (req) => {
       req.on('response', (res) => {
         res.setDelay(4000);
-      })
-    }
+      });
+    },
   ).as('slow_response');
   cy.get('[data-cy=loginSubmit]').click();
   cy.wait('@slow_response');

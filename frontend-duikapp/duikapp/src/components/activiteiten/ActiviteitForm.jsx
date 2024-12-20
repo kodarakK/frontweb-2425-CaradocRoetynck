@@ -1,54 +1,54 @@
-import { useForm } from "react-hook-form";
-import { useNavigate } from "react-router-dom";
+import { useForm } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
 import { Button, Select, Input } from '@mui/base';
 
 const EMPTY_ACTIVITEIT = {
   id: 0,
-  type: "",
-  naam: "",
-  beschrijving: "",
+  type: '',
+  naam: '',
+  beschrijving: '',
   datum: new Date(),
   isJeugd: false,
-  plaats: "",
+  plaats: '',
   aantalPlaatsen: undefined,
 };
 
 const validationRules = {
   type: {
-    required: "type activiteit is vereist",
-    message: "type activiteit is vereist",
+    required: 'type activiteit is vereist',
+    message: 'type activiteit is vereist',
   },
   naam: {
-    required: "naam activiteit is vereist",
-    message: "naam activiteit is vereist",
+    required: 'naam activiteit is vereist',
+    message: 'naam activiteit is vereist',
   },
   beschrijving: {
-    required: "beschrijving activiteit is vereist",
-    message: "beschrijving activiteit is vereist",
+    required: 'beschrijving activiteit is vereist',
+    message: 'beschrijving activiteit is vereist',
   },
   datum: {
-    required: "datum activiteit is vereist",
-    message: "datum activiteit is vereist",
+    required: 'datum activiteit is vereist',
+    message: 'datum activiteit is vereist',
     valueAsDate: true,
   },
   plaats: {
-    required: "plaats actviteit is vereist",
-    message: "plaats actviteit is vereist",
+    required: 'plaats actviteit is vereist',
+    message: 'plaats actviteit is vereist',
   },
   aantalPlaatsen: {
-    required: "aantal plaatsen is vereist",
-    message: "aantal plaatsen is vereist",
+    required: 'aantal plaatsen is vereist',
+    message: 'aantal plaatsen is vereist',
   },
 };
 
 const types = [
-  "Duik",
-  "Training",
-  "Uitstap",
-  "Opleiding",
-  "Bar",
-  "Droge Training",
-  "Vergadering",
+  'Duik',
+  'Training',
+  'Uitstap',
+  'Opleiding',
+  'Bar',
+  'Droge Training',
+  'Vergadering',
 ];
 
 export default function ActiviteitsForm({
@@ -67,7 +67,7 @@ export default function ActiviteitsForm({
     // reset,
     formState: { errors, isValid },
   } = useForm({
-    mode: "onBlur",
+    mode: 'onBlur',
     values: {
       type: activiteit?.type,
       naam: activiteit?.naam,
@@ -89,7 +89,7 @@ export default function ActiviteitsForm({
       },
       {
         throwOnError: true,
-        onSuccess: () => navigate("/activiteiten"),
+        onSuccess: () => navigate('/activiteiten'),
       },
     );
   };
@@ -103,7 +103,7 @@ export default function ActiviteitsForm({
             Type Activiteit
           </label>
           <select
-            {...register("type", validationRules.type)}
+            {...register('type', validationRules.type)}
             name="type"
             id="type"
             className="form-select"
@@ -127,7 +127,7 @@ export default function ActiviteitsForm({
             Naam
           </label>
           <Input
-            {...register("naam", validationRules.naam)}
+            {...register('naam', validationRules.naam)}
             id="naam"
             placeholder="naam"
             type="text"
@@ -144,7 +144,7 @@ export default function ActiviteitsForm({
             Beschrijving
           </label>
           <Input
-            {...register("beschrijving", validationRules.beschrijving)}
+            {...register('beschrijving', validationRules.beschrijving)}
             id="beschrijving"
             placeholder="beschrijving"
             type="text"
@@ -163,7 +163,7 @@ export default function ActiviteitsForm({
             Datum
           </label>
           <Input
-            {...register("datum", validationRules.datum)}
+            {...register('datum', validationRules.datum)}
             type="datetime-local"
             className="form-control"
             id="datum"
@@ -179,7 +179,7 @@ export default function ActiviteitsForm({
             Plaats
           </label>
           <Input
-            {...register("plaats", validationRules.plaats)}
+            {...register('plaats', validationRules.plaats)}
             id="plaats"
             placeholder="plaats"
             type="text"
@@ -197,7 +197,7 @@ export default function ActiviteitsForm({
             Aantal plaatsen
           </label>
           <Input
-            {...register("aantalPlaatsen", validationRules.aantalPlaatsen)}
+            {...register('aantalPlaatsen', validationRules.aantalPlaatsen)}
             id="aantalPlaatsen"
             placeholder="aantalPlaatsen"
             type="number"
@@ -216,8 +216,8 @@ export default function ActiviteitsForm({
           <label htmlFor="isJeugd" className="form-label">
             Jeugd
           </label>
-          <input
-            {...register("isJeugd")}
+          <Input
+            {...register('isJeugd')}
             id="isJeugd"
             type="checkbox"
             className="form-check-input"
@@ -232,7 +232,7 @@ export default function ActiviteitsForm({
           className="btn btn-primary"
           data-cy="activiteitSubmit"
         >
-          {activiteit?.id ? "Sla Acvtitviteit op" : "Voeg Activiteit toe"}
+          {activiteit?.id ? 'Sla Acvtitviteit op' : 'Voeg Activiteit toe'}
         </Button>
       </form>
     </>

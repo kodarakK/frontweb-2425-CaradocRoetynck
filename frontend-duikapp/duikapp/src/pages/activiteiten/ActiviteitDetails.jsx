@@ -1,11 +1,11 @@
-import Activiteit from "../../components/activiteiten/Activiteit.jsx";
-import Duik from "../../components/activiteiten/Duik";
-import Training from "../../components/activiteiten/Training";
-import { Link } from "react-router-dom";
-import { memo } from "react";
-import AddOrEditInschrijving from "../inschrijvingen/AddOrEditInschrijving.jsx";
-import SchrijfIn from "../inschrijvingen/SchrijfIn.jsx";
-import { IoPencilOutline, IoTrashOutline } from "react-icons/io5";
+import Activiteit from '../../components/activiteiten/Activiteit.jsx';
+import Duik from '../../components/activiteiten/Duik';
+import Training from '../../components/activiteiten/Training';
+import { Link } from 'react-router-dom';
+import { memo } from 'react';
+import AddOrEditInschrijving from '../inschrijvingen/AddOrEditInschrijving.jsx';
+import SchrijfIn from '../inschrijvingen/SchrijfIn.jsx';
+import { IoPencilOutline, IoTrashOutline } from 'react-icons/io5';
 
 const ActiviteitDetailsMemoized = memo(function ActiviteitDetails({
   id,
@@ -51,10 +51,10 @@ const ActiviteitDetailsMemoized = memo(function ActiviteitDetails({
           }}
         />
         <div>
-          <table style={{ width: "100%" }}>
+          <table style={{ width: '100%' }}>
             <tbody>
               <tr>
-                <td style={{ textAlign: "left" }}>
+                <td style={{ textAlign: 'left' }}>
                   <span>
                     <Link
                       to={`/activiteiten/edit/${id}`}
@@ -64,7 +64,7 @@ const ActiviteitDetailsMemoized = memo(function ActiviteitDetails({
                     </Link>
                   </span>
                 </td>
-                <td style={{ textAlign: "center" }}>
+                <td style={{ textAlign: 'center' }}>
                   <span>
                     <SchrijfIn
                       activeit={activeit}
@@ -73,7 +73,7 @@ const ActiviteitDetailsMemoized = memo(function ActiviteitDetails({
                     />
                   </span>
                 </td>
-                <td style={{ textAlign: "right"}}>
+                <td style={{ textAlign: 'right'}}>
                   <span>
                     <button
                       data-cy="activiteitVerwijderKnop"

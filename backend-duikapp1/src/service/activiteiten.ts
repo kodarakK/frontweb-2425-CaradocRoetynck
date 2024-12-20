@@ -63,6 +63,7 @@ export const updateById = (
 };
 
 export const deleteById = async (id: number) => {
+  await prisma.inschrijving.deleteMany({where: {activiteitId: id}}); 
   await prisma.activiteit.delete({
     where: {
       id,

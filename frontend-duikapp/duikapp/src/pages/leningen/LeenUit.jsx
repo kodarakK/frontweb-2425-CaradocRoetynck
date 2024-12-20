@@ -2,8 +2,7 @@ import { useForm} from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import useSWR from 'swr';
 import { getById } from '../../api';
-import { useState } from 'react';
-import DateTimePicker from 'react-datetime-picker';
+import { Button, Input } from '@mui/base';
 
 const validationRules = {
   startDate: {
@@ -14,10 +13,9 @@ const validationRules = {
     required: 'eind datum is vereist',
     message: 'eind datum is vereist',
   },
-}
+};
 
 export default function LeenUit({
-  // item,
   lening,
   saveLening,
 }) {
@@ -60,8 +58,8 @@ export default function LeenUit({
           <label htmlFor="startDate" className="form-label">
             Start Datum
           </label>
-          <input
-            {...register("startDate", validationRules.datum)}
+          <Input
+            {...register('startDate', validationRules.datum)}
             type="datetime-local"
             className="form-control"
             id="startDate"
@@ -76,8 +74,8 @@ export default function LeenUit({
           <label htmlFor="endDate" className="form-label">
             End Datum
           </label>
-          <input
-            {...register("endDate", validationRules.datum)}
+          <Input
+            {...register('endDate', validationRules.datum)}
             type="datetime-local"
             className="form-control"
             id="endDate"

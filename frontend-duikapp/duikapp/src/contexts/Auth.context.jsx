@@ -1,9 +1,9 @@
-import { createContext, useState, useCallback, useMemo } from "react";
-import useSWRMutation from "swr/mutation";
-import * as api from "../api";
-import useSWR from "swr";
+import { createContext, useState, useCallback, useMemo } from 'react';
+import useSWRMutation from 'swr/mutation';
+import * as api from '../api';
+import useSWR from 'swr';
 
-export const JWT_TOKEN_KEY = "jwtToken";
+export const JWT_TOKEN_KEY = 'jwtToken';
 export const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
@@ -13,19 +13,19 @@ export const AuthProvider = ({ children }) => {
     data: user,
     loading: userLoading,
     error: userError,
-  } = useSWR(token ? "users/me" : null, api.getById);
+  } = useSWR(token ? 'users/me' : null, api.getById);
 
   const {
     isMutating: registerLoading,
     error: registerError,
     trigger: doRegister,
-  } = useSWRMutation("users", api.post);
+  } = useSWRMutation('users', api.post);
 
   const {
     trigger: doLogin,
     isMutating: loginLoading,
     error: loginError,
-  } = useSWRMutation("sessions", api.post);
+  } = useSWRMutation('sessions', api.post);
 
   const setSession = useCallback((token) => {
     setToken(token);
@@ -50,12 +50,12 @@ export const AuthProvider = ({ children }) => {
         return false;
       }
     },
-    [doLogin]
+    [doLogin],
   );
 
   const register = useCallback(
     async (data) => {
-      console.log("Registering", data);
+      console.log('Registering', data);
       try {
         const { token } = await doRegister(data);
         setSession(token);
@@ -65,7 +65,7 @@ export const AuthProvider = ({ children }) => {
         return false;
       }
     },
-    [doRegister, setSession]
+    [doRegister, setSession],
   );
 
   const logout = useCallback(() => {
@@ -85,7 +85,7 @@ export const AuthProvider = ({ children }) => {
       logout,
       register,
     }),
-    [user, loginError, loginLoading, userError, userLoading, login, logout, registerError, registerLoading, register]
+    [user, loginError, loginLoading, userError, userLoading, login, logout, registerError, registerLoading, register],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

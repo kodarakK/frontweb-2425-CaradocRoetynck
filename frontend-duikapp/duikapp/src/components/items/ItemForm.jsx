@@ -1,5 +1,5 @@
-import { useForm } from "react-hook-form";
-import { useNavigate } from "react-router-dom";
+import { useForm } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
 
 export default function ItemForm({ items, saveItem }) {
   const navigate = useNavigate();
@@ -7,10 +7,10 @@ export default function ItemForm({ items, saveItem }) {
   const item = items.items;
 
   const { register, handleSubmit, formState: {isValid}} = useForm({
-    mode: "onBlur",
+    mode: 'onBlur',
     values: {
-      type: item?.type || "",
-      maat: item?.maat || "",
+      type: item?.type || '',
+      maat: item?.maat || '',
       liter: item?.liter || 0,
       druk: item?.druk || 0,
       isNitrox: item?.isNitrox || false,
@@ -22,8 +22,8 @@ export default function ItemForm({ items, saveItem }) {
   console.log(item);
 
   // const itemTypes = [...new Set(items.map(({ type }) => type))];
-  const itemTypes = ["Fles", "Jacket", "Ontspanner"];
-  const maten = ["S", "M", "L", "XL"];
+  const itemTypes = ['Fles', 'Jacket', 'Ontspanner'];
+  const maten = ['S', 'M', 'L', 'XL'];
 
   const onSubmit = async (data) => {
     if (!isValid) return;
@@ -33,7 +33,7 @@ export default function ItemForm({ items, saveItem }) {
       ...data,
     }, {
       throwOnError: true,
-      onSuccess: () => navigate("/admin/inventaris"),
+      onSuccess: () => navigate('/admin/inventaris'),
     });
   };
 
@@ -44,7 +44,7 @@ export default function ItemForm({ items, saveItem }) {
           Type
         </label>
         <select
-          {...register("type")}
+          {...register('type')}
           id="type"
           className="form-select"
           required
@@ -63,7 +63,7 @@ export default function ItemForm({ items, saveItem }) {
         </label>
         {/* <input type='text' id='maat' {...register("maat")} /> */}
         <select
-          {...register("maat")}
+          {...register('maat')}
           id="maat"
           className="form-select"
           required
@@ -84,7 +84,7 @@ export default function ItemForm({ items, saveItem }) {
           type="number"
           id="liter"
           className="form-control"
-          {...register("liter")}
+          {...register('liter')}
         />
       </div>
       <div className="mb-3">
@@ -95,7 +95,7 @@ export default function ItemForm({ items, saveItem }) {
           type="number"
           id="druk"
           className="form-control"
-          {...register("druk")}
+          {...register('druk')}
         />
       </div>
       <div className="mb-3 form-check">
@@ -106,7 +106,7 @@ export default function ItemForm({ items, saveItem }) {
           type="checkbox"
           id="isNitrox"
           className="form-check-input"
-          {...register("isNitrox")}
+          {...register('isNitrox')}
         />
       </div>
       <div className="mb-3 form-check">
@@ -117,7 +117,7 @@ export default function ItemForm({ items, saveItem }) {
           type="checkbox"
           id="isJeugd"
           className="form-check-input"
-          {...register("isJeugd")}
+          {...register('isJeugd')}
         />
       </div>
       <div className="mb-3 form-check">
@@ -128,7 +128,7 @@ export default function ItemForm({ items, saveItem }) {
           type="checkbox"
           id="isOctopus"
           className="form-check-input"
-          {...register("isOctopus")}
+          {...register('isOctopus')}
         />
       </div>
       <button type="submit">Submit</button>

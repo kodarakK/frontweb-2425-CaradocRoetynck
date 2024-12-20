@@ -28,12 +28,12 @@ const ItemsDetail = ({ id, type, maat, liter, druk, isNitrox, isJeugd, isOctopus
           <Fles {...{ liter, druk, isNitrox, isJeugd }} />
           <table>
             <tbody>
-            <td>
-              <Link to={`/admin/inventaris/edit/${id}`} className='btn btn-primary'>Edit</Link>
-            </td>
-            <td>
-              <Link to={`/leningen/add/${id}`} className='btn btn-primary'>Leen uit</Link>
-            </td>
+              <td>
+                <Link to={`/admin/inventaris/edit/${id}`} className='btn btn-primary'>Edit</Link>
+              </td>
+              <td>
+                <Link to={`/leningen/add/${id}`} className='btn btn-primary'>Leen uit</Link>
+              </td>
             </tbody>
           </table>
         </>
