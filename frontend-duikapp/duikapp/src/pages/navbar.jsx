@@ -1,5 +1,6 @@
 import { NavLink, Link } from 'react-router-dom';
 import { useAuth } from '../contexts/auth';
+import logo from '../data/images/ADDLOGO.jpg';
 
 export default function Navbar() {
   const { isAuthed } = useAuth();
@@ -9,7 +10,7 @@ export default function Navbar() {
       <div className='container-fluid flex-column flex-sm-row align-items-start align-items-sm-center'>
         <div className='nav-item my-2 mx-sm-3 my-sm-0'>
           <NavLink className='nav-link' to='/home'>
-            Home
+            <img src={logo} alt='logo' width='50' />
           </NavLink>
         </div>
         <div className='nav-item my-2 mx-sm-3 my-sm-0'>

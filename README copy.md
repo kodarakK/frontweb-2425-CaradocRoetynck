@@ -70,3 +70,10 @@ Je moet eerste `yarn install` uitvoeren voor de dependencies te installeren. Dan
   ```
 
 . 
+
+
+HOMe => duikvlag
+
+op home page +> die aflbeelding
+
+alles zoals items van css
