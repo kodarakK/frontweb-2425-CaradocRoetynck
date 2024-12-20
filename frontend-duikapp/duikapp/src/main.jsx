@@ -23,6 +23,7 @@ import PrivateRoute from './components/PrivateRoute.jsx';
 import Logout from './pages/Logout.jsx';
 import LeenUit from './pages/leningen/LeenUit.jsx';
 import AddOrEditLening from './pages/leningen/AddOrEditLening.jsx';
+import Register from './pages/Register.jsx';
 
 const router = createBrowserRouter([
   {
@@ -39,6 +40,10 @@ const router = createBrowserRouter([
       {
         path: '/logout',
         element: <Logout />,
+      },
+      {
+        path: '/register',
+        element: <Register />
       },
       {
         path: 'home',

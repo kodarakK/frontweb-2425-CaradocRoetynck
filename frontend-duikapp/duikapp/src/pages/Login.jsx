@@ -1,16 +1,17 @@
-import { FormProvider, useForm } from 'react-hook-form';
-import LabelInput from '../components/LabelInput';
-import { useCallback } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
-import { useAuth } from '../contexts/auth';
-import Error from '../components/Error';
+import { FormProvider, useForm } from "react-hook-form";
+import LabelInput from "../components/LabelInput";
+import { useCallback } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
+import { useAuth } from "../contexts/auth";
+import Error from "../components/Error";
+import { Link }from "react-router-dom";
 
 const validationRules = {
   email: {
-    required: 'Email is required',
+    required: "Email is required",
   },
   password: {
-    required: 'Password is required',
+    required: "Password is required",
   },
 };
 
@@ -21,8 +22,8 @@ export default function Login() {
 
   const methods = useForm({
     defaultValues: {
-      email: 'mock@data.be',
-      password: '12345678',
+      email: "mock@data.be",
+      password: "12345678",
     },
   });
 
@@ -30,68 +31,73 @@ export default function Login() {
 
   const handleCancel = useCallback(() => {
     reset();
-  }, [ reset ]);
+  }, [reset]);
 
   const handleLogin = useCallback(
-    async ({email, password}) => {
+    async ({ email, password }) => {
       const loggedIn = await login(email, password);
 
       if (loggedIn) {
         const params = new URLSearchParams(search);
         navigate({
-          pathname: params.get('redirect') || '/',
+          pathname: params.get("redirect") || "/",
           replace: true,
         });
       }
     },
-    [login, navigate, search],
+    [login, navigate, search]
   );
 
   return (
-    <FormProvider {...methods}>
-      <div className='container'>
-        <form 
-          className='d-flex flex-column'
-          onSubmit={handleSubmit(handleLogin)}
-        >
-          <h1>Sign in</h1>
-          <Error error={error} />
-          <LabelInput
-            label='email'
-            type='text'
-            name='email'
-            placeholder='your@email.com'
-            validationRules={validationRules.email}
-          />
+    <>
+      <FormProvider {...methods}>
+        <div className="container">
+          <form
+            className="d-flex flex-column"
+            onSubmit={handleSubmit(handleLogin)}
+          >
+            <h1>Sign in</h1>
+            <Error error={error} />
+            <LabelInput
+              label="email"
+              type="text"
+              name="email"
+              placeholder="your@email.com"
+              validationRules={validationRules.email}
+            />
 
-          <LabelInput
-            label='password'
-            type='password'
-            name='password'
-            validationRules={validationRules.password}
-          />
+            <LabelInput
+              label="password"
+              type="password"
+              name="password"
+              validationRules={validationRules.password}
+            />
 
-          <div className='clearfix'>
-            <div className='btn-group float-end'>
-              <button 
-                type='submit' 
-                className='btn btn-primary'
-                disabled={loading}
-              >
-                Sign in
-              </button>
+            <div className="clearfix">
+              <div className="btn-group float-end">
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  disabled={loading}
+                >
+                  Sign in
+                </button>
 
-              <button 
-                type='button' 
-                className='btn btn-light'
-                onClick={handleCancel}
-              >
-                Cancel
-              </button>
+                <button
+                  type="button"
+                  className="btn btn-light"
+                  onClick={handleCancel}
+                >
+                  Cancel
+                </button>
+              </div>
             </div>
-          </div>
-        </form>
-      </div>
-    </FormProvider>
+          </form>
+        </div>
+      </FormProvider>
+      <center>
+        <Link to="/register">Nog geen account?</Link>
+      </center>
+    </>
   );
 }

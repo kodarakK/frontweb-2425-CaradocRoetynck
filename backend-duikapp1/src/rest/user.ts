@@ -300,6 +300,7 @@ getInschrijvingByUserId.validationScheme = {
 const createUser = async (
   ctx: KoaContext<LoginResponse, void, CreateUserRequest>,
 ) => {
+  console.log(ctx.request.body);
   const token = await userService.register(ctx.request.body);
   ctx.status = 200;
 
@@ -443,7 +444,7 @@ export default (parent: KoaRouter) => {
   );
 
   router.post('/',
-    validate(createUser.validationScheme),
+    //validate(createUser.validationScheme),
     createUser,
   );
 
