@@ -16,7 +16,7 @@ import type {
 import type { IdParams } from "../types/common";
 import Joi from "joi";
 import { checkUserId } from "./user";
-import { sendEmail } from "../core/mailer";
+// import { sendEmail } from "../core/mailer";
 
 /**
  * @swagger
@@ -199,7 +199,7 @@ const createActiviteit = async (
   });
   ctx.body = newActiviteit;
   ctx.status = 201;
-  await sendEmail();
+  // await sendEmail();
 };
 
 createActiviteit.validationScheme = {

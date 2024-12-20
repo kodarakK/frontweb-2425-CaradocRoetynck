@@ -111,7 +111,7 @@ export const register = async ({
 
 export const updateById = async (
   id: number,
-  { firstName, lastName, email }: PublicUser,
+  { firstName, lastName, email }: any,
 ): Promise<PublicUser> => {
   try {
     const user = await prisma.user.update({

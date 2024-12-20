@@ -1,9 +1,7 @@
 import type supertest from "supertest";
 import { prisma } from "../../src/data";
-// import { ITEMS } from "../../src/data/mock_data";
 import withServer from "../helpers/withServer";
 import { login } from "../helpers/login";
-// import testAuthHeader from "../helpers/testAuthHeader";
 
 const data = {
   items: [

@@ -300,7 +300,6 @@ getInschrijvingByUserId.validationScheme = {
 const createUser = async (
   ctx: KoaContext<LoginResponse, void, CreateUserRequest>,
 ) => {
-  console.log(ctx.request.body);
   const token = await userService.register(ctx.request.body);
   ctx.status = 200;
 
