@@ -31,15 +31,16 @@ describe('voeg een activiteit toe en verwijder een activiteit', () => {
 		cy.visit('http://localhost:5173/activiteiten/add');
 
 		// cy.get('[data-cy=activiteitType]').select(2);
-		cy.get('body').click(0, 0);
+		// cy.get('body').click(0, 0);
 		cy.get('[data-cy=activiteitNaam]').type("duik");
 		cy.get('[data-cy=activiteitBeschrijving]').type("duik");
 		cy.get('[data-cy=activiteitDatum]').type('2025-06-01T08:30');
 		cy.get('[data-cy=activiteitPlaats]').type('gavers');
 		cy.get('[data-cy=activiteitAantalPlaatsen]').type('10');
 		cy.get('[data-cy=activiteitIsJeugd]').check();
-		cy.get('body').click(0, 0);
+		// cy.get('body').click(0, 0);
 		cy.get('[data-cy=activiteitSubmit]').click();
+		cy.get('body').click(0, 0);
 
 		cy.get('[data-cy=activiteit_add_select_type_error]').should('exist');
 	});
@@ -49,14 +50,15 @@ describe('voeg een activiteit toe en verwijder een activiteit', () => {
 
 		cy.get('[data-cy=activiteitType]').select(2);
 		// cy.get('[data-cy=activiteitNaam]').type("duik");
-		cy.get('body').click(0, 0);
+		// cy.get('body').click(0, 0);
 		cy.get('[data-cy=activiteitBeschrijving]').type("duik");
 		cy.get('[data-cy=activiteitDatum]').type('2025-06-01T08:30');
 		cy.get('[data-cy=activiteitPlaats]').type('gavers');
 		cy.get('[data-cy=activiteitAantalPlaatsen]').type('10');
 		cy.get('[data-cy=activiteitIsJeugd]').check();
-		cy.get('body').click(0, 0);
+		// cy.get('body').click(0, 0);
 		cy.get('[data-cy=activiteitSubmit]').click();
+		cy.get('body').click(0, 0);
 
 		cy.get('[data-cy=activiteit_add_string_input_naam_error]').should('exist');
 	});
@@ -66,13 +68,14 @@ describe('voeg een activiteit toe en verwijder een activiteit', () => {
 		cy.get('[data-cy=activiteitType]').select(2);
 		cy.get('[data-cy=activiteitNaam]').type("duik");
 		// cy.get('[data-cy=activiteitBeschrijving]').type("duik");
-		cy.get('body').click(0, 0);
+		// cy.get('body').click(0, 0);
 		cy.get('[data-cy=activiteitDatum]').type('2025-06-01T08:30');
 		cy.get('[data-cy=activiteitPlaats]').type('gavers');
 		cy.get('[data-cy=activiteitAantalPlaatsen]').type('10');
 		cy.get('[data-cy=activiteitIsJeugd]').check();
-		cy.get('body').click(0, 0);
+		// cy.get('body').click(0, 0);
 		cy.get('[data-cy=activiteitSubmit]').click();
+		cy.get('body').click(0, 0);
 
 		cy.get('[data-cy=activiteit_add_string_beschrijving_error]').should('exist');
 	});
@@ -89,6 +92,7 @@ describe('voeg een activiteit toe en verwijder een activiteit', () => {
 		cy.get('[data-cy=activiteitIsJeugd]').check();
 		cy.get('body').click(0, 0);
 		cy.get('[data-cy=activiteitSubmit]').click();
+		cy.get('body').click(0, 0);
 
 		cy.get('[data-cy=activiteit_add_datum_input_datum_error]').should('exist');
 	});
@@ -100,11 +104,12 @@ describe('voeg een activiteit toe en verwijder een activiteit', () => {
 		cy.get('[data-cy=activiteitBeschrijving]').type("duik");
 		cy.get('[data-cy=activiteitDatum]').type('2025-06-01T08:30');
 		// cy.get('[data-cy=activiteitPlaats]').type('gavers');
-		cy.get('body').click(0, 0);
+		// cy.get('body').click(0, 0);
 		cy.get('[data-cy=activiteitAantalPlaatsen]').type('10');
 		cy.get('[data-cy=activiteitIsJeugd]').check();
-		cy.get('body').click(0, 0);
+		// cy.get('body').click(0, 0);
 		cy.get('[data-cy=activiteitSubmit]').click();
+		cy.get('body').click(0, 0);
 
 		cy.get('[data-cy=activiteit_add_string_input_plaats_error]').should('exist');
 	});
@@ -117,10 +122,11 @@ describe('voeg een activiteit toe en verwijder een activiteit', () => {
 		cy.get('[data-cy=activiteitDatum]').type('2025-06-01T08:30');
 		cy.get('[data-cy=activiteitPlaats]').type('gavers');
 		// cy.get('[data-cy=activiteitAantalPlaatsen]').type('10');
-		cy.get('body').click(0, 0);
+		// cy.get('body').click(0, 0);
 		cy.get('[data-cy=activiteitIsJeugd]').check();
-		cy.get('body').click(0, 0);
+		// cy.get('body').click(0, 0);
 		cy.get('[data-cy=activiteitSubmit]').click();
+		cy.get('body').click(0, 0);
 
 		cy.get('[data-cy=activiteit_add_number_input_aantalPlaatsen_error]').should('exist');
 	});

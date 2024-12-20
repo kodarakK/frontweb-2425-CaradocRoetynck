@@ -28,6 +28,13 @@ Je moet eerste `yarn install` uitvoeren voor de dependencies te installeren. Dan
 
 ## Testen
 
+zorg dat de backend en de frontend draaien
+
+om te testen:
+```sh
+yarn test
+```
+
 ## Back-end
 
 ## Opstarten
