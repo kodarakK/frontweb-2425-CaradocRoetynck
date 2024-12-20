@@ -59,7 +59,7 @@ export const create = async ({ activiteitId, userId, datum }: any): Promise<Insc
     });
 
     if (existingInschrijving.length > 0) 
-      throw new Error('Already inschrijving for this activiteit');
+      throw new Error('Al ingeschreven voor deze activiteit.');
 
     const insch = await prisma.inschrijving.create({
       data: {
