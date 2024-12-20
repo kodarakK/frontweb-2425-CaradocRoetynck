@@ -1,6 +1,6 @@
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
+import { Button, Select } from '@mui/base';
 
 const EMPTY_ACTIVITEIT = {
   id: 0,
@@ -227,13 +227,13 @@ export default function ActiviteitsForm({
             <p className="form-text text-danger"data-cy='activiteit_add_check_isJeugd_error'>{errors.isJeugd.message}</p>
           )}
         </div>
-        <button
+        <Button
           type="submit"
           className="btn btn-primary"
           data-cy="activiteitSubmit"
         >
           {activiteit?.id ? "Sla Acvtitviteit op" : "Voeg Activiteit toe"}
-        </button>
+        </Button>
       </form>
     </>
   );

@@ -11,7 +11,18 @@
     "test": "cypress open"
   },
   "dependencies": {
+    "@chakra-ui/cli": "^3.2.3",
+    "@chakra-ui/react": "^3.2.3",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.0",
+    "@mui/base": "5.0.0-beta.67",
+    "@schedule-x/theme-default": "^2.12.0",
     "axios": "^1.7.7",
+    "chakra-ui": "^0.3.9",
+    "dayjs": "^1.11.13",
+    "framer-motion": "^11.15.0",
+    "got": "^14.4.5",
+    "preact": "^10.25.3",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-hook-form": "^7.53.2",

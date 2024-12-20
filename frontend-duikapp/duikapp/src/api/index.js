@@ -1,5 +1,13 @@
 import axiosRoot from "axios";
 import { JWT_TOKEN_KEY } from "../contexts/Auth.context";
+// import got from 'got';
+
+// const options = {
+//   headers: {
+//     'Authorization': `Bearer ${localStorage.getItem(JWT_TOKEN_KEY)}`,
+//   },
+//   responseType: 'json',
+// };
 
 const baseUrl = import.meta.env.VITE_API_URL;
 
@@ -18,7 +26,7 @@ axios.interceptors.request.use((config) => {
 });
 
 export const getByUserID = async (url) => {
-  const { data } = await axios.get(url);
+  const { data } = await axios.get(url, options);
   return data.items;
 };
 
