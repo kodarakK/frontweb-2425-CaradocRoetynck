@@ -13,8 +13,6 @@ import type {
 import type { IdParams } from '../types/common';
 import Joi from 'joi';
 import validate from '../core/validation';
-import { makeRequireRole } from '../core/auth';
-import roles from '../core/roles';
 
 /**
  * 
@@ -340,7 +338,7 @@ export default (parent: KoaRouter) => {
 
   router.put('/:id',
     validate(updateItem.validationScheme),
-    makeRequireRole(roles.ADMIN),
+    // makeRequireRole(roles.ADMIN),
     updateItem,
   );
 
