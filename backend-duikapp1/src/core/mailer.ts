@@ -1,5 +1,4 @@
 import nodemailer from 'nodemailer';
-import { getLogger } from './logging';
 
 export async function sendEmail() {
   const testAccount = await nodemailer.createTestAccount();
@@ -23,5 +22,5 @@ export async function sendEmail() {
 
   console.log("Message sent: %s", info.messageId);
 
-  getLogger().info("Preview URL: %s", nodemailer.getTestMessageUrl(info));
+  console.log("Preview URL: %s", nodemailer.getTestMessageUrl(info));
 }
