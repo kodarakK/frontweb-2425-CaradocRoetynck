@@ -10,7 +10,7 @@
   "scripts": {
     "build": "tsc",
     "lint": "eslint .",
-    "dev": "tsx watch --env-file .env --inspect=0.0.0.0:9001 src/index.ts",
+    "start:dev": "tsx watch --env-file .env --inspect=0.0.0.0:9001 src/index.ts",
     "migrate:dev": "prisma migrate dev",
     "migrate:test": "env-cmd -f .env.test prisma migrate dev --skip-seed",
     "test": "env-cmd -f .env.test jest --runInBand",

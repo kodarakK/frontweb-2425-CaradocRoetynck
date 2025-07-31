@@ -5,8 +5,8 @@ import type { User } from './user';
 export interface Inschrijving extends Entity {
   datum: Date;
 
-  user: Pick<User, 'id' | 'firstName' | 'lastName' | 'email'>;
-  activiteit: Pick<Activiteit, 
+  User: Pick<User, 'id' | 'firstName' | 'lastName' | 'email'>;
+  Activiteit: Pick<Activiteit, 
   'id' | 
   'datum' | 
   'type' |

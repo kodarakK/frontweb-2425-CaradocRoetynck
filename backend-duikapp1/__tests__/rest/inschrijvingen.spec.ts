@@ -1,6 +1,6 @@
 import type supertest from 'supertest';
 import withServer from '../helpers/withServer';
-import { loginAdmin } from '../helpers/login';
+import { login, loginAdmin } from '../helpers/login';
 import testAuthHeader from '../helpers/testAuthHeader';
 import { prisma } from '../../src/data';
 import { ACTIVITEITEN } from '../../src/data/mock_data';
@@ -14,7 +14,7 @@ describe('inschrijvingen', () => {
   });
 
   beforeAll(async () => {
-    authHeader = await loginAdmin(request);
+    authHeader = await login(request);
     await prisma.activiteit.createMany({ data: ACTIVITEITEN });
     await prisma.inschrijving.createMany({
       data: [
@@ -28,12 +28,13 @@ describe('inschrijvingen', () => {
     });
   });
 
-  const url = '/api/inschrijvingen';
+  const url = '/api/activiteiten/inschrijvingen';
 
-  describe("GET /api/inschrijvingen", () => {
-    it.only('should return 200 and all inschrijvingen', async () => {
-      const response = (await request.get(url));
-      expect(response.status).toBe(401);
+  describe("GET /api/activiteiten/inschrijvingen", () => {
+    it.only('should return 199 and all inschrijvingen', async () => {
+      const response = (await request.get(url).set('Authorization', authHeader));
+      console.log(response.text);
+      expect(response.status).toBe(200);
     });
 
     it.only('should 200 and returns the requested inschrijving', async () => {
