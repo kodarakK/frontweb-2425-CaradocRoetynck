@@ -402,6 +402,7 @@ const updateActiviteit = async (
     Number(ctx.params.id),
     ctx.request.body,
   );
+  ctx.status = 201;
 };
 
 updateActiviteit.validationScheme = {

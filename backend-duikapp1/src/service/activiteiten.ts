@@ -14,6 +14,15 @@ import handleDBError from "./_handleDBErrors";
 import Role from "../core/roles";
 import ServiceError from "../core/serviceError";
 
+const publicUser = {
+  select: {
+    id: true,
+    firstName: true,
+    lastName: true,
+    email: true,
+  },
+};
+
 export const getAll = async (): Promise<Activiteit[]> => {
   return await prisma.activiteit.findMany();
 };
@@ -83,14 +92,7 @@ export const getAllInschrijvingen = async (userId: number, roles: string[]): Pro
   const items = await prisma.inschrijving.findMany({
     where: roles.includes(Role.ADMIN)? {} : {userId: userId},
     include: {
-      User: {
-        select: {
-          id: true,
-          firstName: true,
-          lastName: true,
-          email: true,
-        },
-      },
+      User: publicUser,
       Activiteit: true,
     },
   });
@@ -106,14 +108,7 @@ export const getInschrijvingById = async (id: number, userId: number, roles: str
         ...extraFilter,
       },
       include: {
-        User: {
-          select: {
-            id: true,
-            firstName: true,
-            lastName: true,
-            email: true,
-          },
-        },
+        User: publicUser,
         Activiteit: true,
       },
     });
@@ -129,15 +124,13 @@ export const getInschijvingByUser = async (userId: number): Promise<Inschrijving
       userId: userId,
     },
     include: {
-      User: true,
+      User: publicUser,
       Activiteit: true,
     },
   });
 
   if (!insch)
     throw ServiceError.notFound("No Inschrijving with this userid");
-
-  // console.log(insch);
 
   return insch;
 };
@@ -159,12 +152,12 @@ export const createInschrijving = async ({ activiteitId, userId, datum }: any): 
         datum: datum,
         User: {
           connect: {
-            id: Number(userId),
+            id: userId,
           },
         },
         Activiteit: {
           connect: {
-            id: Number(activiteitId),
+            id: activiteitId,
           },
         },
       },
