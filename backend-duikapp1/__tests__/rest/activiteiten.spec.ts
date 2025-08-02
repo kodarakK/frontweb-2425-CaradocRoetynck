@@ -1,29 +1,48 @@
-import supertest from 'supertest';
-import createServer from '../../src/createServer';
-import type { Server } from '../../src/createServer';
+import type supertest from 'supertest';
+// import createServer from '../../src/createServer';
+// import type { Server } from '../../src/createServer';
+import withServer from '../helpers/withServer';
+import { 
+  login, 
+  // loginAdmin 
+} from '../helpers/login';
 import { prisma } from '../../src/data';
 import { ACTIVITEITEN } from '../../src/data/mock_data';
 
 describe('activiteiten', () => {
-  let server: Server;
-  let request: supertest.Agent;
+  // let server: Server;
+  // let request: supertest.Agent;
 
-  beforeAll(async () => {
-    server = await createServer();
-    request = supertest(server.getApp().callback());
-    await prisma.activiteit.createMany({ data: ACTIVITEITEN });
+  // beforeAll(async () => {
+  //   server = await createServer();
+  //   request = supertest(server.getApp().callback());
+  //   await prisma.activiteit.createMany({ data: ACTIVITEITEN });
+  // });
+
+  // afterAll(async () => {
+  //   await prisma.activiteit.deleteMany();
+  //   await server.stop();
+  // });
+
+  let request: supertest.Agent;
+  let authHeader: string;
+  // let authHeaderAdmin: string;
+
+  withServer((r) => {
+    request = r;
   });
 
-  afterAll(async () => {
-    await prisma.activiteit.deleteMany();
-    await server.stop();
+  beforeAll(async () => {
+    authHeader = await login(request);
+    // authHeaderAdmin = await loginAdmin(request);
+    await prisma.activiteit.createMany({ data: ACTIVITEITEN });
   });
 
   const url = '/api/activiteiten';
 
   describe('GET /api/activiteiten', () => {
     it('should 200 and return all activiteiten', async () => {
-      const response = await request.get(url);
+      const response = await request.get(url).set('Authorization', authHeader);
       expect(response.status).toBe(200);
       expect(response.body).toEqual({ items: [...ACTIVITEITEN] });
     });
@@ -31,7 +50,7 @@ describe('activiteiten', () => {
 
   describe('GET /api/activiteiten/:id', () => {
     it('should 200 and return the activiteit with id 1', async () => {
-      const response = await request.get(`${url}/1`);
+      const response = await request.get(`${url}/1`).set('Authorization', authHeader);
       expect(response.status).toBe(200);
       expect(response.body).toEqual(ACTIVITEITEN[0]);
     });
@@ -84,7 +103,7 @@ describe('activiteiten', () => {
 
   describe('DELETE /api/activiteiten/:id', () => {
     it('should 204 and return the new activiteit', async () => {
-      const response = await request.post(`${url}/5`);
+      const response = await request.post(`${url}/5`).set('Authorization', authHeader);
       expect(response.status).toBe(405);
     });
     afterAll(async () => {

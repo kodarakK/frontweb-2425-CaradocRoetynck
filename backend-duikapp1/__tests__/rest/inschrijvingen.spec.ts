@@ -8,13 +8,16 @@ import { ACTIVITEITEN } from '../../src/data/mock_data';
 describe('inschrijvingen', () => {
   let request: supertest.Agent;
   let authHeader: string;
+  let authHeaderAdmin: string;
 
   withServer((r) => {
     request = r;
   });
 
   beforeAll(async () => {
+    authHeaderAdmin = await loginAdmin(request);
     authHeader = await login(request);
+    // authHeader = authHeader.replace('Bearer ', '');
     await prisma.activiteit.createMany({ data: ACTIVITEITEN });
     await prisma.inschrijving.createMany({
       data: [
@@ -33,19 +36,34 @@ describe('inschrijvingen', () => {
   describe("GET /api/activiteiten/inschrijvingen", () => {
     it.only('should return 199 and all inschrijvingen', async () => {
       const response = (await request.get(url).set('Authorization', authHeader));
-      console.log(response.text);
       expect(response.status).toBe(200);
     });
 
     it.only('should 200 and returns the requested inschrijving', async () => {
-      const response = (await request.get(`${url}/1`).set('Authorization', authHeader));
+      const response = (await request.get(`${url}/1`).set('Authorization', authHeaderAdmin));
       expect(response.status).toBe(200);
       expect(response.body).toEqual(
         {
           id: 1,
           datum: '2021-05-08T00:00:00.000Z',
           activiteitId: 1,
-          userId: 1,
+          userId: 2,
+          Activiteit: {
+            aantalPlaatsen: 10,
+            beschrijving: "Duik in de Oosterschelde",
+            datum: "2021-05-08T00:00:00.000Z",
+            id: 1,
+            isJeugd: true,
+            naam: "Duik",
+            plaats: "Oosterschelde",
+            type: "Duik",
+          },
+          User: {
+            email: "test.user@hogent.be",
+            firstName: "Test",
+            id: 1,
+            lastName: "User",
+          },
         },
       );
     });

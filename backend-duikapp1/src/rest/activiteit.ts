@@ -30,8 +30,10 @@ import type { IdParams } from "../types/common";
 // Validation
 import Joi from "joi";
 import { checkUserId } from "./user";
-// import validate from "../core/validation";
+// import roles from "../core/roles";
 // import { makeRequireRole, requireAuthentication } from "../core/auth";
+// import validate from "../core/validation";
+import { requireAuthentication } from "../core/auth";
 // import roles from "../core/roles";
 
 // import { sendEmail } from "../core/mailer";
@@ -147,8 +149,6 @@ const getAllActiviteiten = async (ctx: KoaContext) => {
 
 getAllActiviteiten.validationScheme = null;
 
-
-
 /**
  * @swagger
  * /api/activiteiten/inschrijvingen:
@@ -175,11 +175,10 @@ const getAllInschrijvingen = async (ctx: KoaContext) => {
   ctx.body = {
     items: await activiteitService.getAllInschrijvingen(Number(ctx.state.session.userId), ctx.state.session.roles),
   };
+  ctx.status = 200;
 };
 
 getAllInschrijvingen.validationScheme = null;
-
-
 
 /**
  * @swagger
@@ -216,7 +215,6 @@ getActiviteitById.validationScheme = {
     id: Joi.number().required(),
   },
 };
-
 
 /**
  * @swagger
@@ -264,7 +262,6 @@ getInsById.validationScheme = {
     id: Joi.number().integer().positive(),
   },
 };
-
 
 // const getInschrijvingById = async (ctx: Context) => {
 //   ctx.body = await activiteitService.getInschrijvingById(ctx.params.id);
@@ -325,7 +322,6 @@ createActiviteit.validationScheme = {
   },
 };
 
-
 /**
  * @swagger
  * /api/inschrijvingen:
@@ -370,9 +366,6 @@ createInschrijving.validationScheme = {
     datum: Joi.date(),
   },
 };
-
-
-
 
 /**
  * @swagger
@@ -426,7 +419,6 @@ updateActiviteit.validationScheme = {
   },
 };
 
-
 /**
  * @swagger
  * /api/inschrijvingen/{id}:
@@ -478,8 +470,6 @@ updateInschrijving.validationScheme = {
   },
 };
 
-
-
 /**
  * @swagger
  * /api/activiteiten/{id}:
@@ -513,7 +503,6 @@ deleteActiviteit.validationScheme = {
   },
 };
 
-
 /**
  * @swagger
  * /api/inschrijvingen/{id}:
@@ -544,7 +533,6 @@ const deleteInschrijving = async (ctx: KoaContext<void, IdParams>) => {
   ctx.status = 204;
 };
 
-
 export default (parent: KoaRouter) => {
   const router = new Router<DuikAppState, DuikAppContext>({
     prefix: "/activiteiten",
@@ -552,7 +540,7 @@ export default (parent: KoaRouter) => {
 
   // const requireAdmin = makeRequireRole(roles.ADMIN);
 
-  // router.use(requireAuthentication);
+  router.use(requireAuthentication);
   // inschrijvingen
   router.get("/inschrijvingen", getAllInschrijvingen);
   router.get("/inschrijvingen/:id", getInsById);
@@ -565,7 +553,6 @@ export default (parent: KoaRouter) => {
   router.post("/",  createActiviteit);
   router.put("/:id",checkUserId, updateActiviteit);
   router.delete("/:id",deleteActiviteit);
-
 
   parent.use(router.routes()).use(router.allowedMethods());
 };

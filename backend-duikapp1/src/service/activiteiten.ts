@@ -79,15 +79,22 @@ export const deleteById = async (id: number) => {
   });
 };
 
-
 export const getAllInschrijvingen = async (userId: number, roles: string[]): Promise<Inschrijving[]> => {
-  return await prisma.inschrijving.findMany({
+  const items = await prisma.inschrijving.findMany({
     where: roles.includes(Role.ADMIN)? {} : {userId: userId},
     include: {
-      User: true,
+      User: {
+        select: {
+          id: true,
+          firstName: true,
+          lastName: true,
+          email: true,
+        },
+      },
       Activiteit: true,
     },
   });
+  return items;
 };
 
 export const getInschrijvingById = async (id: number, userId: number, roles: string[]): Promise<Inschrijving> => {
@@ -99,9 +106,16 @@ export const getInschrijvingById = async (id: number, userId: number, roles: str
         ...extraFilter,
       },
       include: {
-        User: true,
+        User: {
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            email: true,
+          },
+        },
         Activiteit: true,
-      }
+      },
     });
 
   if (!inschrijving)
@@ -211,4 +225,4 @@ export const deleteInschrijvingById = async (id: number, userId: number): Promis
   } catch (error) {
     throw handleDBError(error);
   }
-}
+};
