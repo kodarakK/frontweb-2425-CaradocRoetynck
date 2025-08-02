@@ -56,7 +56,7 @@ export const create = async ({
     },
   });
 
-  await sendEmail();
+  await sendEmail("Er is een nieuwe activiteit aangemaakt!",`Activiteit details: ${JSON.stringify(act)}`);
   return act;
 };
 

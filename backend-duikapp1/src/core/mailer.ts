@@ -1,6 +1,6 @@
 import nodemailer from 'nodemailer';
 
-export async function sendEmail() {
+export async function sendEmail(title: string, gekregenBody: string) {
   const testAccount = await nodemailer.createTestAccount();
 
   const transporter = nodemailer.createTransport({
@@ -16,8 +16,8 @@ export async function sendEmail() {
   const info = await transporter.sendMail({
     from: '"duikschool ADDalton" <sender@example.com>', 
     to: "bar@example.com, baz@example.com", 
-    subject: "niewe activitiet",
-    html: "Er is een nieuwe activiteit aangemaakt!",
+    subject: `${title}`,
+    html: `${gekregenBody}`,
   });
 
   console.log("Message sent: %s", info.messageId);

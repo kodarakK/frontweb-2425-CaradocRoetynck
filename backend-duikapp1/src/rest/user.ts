@@ -432,18 +432,18 @@ export default (parent: KoaRouter) => {
 
   router.get('/me/inschrijvingen',
     requireAuthentication,
-    // validate(getInschrijvingByUserId.validationScheme),
+    validate(getInschrijvingByUserId.validationScheme),
     getInschrijvingByUserId,
   );
 
   router.get('/me/leningen',
     requireAuthentication,
-    // validate(getInschrijvingByUserId.validationScheme),
+    validate(getInschrijvingByUserId.validationScheme),
     getLeningByUserId,
   );
 
   router.post('/',
-    //validate(createUser.validationScheme),
+    validate(createUser.validationScheme),
     createUser,
   );
 
