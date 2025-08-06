@@ -1,6 +1,16 @@
 import ServiceError from '../core/serviceError';
 import { prisma } from '../data/index';
 import type { Item } from '../types/item';
+import type { Ontlening } from '../types/ontlening';
+
+const publicUser = {
+  select: {
+    id: true,
+    firstName: true,
+    lastName: true,
+    email: true,
+  },
+};
 
 export const getAll = async (): Promise<Item[]> => {
   return await prisma.item.findMany();
@@ -71,4 +81,30 @@ export const deleteById = async (id: number) => {
   //   throw new Error('Item not found');
 
   (await prisma.item.delete({ where: { id: Number(id) } }));
+};
+
+export const getAllLeningen = async () : Promise<Ontlening[]> => {
+  return await prisma.ontlening.findMany({
+    include: {
+      User: publicUser,
+      Item: true,
+    },    
+  });
+};
+
+export const getLeningenById = async (id: number): Promise<Ontlening> => {
+  const ontlening = await prisma.ontlening.findUnique({
+    where: {
+      id: id,
+    },
+    include: {
+      User: publicUser,
+      Item: true,
+    },
+  });
+
+  if (!ontlening)
+    throw ServiceError.notFound('No ontlening with this id exists');
+  
+  return ontlening;
 };
