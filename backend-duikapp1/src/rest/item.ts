@@ -1,21 +1,36 @@
 import Router from '@koa/router';
 import * as itemService from '../service/items';
-import type { DuikAppContext, DuikAppState, KoaContext, KoaRouter } from '../types/koa';
-import type { 
-  CreateItemRequest, 
-  CreateItemResponse, 
-  GetAllItemsResponse, 
-  GetItemByIdResponse, 
-  Item, 
-  UpdateItemRequest, 
-  UpdateItemResponse, 
+import type {
+  DuikAppContext,
+  DuikAppState,
+  KoaContext,
+  KoaRouter,
+} from '../types/koa';
+import type {
+  CreateItemRequest,
+  CreateItemResponse,
+  GetAllItemsResponse,
+  GetItemByIdResponse,
+  Item,
+  UpdateItemRequest,
+  UpdateItemResponse,
 } from '../types/item';
+import type {
+  CreateOntleningRequest,
+  CreateOntleningResponse,
+  GetAllOntleningenResponse,
+  GetOntleningByIdResponse,
+  OntleningDelete,
+} from '../types/ontlening';
 import type { IdParams } from '../types/common';
 import Joi from 'joi';
 import validate from '../core/validation';
+import { makeRequireRole, requireAuthentication } from '../core/auth';
+import roles from '../core/roles';
+import { checkUserId } from './user';
 
 /**
- * 
+ *
  * @swagger
  * tags:
  *   name: Items
@@ -90,18 +105,18 @@ import validate from '../core/validation';
  */
 
 /**
- * 
+ *
  * @swagger
  * /api/items:
  *   get:
- *     summary: Get all items 
+ *     summary: Get all items
  *     tags:
- *       - Items 
+ *       - Items
  *     security:
  *       - bearerAuth: []
  *     responses:
  *       200:
- *         description: List of items 
+ *         description: List of items
  *         content:
  *           application/json:
  *             schema:
@@ -110,7 +125,7 @@ import validate from '../core/validation';
  *         $ref: '#/components/responses/400BadRequest'
  *       401:
  *         $ref: '#/components/responses/401Unauthorized'
- 
+
  */
 
 const getAllItems = async (ctx: KoaContext<GetAllItemsResponse>) => {
@@ -122,8 +137,39 @@ const getAllItems = async (ctx: KoaContext<GetAllItemsResponse>) => {
 getAllItems.validationScheme = null;
 
 /**
- * 
- * @swagger 
+ * @swagger
+ * /api/leningen:
+ *   get:
+ *     summary: Retrieve a list of all leningen
+ *     tags: [Leningen]
+ *     responses:
+ *       200:
+ *         description: A list of leningen
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 items:
+ *                   type: array
+ *                   items:
+ *                     $ref: '#/components/schemas/Lening'
+ *       400:
+ *         $ref: '#/components/responses/400BadRequest'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ */
+const getAllLeningen = async (ctx: KoaContext<GetAllOntleningenResponse>) => {
+  ctx.body = {
+    items: await itemService.getAllLeningen(),
+  };
+};
+
+getAllLeningen.validationScheme = null;
+
+/**
+ *
+ * @swagger
  * /api/items/{id}:
  *   get:
  *     summary: Get a single item
@@ -135,7 +181,7 @@ getAllItems.validationScheme = null;
  *       - $ref: "#/components/parameters/idParam"
  *     responses:
  *       200:
- *         description: The requested item 
+ *         description: The requested item
  *         content:
  *           application/json:
  *             schema:
@@ -146,11 +192,11 @@ getAllItems.validationScheme = null;
  *         $ref: '#/components/responses/401Unauthorized'
  *       404:
  *         $ref: '#/components/responses/404NotFound'
- 
+
  */
 
 const getItemById = async (ctx: KoaContext<GetItemByIdResponse, IdParams>) => {
-  const item =  await itemService.getById(Number(ctx.params.id));
+  const item = await itemService.getById(Number(ctx.params.id));
   ctx.body = {
     items: item,
   };
@@ -164,18 +210,61 @@ getItemById.validationScheme = {
 
 /**
  * @swagger
+ * /api/leningen/{id}:
+ *   get:
+ *     summary: Retrieve a lening by ID
+ *     tags: [Leningen]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         schema:
+ *           type: integer
+ *           format: int32
+ *         required: true
+ *         description: The lening ID
+ *     responses:
+ *       200:
+ *         description: A single lening
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 items:
+ *                   $ref: '#/components/schemas/Lening'
+ *       400:
+ *         $ref: '#/components/responses/400BadRequest'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ */
+const getLeningById = async (
+  ctx: KoaContext<GetOntleningByIdResponse, IdParams>,
+) => {
+  ctx.body = {
+    items: await itemService.getLeningenById(Number(ctx.params.id)),
+  };
+};
+
+getLeningById.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive(),
+  },
+};
+
+/**
+ * @swagger
  * /api/items:
  *   post:
- *     summary: Create a new item 
+ *     summary: Create a new item
  *     tags:
- *       - Items 
+ *       - Items
  *     security:
  *       - bearerAuth: []
  *     requestBody:
  *       $ref: "#/components/requestBodies/Item"
  *     responses:
  *       200:
- *         description: The created item 
+ *         description: The created item
  *         content:
  *           application/json:
  *             schema:
@@ -187,19 +276,17 @@ getItemById.validationScheme = {
  */
 
 const createItem = async (
-  ctx: KoaContext<CreateItemResponse, void, CreateItemRequest>, 
+  ctx: KoaContext<CreateItemResponse, void, CreateItemRequest>,
 ) => {
-  const newItem: Item = await itemService.create(
-    {
-      ...ctx.request.body,
-      type: ctx.request.body.type,
-      liter: Number(ctx.request.body.liter),
-      druk: Number(ctx.request.body.druk),
-      isNitrox: Boolean(ctx.request.body.isNitrox),
-      isJeugd: Boolean(ctx.request.body.isJeugd),
-      isOctopus: Boolean(ctx.request.body.isOctopus),
-    },
-  );
+  const newItem: Item = await itemService.create({
+    ...ctx.request.body,
+    type: ctx.request.body.type,
+    liter: Number(ctx.request.body.liter),
+    druk: Number(ctx.request.body.druk),
+    isNitrox: Boolean(ctx.request.body.isNitrox),
+    isJeugd: Boolean(ctx.request.body.isJeugd),
+    isOctopus: Boolean(ctx.request.body.isOctopus),
+  });
   ctx.body = {
     items: {
       ...newItem,
@@ -221,9 +308,56 @@ createItem.validationScheme = {
 
 /**
  * @swagger
+ * /api/leningen:
+ *   post:
+ *     summary: Create a new lening
+ *     tags: [Leningen]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/CreateOntleningRequest'
+ *     responses:
+ *       201:
+ *         description: The created lening
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/CreateOntleningResponse'
+ *       400:
+ *         $ref: '#/components/responses/400BadRequest'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ */
+const createLening = async (
+  ctx: KoaContext<CreateOntleningResponse, void, CreateOntleningRequest>,
+) => {
+  const newLening = await itemService.createOntlening({
+    itemId: Number(ctx.request.body.itemId),
+    userId: Number(ctx.state.session.userId),
+    startDate: new Date(ctx.request.body.startDate),
+    endDate: new Date(ctx.request.body.endDate),
+  });
+  ctx.body = {
+    newLening,
+  };
+  ctx.status = 201;
+};
+
+createLening.validationScheme = {
+  body: {
+    itemId: Joi.number().integer().positive().required(),
+    startDate: Joi.date().required(),
+    endDate: Joi.date().required(),
+  },
+};
+
+/**
+ * @swagger
  * /api/items/{id}:
  *   put:
- *     summary: Update an existing item 
+ *     summary: Update an existing item
  *     tags:
  *       - Items
  *     security:
@@ -234,7 +368,7 @@ createItem.validationScheme = {
  *       $ref: "#/components/requestBodies/Item"
  *     responses:
  *       200:
- *         description: The updated item 
+ *         description: The updated item
  *         content:
  *           application/json:
  *             schema:
@@ -248,20 +382,17 @@ createItem.validationScheme = {
  */
 
 const updateItem = async (
-  ctx: KoaContext<UpdateItemResponse, IdParams, UpdateItemRequest>, 
+  ctx: KoaContext<UpdateItemResponse, IdParams, UpdateItemRequest>,
 ) => {
-  const item = await itemService.updateById(
-    Number(ctx.params.id),
-    {
-      ... ctx.request.body, 
-      id: Number(ctx.params.id),
-      liter: Number(ctx.request.body.liter),
-      druk: Number(ctx.request.body.druk),
-      isNitrox: Boolean(ctx.request.body.isNitrox),
-      isJeugd: Boolean(ctx.request.body.isJeugd),
-      isOctopus: Boolean(ctx.request.body.isOctopus),
-    },
-  );
+  const item = await itemService.updateById(Number(ctx.params.id), {
+    ...ctx.request.body,
+    id: Number(ctx.params.id),
+    liter: Number(ctx.request.body.liter),
+    druk: Number(ctx.request.body.druk),
+    isNitrox: Boolean(ctx.request.body.isNitrox),
+    isJeugd: Boolean(ctx.request.body.isJeugd),
+    isOctopus: Boolean(ctx.request.body.isOctopus),
+  });
   ctx.body = {
     items: item,
   };
@@ -284,9 +415,70 @@ updateItem.validationScheme = {
 
 /**
  * @swagger
+ * /api/leningen/{id}:
+ *   put:
+ *     summary: Update a lening by ID
+ *     tags: [Leningen]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         schema:
+ *           type: integer
+ *           format: int32
+ *         required: true
+ *         description: The lening ID
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/CreateOntleningRequest'
+ *     responses:
+ *       200:
+ *         description: The updated lening
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 items:
+ *                   $ref: '#/components/schemas/CreateOntleningResponse'
+ *       400:
+ *         $ref: '#/components/responses/400BadRequest'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ */
+const updateLening = async (
+  ctx: KoaContext<CreateOntleningResponse, IdParams, CreateOntleningRequest>,
+) => {
+  ctx.body = {
+    items: await itemService.updateOntleningById(Number(ctx.params.id), {
+      ...ctx.request.body,
+      itemId: Number(ctx.request.body.itemId),
+      userId: Number(ctx.request.body.userId),
+      startDate: new Date(ctx.request.body.startDate),
+      endDate: new Date(ctx.request.body.endDate),
+    }),
+  };
+};
+
+updateLening.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive(),
+  },
+  body: {
+    itemId: Joi.number().integer().positive(),
+    userId: Joi.number().integer().positive(),
+    startDate: Joi.date(),
+    endDate: Joi.date(),
+  },
+};
+
+/**
+ * @swagger
  * /api/items/{id}:
  *   delete:
- *     summary: Delete an item 
+ *     summary: Delete an item
  *     tags:
  *       - Items
  *     security:
@@ -304,9 +496,7 @@ updateItem.validationScheme = {
  *         $ref: '#/components/responses/404NotFound'
  */
 
-const deleteItem = async (
-  ctx: KoaContext<void, IdParams>, 
-) => {
+const deleteItem = async (ctx: KoaContext<void, IdParams>) => {
   ctx.body = await itemService.deleteById(ctx.params.id);
 };
 
@@ -316,36 +506,93 @@ deleteItem.validationScheme = {
   },
 };
 
+/**
+ * @swagger
+ * /api/leningen/{id}:
+ *   delete:
+ *     summary: Delete a lening by ID
+ *     tags: [Leningen]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         schema:
+ *           type: integer
+ *           format: int32
+ *         required: true
+ *         description: The lening ID
+ *     responses:
+ *       204:
+ *         description: No content
+ *       400:
+ *         $ref: '#/components/responses/400BadRequest'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ */
+const deleteOntleningById = async (
+  ctx: KoaContext<OntleningDelete, IdParams>,
+) => {
+  ctx.body = await itemService.deleteOntleningById(ctx.params.id);
+  ctx.status = 204;
+};
+deleteOntleningById.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive(),
+  },
+};
 export default (parent: KoaRouter) => {
   const router = new Router<DuikAppState, DuikAppContext>({ prefix: '/items' });
 
-  // const requireAdmin = makeRequireRole(roles.ADMIN);
+  const requireAdmin = makeRequireRole(roles.ADMIN);
 
-  router.get('/', 
-    validate(getAllItems.validationScheme),
-    getAllItems,
+  router.use(requireAuthentication);
+
+  router.get(
+    '/leningen/',
+    validate(getAllLeningen.validationScheme),
+    requireAdmin,
+    getAllLeningen,
+  );
+  router.get(
+    '/leningen/:id',
+    validate(getLeningById.validationScheme),
+    checkUserId,
+    getLeningById,
   );
 
-  router.get('/:id', 
-    validate(getItemById.validationScheme),
-    getItemById,
+  router.post(
+    '/leningen/',
+    validate(createLening.validationScheme),
+    createLening,
   );
 
-  router.post('/',
-    validate(createItem.validationScheme),
-    createItem,
+  router.put(
+    '/leningen/:id',
+    validate(updateLening.validationScheme),
+    checkUserId,
+    updateLening,
   );
 
-  router.put('/:id',
+  router.delete(
+    '/leningen/:id',
+    validate(deleteOntleningById.validationScheme),
+    checkUserId,
+    deleteOntleningById,
+  );
+
+  router.get('/', validate(getAllItems.validationScheme), getAllItems);
+
+  router.get('/:id', validate(getItemById.validationScheme), getItemById);
+
+  router.post('/', validate(createItem.validationScheme), createItem);
+
+  router.put(
+    '/:id',
     validate(updateItem.validationScheme),
     // makeRequireRole(roles.ADMIN),
     updateItem,
   );
 
-  router.delete('/:id',
-    validate(deleteItem.validationScheme),
-    deleteItem,
-  );
+  router.delete('/:id', validate(deleteItem.validationScheme), deleteItem);
 
   parent.use(router.routes()).use(router.allowedMethods());
 };
