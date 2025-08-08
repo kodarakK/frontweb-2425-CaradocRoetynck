@@ -137,37 +137,6 @@ const getAllItems = async (ctx: KoaContext<GetAllItemsResponse>) => {
 getAllItems.validationScheme = null;
 
 /**
- * @swagger
- * /api/leningen:
- *   get:
- *     summary: Retrieve a list of all leningen
- *     tags: [Leningen]
- *     responses:
- *       200:
- *         description: A list of leningen
- *         content:
- *           application/json:
- *             schema:
- *               type: object
- *               properties:
- *                 items:
- *                   type: array
- *                   items:
- *                     $ref: '#/components/schemas/Lening'
- *       400:
- *         $ref: '#/components/responses/400BadRequest'
- *       401:
- *         $ref: '#/components/responses/401Unauthorized'
- */
-const getAllLeningen = async (ctx: KoaContext<GetAllOntleningenResponse>) => {
-  ctx.body = {
-    items: await itemService.getAllLeningen(),
-  };
-};
-
-getAllLeningen.validationScheme = null;
-
-/**
  *
  * @swagger
  * /api/items/{id}:
@@ -203,49 +172,6 @@ const getItemById = async (ctx: KoaContext<GetItemByIdResponse, IdParams>) => {
 };
 
 getItemById.validationScheme = {
-  params: {
-    id: Joi.number().integer().positive(),
-  },
-};
-
-/**
- * @swagger
- * /api/leningen/{id}:
- *   get:
- *     summary: Retrieve a lening by ID
- *     tags: [Leningen]
- *     parameters:
- *       - in: path
- *         name: id
- *         schema:
- *           type: integer
- *           format: int32
- *         required: true
- *         description: The lening ID
- *     responses:
- *       200:
- *         description: A single lening
- *         content:
- *           application/json:
- *             schema:
- *               type: object
- *               properties:
- *                 items:
- *                   $ref: '#/components/schemas/Lening'
- *       400:
- *         $ref: '#/components/responses/400BadRequest'
- *       401:
- *         $ref: '#/components/responses/401Unauthorized'
- */
-const getLeningById = async (
-  ctx: KoaContext<GetOntleningByIdResponse, IdParams>,
-) => {
-  ctx.body = {
-    items: await itemService.getLeningenById(Number(ctx.params.id)),
-  };
-};
-
-getLeningById.validationScheme = {
   params: {
     id: Joi.number().integer().positive(),
   },
@@ -303,53 +229,6 @@ createItem.validationScheme = {
     isNitrox: Joi.boolean().required(),
     isJeugd: Joi.boolean().required(),
     isOctopus: Joi.boolean().required(),
-  },
-};
-
-/**
- * @swagger
- * /api/leningen:
- *   post:
- *     summary: Create a new lening
- *     tags: [Leningen]
- *     requestBody:
- *       required: true
- *       content:
- *         application/json:
- *           schema:
- *             $ref: '#/components/schemas/CreateOntleningRequest'
- *     responses:
- *       201:
- *         description: The created lening
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/CreateOntleningResponse'
- *       400:
- *         $ref: '#/components/responses/400BadRequest'
- *       401:
- *         $ref: '#/components/responses/401Unauthorized'
- */
-const createLening = async (
-  ctx: KoaContext<CreateOntleningResponse, void, CreateOntleningRequest>,
-) => {
-  const newLening = await itemService.createOntlening({
-    itemId: Number(ctx.request.body.itemId),
-    userId: Number(ctx.state.session.userId),
-    startDate: new Date(ctx.request.body.startDate),
-    endDate: new Date(ctx.request.body.endDate),
-  });
-  ctx.body = {
-    newLening,
-  };
-  ctx.status = 201;
-};
-
-createLening.validationScheme = {
-  body: {
-    itemId: Joi.number().integer().positive().required(),
-    startDate: Joi.date().required(),
-    endDate: Joi.date().required(),
   },
 };
 
@@ -415,10 +294,242 @@ updateItem.validationScheme = {
 
 /**
  * @swagger
- * /api/leningen/{id}:
+ * /api/items/{id}:
+ *   delete:
+ *     summary: Delete an item
+ *     tags:
+ *       - Items
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - $ref: "#/components/parameters/idParam"
+ *     responses:
+ *       204:
+ *         description: No response, the delete was successful
+ *       400:
+ *         $ref: '#/components/responses/400BadRequest'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ *       404:
+ *         $ref: '#/components/responses/404NotFound'
+ */
+
+const deleteItem = async (ctx: KoaContext<void, IdParams>) => {
+  ctx.body = await itemService.deleteById(ctx.params.id);
+};
+
+deleteItem.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive(),
+  },
+};
+
+/**
+ * @swagger
+ * components:
+ *   schemas:
+ *     Lening:
+ *       type: object
+ *       properties:
+ *         id:
+ *           type: integer
+ *           format: int32
+ *           description: The lening ID
+ *         itemId:
+ *           type: integer
+ *           format: int32
+ *           description: The item ID
+ *         userId:
+ *           type: integer
+ *           format: int32
+ *           description: The user ID
+ *         startDate:
+ *           type: string
+ *           format: date-time
+ *           description: The start date of the lening
+ *         endDate:
+ *           type: string
+ *           format: date-time
+ *           description: The end date of the lening
+ *     CreateOntleningRequest:
+ *       type: object
+ *       properties:
+ *         itemId:
+ *           type: integer
+ *           format: int32
+ *           description: The item ID
+ *         userId:
+ *           type: integer
+ *           format: int32
+ *           description: The user ID
+ *         startDate:
+ *           type: string
+ *           format: date-time
+ *           description: The start date of the lening
+ *         endDate:
+ *           type: string
+ *           format: date-time
+ *           description: The end date of the lening
+ *     CreateOntleningResponse:
+ *       type: object
+ *       properties:
+ *         id:
+ *           type: integer
+ *           format: int32
+ *           description: The lening ID
+ *         itemId:
+ *           type: integer
+ *           format: int32
+ *           description: The item ID
+ *         userId:
+ *           type: integer
+ *           format: int32
+ *           description: The user ID
+ *         startDate:
+ *           type: string
+ *           format: date-time
+ *           description: The start date of the lening
+ *         endDate:
+ *           type: string
+ *           format: date-time
+ *           description: The end date of the lening
+ */
+
+/**
+ * @swagger
+ * /api/items/leningen:
+ *   get:
+ *     summary: Retrieve a list of all leningen
+ *     tags: [Leningen]
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: A list of leningen
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 items:
+ *                   type: array
+ *                   items:
+ *                     $ref: '#/components/schemas/Lening'
+ *       400:
+ *         $ref: '#/components/responses/400BadRequest'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ */
+const getAllLeningen = async (ctx: KoaContext<GetAllOntleningenResponse>) => {
+  ctx.body = {
+    items: await itemService.getAllLeningen(),
+  };
+};
+
+getAllLeningen.validationScheme = null;
+
+/**
+ * @swagger
+ * /api/items/leningen/{id}:
+ *   get:
+ *     summary: Retrieve a lening by ID
+ *     tags: [Leningen]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         schema:
+ *           type: integer
+ *           format: int32
+ *         required: true
+ *         description: The lening ID
+ *     responses:
+ *       200:
+ *         description: A single lening
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 items:
+ *                   $ref: '#/components/schemas/Lening'
+ *       400:
+ *         $ref: '#/components/responses/400BadRequest'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ */
+const getLeningById = async (
+  ctx: KoaContext<GetOntleningByIdResponse, IdParams>,
+) => {
+  ctx.body = {
+    items: await itemService.getLeningenById(Number(ctx.params.id)),
+  };
+};
+
+getLeningById.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive(),
+  },
+};
+
+/**
+ * @swagger
+ * /api/items/leningen:
+ *   post:
+ *     summary: Create a new lening
+ *     tags: [Leningen]
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/CreateOntleningRequest'
+ *     responses:
+ *       201:
+ *         description: The created lening
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/CreateOntleningResponse'
+ *       400:
+ *         $ref: '#/components/responses/400BadRequest'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ */
+const createLening = async (
+  ctx: KoaContext<CreateOntleningResponse, void, CreateOntleningRequest>,
+) => {
+  const newLening = await itemService.createOntlening({
+    itemId: Number(ctx.request.body.itemId),
+    userId: Number(ctx.state.session.userId),
+    startDate: new Date(ctx.request.body.startDate),
+    endDate: new Date(ctx.request.body.endDate),
+  });
+  ctx.body = {
+    newLening,
+  };
+  ctx.status = 201;
+};
+
+createLening.validationScheme = {
+  body: {
+    itemId: Joi.number().integer().positive().required(),
+    startDate: Joi.date().required(),
+    endDate: Joi.date().required(),
+  },
+};
+
+/**
+ * @swagger
+ * /api/items/leningen/{id}:
  *   put:
  *     summary: Update a lening by ID
  *     tags: [Leningen]
+ *     security:
+ *       - bearerAuth: []
  *     parameters:
  *       - in: path
  *         name: id
@@ -476,42 +587,12 @@ updateLening.validationScheme = {
 
 /**
  * @swagger
- * /api/items/{id}:
- *   delete:
- *     summary: Delete an item
- *     tags:
- *       - Items
- *     security:
- *       - bearerAuth: []
- *     parameters:
- *       - $ref: "#/components/parameters/idParam"
- *     responses:
- *       204:
- *         description: No response, the delete was successful
- *       400:
- *         $ref: '#/components/responses/400BadRequest'
- *       401:
- *         $ref: '#/components/responses/401Unauthorized'
- *       404:
- *         $ref: '#/components/responses/404NotFound'
- */
-
-const deleteItem = async (ctx: KoaContext<void, IdParams>) => {
-  ctx.body = await itemService.deleteById(ctx.params.id);
-};
-
-deleteItem.validationScheme = {
-  params: {
-    id: Joi.number().integer().positive(),
-  },
-};
-
-/**
- * @swagger
- * /api/leningen/{id}:
+ * /api/items/leningen/{id}:
  *   delete:
  *     summary: Delete a lening by ID
  *     tags: [Leningen]
+ *     security:
+ *       - bearerAuth: []
  *     parameters:
  *       - in: path
  *         name: id
@@ -547,7 +628,7 @@ export default (parent: KoaRouter) => {
   router.use(requireAuthentication);
 
   router.get(
-    '/leningen/',
+    '/leningen',
     validate(getAllLeningen.validationScheme),
     requireAdmin,
     getAllLeningen,
@@ -560,7 +641,7 @@ export default (parent: KoaRouter) => {
   );
 
   router.post(
-    '/leningen/',
+    '/leningen',
     validate(createLening.validationScheme),
     createLening,
   );
@@ -579,9 +660,19 @@ export default (parent: KoaRouter) => {
     deleteOntleningById,
   );
 
-  router.get('/', validate(getAllItems.validationScheme), getAllItems);
+  router.get(
+    '/',
+    validate(getAllItems.validationScheme),
+    checkUserId,
+    getAllItems,
+  );
 
-  router.get('/:id', validate(getItemById.validationScheme), getItemById);
+  router.get(
+    '/:id',
+    validate(getItemById.validationScheme),
+    checkUserId,
+    getItemById,
+  );
 
   router.post('/', validate(createItem.validationScheme), createItem);
 

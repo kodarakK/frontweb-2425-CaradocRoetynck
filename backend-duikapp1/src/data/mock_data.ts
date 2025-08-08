@@ -3,81 +3,81 @@ export const ITEMS = [
     id: 1,
     type: 'Jacket',
     maat: 'xl',
-    liter: undefined,
-    druk: undefined,
-    isNitrox: undefined,
+    liter: 0,
+    druk: 0,
+    isNitrox: false,
     isJeugd: false,
-    isOctopus: undefined,
+    isOctopus: false,
   },
   {
     id: 2,
     type: 'Jacket',
     maat: 'xl',
-    liter: undefined,
-    druk: 200,
-    isNitrox: undefined,
+    liter: 0,
+    druk: 0,
+    isNitrox: false,
     isJeugd: false,
-    isOctopus: undefined,
+    isOctopus: false,
   },
 
   {
     id: 3,
     type: 'Jacket',
     maat: 'xl',
-    liter: undefined,
-    druk: undefined,
-    isNitrox: undefined,
+    liter: 0,
+    druk: 0,
+    isNitrox: false,
     isJeugd: false,
-    isOctopus: undefined,
+    isOctopus: false,
   },
 
   {
     id: 4,
     type: 'Fles',
-    maat: undefined,
+    maat: '',
     liter: 12,
     druk: 200,
     isNitrox: false,
     isJeugd: false,
-    isOctopus: undefined,
+    isOctopus: false,
   },
   {
     id: 7,
     type: 'Fles',
-    maat: undefined,
+    maat: '',
     liter: 12,
     druk: 200,
     isNitrox: true,
     isJeugd: false,
-    isOctopus: undefined,
+    isOctopus: false,
   },
   {
     id: 5,
     type: 'Fles',
-    maat: undefined,
+    maat: '',
     liter: 7,
     druk: 200,
     isNitrox: false,
     isJeugd: true,
-    isOctopus: undefined,
+    isOctopus: false,
   },
 
   {
     id: 6,
     type: 'Fles',
-    maat: undefined,
+    maat: '',
     liter: 5,
     druk: 200,
     isNitrox: false,
     isJeugd: true,
-    isOctopus: undefined,
+    isOctopus: false,
   },
 
   {
     id: 8,
     type: 'Ontspanner',
-    maat: undefined,
-    liter: undefined,
+    maat: '',
+    liter: 0,
     druk: 200,
     isNitrox: false,
     isJeugd: true,
@@ -87,56 +87,31 @@ export const ITEMS = [
   {
     id: 9,
     type: 'Ontspanner',
-    maat: undefined,
-    liter: undefined,
+    maat: '',
+    liter: 0,
     druk: 300,
     isNitrox: false,
     isJeugd: false,
     isOctopus: false,
   },
-
 ];
 
 export const LENINGEN = [
   {
     id: 1,
-    vanDate: '2021-05-08T00:00:00.000Z',
-    totDate: '2021-06-08T00:00:00.000Z',
-    user: {
-      voornaam: 'mock',
-      achternaam: 'data',
-      id: 1,
-    },
-    item: {
-      id: 4,
-      type: 'Fles',
-      maat: undefined,
-      liter: 12,
-      isNitrox: true,
-      isJeugd: false,
-      isOctopus: undefined,
-    },
+    userId: 1,
+    itemId: 1,
+    startDate: new Date('2025-01-01'),
+    endDate: new Date('2025-01-02'),
   },
   {
     id: 2,
-    vanDate: '2021-05-08T00:00:00.000Z',
-    user: {
-      voornaam: 'mock',
-      achternaam: 'data',
-      id: 1,
-    },
-    item: {
-      id: 3,
-      type: 'Jacket',
-      maat: 'xl',
-      liter: undefined,
-      isNitrox: undefined,
-      isJeugd: false,
-      isOctopus: undefined,
-    },
+    userId: 2,
+    itemId: 2,
+    startDate: new Date('2025-01-01'),
+    endDate: new Date('2025-01-02'),
   },
 ];
-
 export const ACTIVITEITEN = [
   {
     id: 1,
@@ -208,7 +183,6 @@ export const ACTIVITEITEN = [
     aantalPlaatsen: 10,
     isJeugd: true,
   },
-
 ];
 
 export const INSCHRIJVINGEN = [
@@ -278,7 +252,6 @@ export const INSCHRIJVINGEN = [
     userId: 1,
     datum: '2021-05-08T00:00:00.000Z',
   },
-
 ];
 
 export const USERS = [

@@ -2,11 +2,62 @@ import type supertest from 'supertest';
 import withServer from '../helpers/withServer';
 import { login, loginAdmin } from '../helpers/login';
 import { prisma } from '../../src/data';
-import { LENINGEN } from '../../src/data/mock_data';
+import { LENINGEN, ITEMS } from '../../src/data/mock_data';
+
+const EXPECTED_OUTPUT_GET_ALL = {
+  items: [
+    {
+      id: 1,
+      userId: 1,
+      itemId: 1,
+      startDate: '2025-01-01T00:00:00.000Z',
+      endDate: '2025-01-02T00:00:00.000Z',
+      User: {
+        id: 1,
+        firstName: 'Test',
+        lastName: 'User',
+        email: 'test.user@hogent.be',
+      },
+      Item: {
+        id: 1,
+        type: 'Jacket',
+        liter: 0,
+        druk: 0,
+        maat: 'xl',
+        isJeugd: false,
+        isNitrox: false,
+        isOctopus: false,
+      },
+    },
+    {
+      id: 2,
+      userId: 2,
+      itemId: 2,
+      startDate: '2025-01-01T00:00:00.000Z',
+      endDate: '2025-01-02T00:00:00.000Z',
+      User: {
+        id: 2,
+        firstName: 'Admin',
+        lastName: 'User',
+        email: 'admin.user@hogent.be',
+      },
+      Item: {
+        id: 2,
+        type: 'Jacket',
+        liter: 0,
+        druk: 0,
+        maat: 'xl',
+        isJeugd: false,
+        isNitrox: false,
+        isOctopus: false,
+      },
+    },
+  ],
+};
 
 describe('leningen', () => {
   let request: supertest.Agent;
-  // let authHeader: string;
+  let authHeader: string;
   let authHeaderAdmin: string;
 
   withServer((r) => {
@@ -14,8 +65,9 @@ describe('leningen', () => {
   });
 
   beforeAll(async () => {
-    // authHeader = await login(request);
+    authHeader = await login(request);
     authHeaderAdmin = await loginAdmin(request);
+    await prisma.item.createMany({ data: ITEMS });
     await prisma.ontlening.createMany({ data: LENINGEN });
   });
 
@@ -27,7 +79,21 @@ describe('leningen', () => {
         .get(url)
         .set('Authorization', authHeaderAdmin);
       expect(response.status).toBe(200);
-      expect(response.body).toEqual({ items: [...LENINGEN] });
+      expect(response.body).toEqual({
+        items: [...EXPECTED_OUTPUT_GET_ALL.items],
+      });
+    });
+  });
+
+  describe(`GET ${url}/1`, () => {
+    it('should 200 and return lening 1', async () => {
+      const response = await request
+        .get(`${url}/1`)
+        .set('Authorization', authHeader);
+      expect(response.status).toBe(200);
+      expect(response.body).toEqual({
+        items: EXPECTED_OUTPUT_GET_ALL.items[0],
+      });
     });
   });
 });

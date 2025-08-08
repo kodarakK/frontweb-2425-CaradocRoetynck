@@ -1,6 +1,6 @@
 export default {
   failOnErrors: true,
-  apis: ['./src/rest/*.ts','./src/rest/*.js'],
+  apis: ['./src/rest/*.ts', './src/rest/*.js'],
   definition: {
     openapi: '3.0.0',
     info: {
@@ -13,6 +13,9 @@ export default {
         url: 'https://spdx.org/licenses/MIT.html',
       },
     },
-    servers: [{ url: ['http://localhost:9000/','https://ccr-duikapp-api.onrender.com']}],
+    servers: [
+      { url: ['http://localhost:9000/'] },
+      { url: ['https://ccr-duikapp-api.onrender.com'] },
+    ],
   },
 };

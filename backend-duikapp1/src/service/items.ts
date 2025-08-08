@@ -13,7 +13,7 @@ const publicUser = {
 };
 
 export const getAll = async (): Promise<Item[]> => {
-  return await prisma.item.findMany();
+  return await prisma.item.findMany({});
 };
 
 export const getById = async (id: number): Promise<Item> => {
@@ -84,11 +84,6 @@ export const updateById = async (
 };
 
 export const deleteById = async (id: number) => {
-  // const item = await prisma.item.findUnique({ where: { id: id } });
-
-  // if (!item)
-  //   throw new Error('Item not found');
-
   await prisma.item.delete({ where: { id: Number(id) } });
 };
 
@@ -116,6 +111,22 @@ export const getLeningenById = async (id: number): Promise<Ontlening> => {
     throw ServiceError.notFound('No ontlening with this id exists');
 
   return ontlening;
+};
+
+export const getLeningByUser = async (userId: number): Promise<Ontlening[]> => {
+  const lening = await prisma.ontlening.findMany({
+    where: {
+      userId: userId,
+    },
+    include: {
+      User: publicUser,
+      Item: true,
+    },
+  });
+
+  if (!lening) throw ServiceError.notFound('No Inschrijving with this userid');
+
+  return lening;
 };
 
 export const createOntlening = async ({

@@ -1,9 +1,10 @@
-import Router from "@koa/router";
-import * as userService from "../service/users";
-import * as inschrijvingService from "../service/inschrijvingen";
+import Router from '@koa/router';
+import * as userService from '../service/users';
+import * as itemService from '../service/items';
+import * as activiteitService from '../service/activiteiten';
 
-import type { DuikAppContext, DuikAppState } from "../types/koa";
-import type { KoaContext, KoaRouter } from "../types/koa";
+import type { DuikAppContext, DuikAppState } from '../types/koa';
+import type { KoaContext, KoaRouter } from '../types/koa';
 import type {
   CreateUserRequest,
   // CreateUserResponse,
@@ -14,16 +15,15 @@ import type {
   // PublicUser,
   UpdateUserRequest,
   UpdateUserResponse,
-} from "../types/user";
-import type { IdParams } from "../types/common";
-import Joi from "joi";
-import validate from "../core/validation";
-import { requireAuthentication, makeRequireRole } from "../core/auth";
-import Role from "../core/roles";
-import type { Next } from "koa";
-import type { GetAllInschrijvingResponse } from "../types/inschrijving";
-import type { GetAllOntleningenResponse } from "../types/ontlening";
-import * as leningService from "../service/leningen";
+} from '../types/user';
+import type { IdParams } from '../types/common';
+import Joi from 'joi';
+import validate from '../core/validation';
+import { requireAuthentication, makeRequireRole } from '../core/auth';
+import Role from '../core/roles';
+import type { Next } from 'koa';
+import type { GetAllInschrijvingResponse } from '../types/inschrijving';
+import type { GetAllOntleningenResponse } from '../types/ontlening';
 
 /**
  * @swagger
@@ -71,7 +71,7 @@ import * as leningService from "../service/leningen";
  *           type: string
  *           description: The user's name
  *     UpdateUserResponse:
-  *       type: object
+ *       type: object
  *       properties:
  *         id:
  *           type: integer
@@ -193,15 +193,22 @@ getAllUsers.validationScheme = null;
  *       404:
  *         $ref: '#/components/responses/404NotFound'
  */
-const getUserById = async (ctx: KoaContext<GetUserByIdResponse, GetUserRequest>) => {
-  const user = await userService.getById(ctx.params.id === "me" ? ctx.state.session.userId : Number(ctx.params.id));
+const getUserById = async (
+  ctx: KoaContext<GetUserByIdResponse, GetUserRequest>,
+) => {
+  const user = await userService.getById(
+    ctx.params.id === 'me' ? ctx.state.session.userId : Number(ctx.params.id),
+  );
   ctx.status = 200;
   ctx.body = user;
 };
 
 getUserById.validationScheme = {
   params: {
-    id: Joi.alternatives().try(Joi.number().integer().positive(), Joi.string().valid("me")),
+    id: Joi.alternatives().try(
+      Joi.number().integer().positive(),
+      Joi.string().valid('me'),
+    ),
   },
 };
 
@@ -229,13 +236,15 @@ const getInschrijvingByUserId = async (
   ctx: KoaContext<GetAllInschrijvingResponse>,
 ) => {
   ctx.body = {
-    items: await inschrijvingService.getByUser(ctx.state.session.userId),
+    items: await activiteitService.getInschijvingByUser(
+      ctx.state.session.userId,
+    ),
   };
 };
 
 getInschrijvingByUserId.validationScheme = {
   params: {
-    id: Joi.string().valid("me").required(),
+    id: Joi.string().valid('me').required(),
   },
 };
 
@@ -263,13 +272,13 @@ const getLeningByUserId = async (
   ctx: KoaContext<GetAllOntleningenResponse>,
 ) => {
   ctx.body = {
-    items: await leningService.getByUser(ctx.state.session.userId),
+    items: await itemService.getLeningByUser(ctx.state.session.userId),
   };
 };
 
 getInschrijvingByUserId.validationScheme = {
   params: {
-    id: Joi.string().valid("me").required(),
+    id: Joi.string().valid('me').required(),
   },
 };
 
@@ -352,8 +361,13 @@ createUser.validationScheme = {
  *       404:
  *         $ref: '#/components/responses/404NotFound'
  */
-const updateUser = async (ctx: KoaContext<UpdateUserResponse, IdParams, UpdateUserRequest>) => {
-  const updatedUser = await userService.updateById(Number(ctx.params.id), ctx.request.body);
+const updateUser = async (
+  ctx: KoaContext<UpdateUserResponse, IdParams, UpdateUserRequest>,
+) => {
+  const updatedUser = await userService.updateById(
+    Number(ctx.params.id),
+    ctx.request.body,
+  );
   ctx.status = 200;
   ctx.body = updatedUser;
 };
@@ -401,12 +415,17 @@ const deleteUser = async (ctx: KoaContext<void, IdParams>) => {
   ctx.status = 204;
 };
 
-export const checkUserId = async (ctx: KoaContext<unknown, GetUserRequest>, next: Next) => {
+export const checkUserId = async (
+  ctx: KoaContext<unknown, GetUserRequest>,
+  next: Next,
+) => {
   const { userId, roles } = ctx.state.session;
   const { id } = ctx.params;
 
   if (id != 'me' && id != userId && !roles.includes(Role.ADMIN)) {
-    return ctx.throw(403, 'You are not allowed to view this information', { code: "FORBIDDEN" });
+    return ctx.throw(403, 'You are not allowed to view this information', {
+      code: 'FORBIDDEN',
+    });
   }
 
   return next();
@@ -417,48 +436,41 @@ export default (parent: KoaRouter) => {
 
   const requireRoleAdmin = makeRequireRole(Role.ADMIN);
 
-  router.get('/',
-    requireAuthentication,
-    requireRoleAdmin,
-    getAllUsers,
-  );
+  router.get('/', requireAuthentication, requireRoleAdmin, getAllUsers);
 
-  router.get('/:id',
+  router.get(
+    '/:id',
     requireAuthentication,
     checkUserId,
     validate(getUserById.validationScheme),
     getUserById,
   );
 
-  router.get('/me/inschrijvingen',
+  router.get(
+    '/me/inschrijvingen',
     requireAuthentication,
     validate(getInschrijvingByUserId.validationScheme),
     getInschrijvingByUserId,
   );
 
-  router.get('/me/leningen',
+  router.get(
+    '/me/leningen',
     requireAuthentication,
     validate(getInschrijvingByUserId.validationScheme),
     getLeningByUserId,
   );
 
-  router.post('/',
-    validate(createUser.validationScheme),
-    createUser,
-  );
+  router.post('/', validate(createUser.validationScheme), createUser);
 
-  router.put('/:id',
+  router.put(
+    '/:id',
     requireAuthentication,
     checkUserId,
     validate(updateUser.validationScheme),
     updateUser,
   );
 
-  router.delete('/:id',
-    requireAuthentication,
-    checkUserId,
-    deleteUser,
-  );
+  router.delete('/:id', requireAuthentication, checkUserId, deleteUser);
 
   parent.use(router.routes()).use(router.allowedMethods());
 };
