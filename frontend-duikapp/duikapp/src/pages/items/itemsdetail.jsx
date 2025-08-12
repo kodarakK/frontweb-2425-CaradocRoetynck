@@ -11,12 +11,16 @@ const ItemsDetail = ({ id, type, maat, liter, druk, isNitrox, isJeugd, isOctopus
         <>
           <Jacket {...{ maat, isJeugd }} />
           <table>
-            <td>
-              <Link to={`/admin/inventaris/edit/${id}`} className='btn btn-primary'>Edit</Link>
-            </td>
-            <td>
-              <Link to={`/leningen/add/${id}`} className='btn btn-primary'>Leen uit</Link>
-            </td>
+            <tbody>
+              <tr>
+                <td>
+                  <Link to={`/admin/inventaris/edit/${id}`} className='btn btn-primary'>Edit</Link>
+                </td>
+                <td>
+                  <Link to={`/leningen/add/${id}`} className='btn btn-primary'>Leen uit</Link>
+                </td>
+              </tr>
+            </tbody>
           </table>
         </>
       );
@@ -28,12 +32,14 @@ const ItemsDetail = ({ id, type, maat, liter, druk, isNitrox, isJeugd, isOctopus
           <Fles {...{ liter, druk, isNitrox, isJeugd }} />
           <table>
             <tbody>
-              <td>
-                <Link to={`/admin/inventaris/edit/${id}`} className='btn btn-primary'>Edit</Link>
-              </td>
-              <td>
-                <Link to={`/leningen/add/${id}`} className='btn btn-primary'>Leen uit</Link>
-              </td>
+              <tr>
+                <td>
+                  <Link to={`/admin/inventaris/edit/${id}`} className='btn btn-primary'>Edit</Link>
+                </td>
+                <td>
+                  <Link to={`/leningen/add/${id}`} className='btn btn-primary'>Leen uit</Link>
+                </td>
+              </tr>
             </tbody>
           </table>
         </>
@@ -45,12 +51,16 @@ const ItemsDetail = ({ id, type, maat, liter, druk, isNitrox, isJeugd, isOctopus
         <>
           <Ontspanner {...{ druk, id, isJeugd, isNitrox, isOctopus }} />
           <table>
-            <td>
-              <Link to={`/admin/inventaris/edit/${id}`} className='btn btn-primary'>Edit</Link>
-            </td>
-            <td>
-              <Link to={`/leningen/add/${id}`} className='btn btn-primary'>Leen uit</Link>
-            </td>
+            <tbody>
+              <tr>
+                <td>
+                  <Link to={`/admin/inventaris/edit/${id}`} className='btn btn-primary'>Edit</Link>
+                </td>
+                <td>
+                  <Link to={`/leningen/add/${id}`} className='btn btn-primary'>Leen uit</Link>
+                </td>
+              </tr>
+            </tbody>
           </table>
         </>
       );
@@ -61,12 +71,16 @@ const ItemsDetail = ({ id, type, maat, liter, druk, isNitrox, isJeugd, isOctopus
         <>
           <Item {...{ id, type, maat, liter, druk, isNitrox, isJeugd, isOctopus }} />
           <table>
-            <td>
-              <Link to={`/admin/inventaris/edit/${id}`} className='btn btn-primary'>Edit</Link>
-            </td>
-            <td>
-              <Link to={`/leningen/edit/${id}`} className='btn btn-primary'>Leen uit</Link>
-            </td>
+            <tbody>
+              <tr>
+                <td>
+                  <Link to={`/admin/inventaris/edit/${id}`} className='btn btn-primary'>Edit</Link>
+                </td>
+                <td>
+                  <Link to={`/leningen/edit/${id}`} className='btn btn-primary'>Leen uit</Link>
+                </td>
+              </tr>
+            </tbody>
           </table>
         </>
       );

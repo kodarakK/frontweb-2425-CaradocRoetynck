@@ -1,18 +1,21 @@
 import useSWR from 'swr';
 import useSWRMutation from 'swr/mutation';
-import { getAll, getById, save } from '../../api'; // 👈 1
-import AsyncData from '../../components/AsyncData'; 
+import { getAll, getById, save } from '../../api';
+import AsyncData from '../../components/AsyncData';
 import ItemForm from '../../components/items/ItemForm.jsx';
 import { useParams } from 'react-router-dom';
 
 export default function AddOrEditItem() {
-  const {id } = useParams();
+  const { id } = useParams();
 
   const {
-    data: item,
-    error: itemsError,
-    isLoading: itemsLoading,
-  } = useSWR(`items/${id}`, getById);
+    data,
+    error: itemError,
+    isLoading: itemLoading,
+  } = useSWR(id ? `items/${id}` : null, getById);
+
+  // Veilig uitlezen van item
+  const item = data && data.data && data.data.items ? data.data.items : {};
 
   const {
     trigger: saveItem,
@@ -22,12 +25,13 @@ export default function AddOrEditItem() {
 
   return (
     <>
-      <h1>Voeg item toe</h1>
-
-      <AsyncData error={itemsError} loading={itemsLoading}>
-        <ItemForm saveItem={saveItem} items={item} />
+      <h1>{id ? 'Edit Item' : 'Voeg item toe'}</h1>
+      <AsyncData
+        error={itemError || saveError}
+        loading={itemLoading || saveLoading}
+      >
+        <ItemForm saveItem={saveItem} item={item} />
       </AsyncData>
     </>
   );
 }
-  

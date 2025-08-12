@@ -1,5 +1,6 @@
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
+import { mutate } from 'swr';
 
 export default function SchrijfIn({
   activeit,
@@ -18,14 +19,18 @@ export default function SchrijfIn({
   });
 
   const onSubmit = async (data) => {
-    const saveInsch = await saveInschrijving({
-      activiteitId: activeit.id,
-      datum: new Date(),
-    },
-    {
-      throwOnError: false,
-      onSucces: () => navigate('/activiteiten'),
-    },
+    await saveInschrijving(
+      {
+        activiteitId: activeit.id,
+        datum: new Date(),
+      },
+      {
+        throwOnError: false,
+        onSuccess: () => {
+          mutate('users/me/inschrijvingen');
+          navigate('/activiteiten');
+        },
+      },
     );
   };
 

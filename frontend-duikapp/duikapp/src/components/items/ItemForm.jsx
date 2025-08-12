@@ -1,137 +1,185 @@
-import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
+import { Formik, Field, Form } from 'formik';
+import * as Yup from 'yup';
+import { useEffect } from 'react';
 
-export default function ItemForm({ items, saveItem }) {
+const itemTypes = ['Fles', 'Jacket', 'Ontspanner'];
+const maten = ['S', 'M', 'L', 'XL'];
+
+const validationSchema = Yup.object().shape({
+  type: Yup.string()
+    .oneOf(itemTypes, 'Type is ongeldig')
+    .required('Type is verplicht'),
+  maat: Yup.string().notRequired(),
+  liter: Yup.number()
+    .typeError('Liter moet een getal zijn')
+    .min(0, 'Liter moet positief zijn')
+    .required('Liter is verplicht'),
+  druk: Yup.number()
+    .typeError('Druk moet een getal zijn')
+    .min(0, 'Druk moet positief zijn')
+    .required('Druk is verplicht'),
+  isNitrox: Yup.boolean(),
+  isJeugd: Yup.boolean(),
+  isOctopus: Yup.boolean(),
+});
+
+export default function ItemForm({ item = {}, saveItem }) {
   const navigate = useNavigate();
-
-  const item = items.items;
-
-  const { register, handleSubmit, formState: {isValid}} = useForm({
-    mode: 'onBlur',
-    values: {
-      type: item?.type || '',
-      maat: item?.maat || '',
-      liter: item?.liter || 0,
-      druk: item?.druk || 0,
-      isNitrox: item?.isNitrox || false,
-      isJeugd: item?.isJeugd || false,
-      isOctopus: item?.isOctopus || false,
-    },
-  });
-
   console.log(item);
 
-  // const itemTypes = [...new Set(items.map(({ type }) => type))];
-  const itemTypes = ['Fles', 'Jacket', 'Ontspanner'];
-  const maten = ['S', 'M', 'L', 'XL'];
+  const initialValues = {
+    type: item.type || '',
+    maat: item.maat || '',
+    liter: item.liter || '',
+    druk: item.druk || '',
+    isNitrox: item.isNitrox || false,
+    isJeugd: item.isJeugd || false,
+    isOctopus: item.isOctopus || false,
+  };
 
-  const onSubmit = async (data) => {
-    if (!isValid) return;
-
-    await saveItem({
-      id: item?.id,
-      ...data,
-    }, {
-      throwOnError: true,
-      onSuccess: () => navigate('/admin/inventaris'),
-    });
+  const onSubmit = async (values, { setSubmitting }) => {
+    await saveItem(
+      {
+        id: item?.id,
+        ...values,
+      },
+      {
+        throwOnError: true,
+        onSuccess: () => navigate('/admin/inventaris'),
+      },
+    );
+    setSubmitting(false);
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="w-50 mb-3">
-      <div className="mb-3">
-        <label htmlFor="type" className="form-label">
-          Type
-        </label>
-        <select
-          {...register('type')}
-          id="type"
-          className="form-select"
-          required
-        >
-          <option value="" disabled>
-            -- Selecteer een type --
-          </option>
-          {itemTypes.map((type) => (
-            <option value={type}>{type}</option>
-          ))}
-        </select>
-      </div>
-      <div className="mb-3">
-        <label htmlFor="maat" className="form-label">
-          Maat
-        </label>
-        {/* <input type='text' id='maat' {...register("maat")} /> */}
-        <select
-          {...register('maat')}
-          id="maat"
-          className="form-select"
-          required
-        >
-          <option value="" disabled>
-            -- Selecteer een maat --
-          </option>
-          {maten.map((type) => (
-            <option value={type}>{type}</option>
-          ))}
-        </select>
-      </div>
-      <div className="mb-3">
-        <label htmlFor="liter" className="form-label">
-          Liter
-        </label>
-        <input
-          type="number"
-          id="liter"
-          className="form-control"
-          {...register('liter')}
-        />
-      </div>
-      <div className="mb-3">
-        <label htmlFor="druk" className="form-label">
-          Druk
-        </label>
-        <input
-          type="number"
-          id="druk"
-          className="form-control"
-          {...register('druk')}
-        />
-      </div>
-      <div className="mb-3 form-check">
-        <label htmlFor="isNitrox" className="form-label">
-          Is Nitrox
-        </label>
-        <input
-          type="checkbox"
-          id="isNitrox"
-          className="form-check-input"
-          {...register('isNitrox')}
-        />
-      </div>
-      <div className="mb-3 form-check">
-        <label htmlFor="isJeugd" className="form-label">
-          Is Jeugd
-        </label>
-        <input
-          type="checkbox"
-          id="isJeugd"
-          className="form-check-input"
-          {...register('isJeugd')}
-        />
-      </div>
-      <div className="mb-3 form-check">
-        <label htmlFor="isOctopus" className="form-label">
-          Is Octopus
-        </label>
-        <input
-          type="checkbox"
-          id="isOctopus"
-          className="form-check-input"
-          {...register('isOctopus')}
-        />
-      </div>
-      <button type="submit">Submit</button>
-    </form>
+    <Formik
+      initialValues={initialValues}
+      validationSchema={validationSchema}
+      onSubmit={onSubmit}
+    >
+      {({ values, errors, touched, isSubmitting, isValid, setFieldValue }) => {
+        console.log({ values, errors, touched, isSubmitting, isValid });
+
+        // Reset maat als type Fles of Ontspanner is
+        useEffect(() => {
+          if ((values.type === 'Fles' || values.type === 'Ontspanner') && values.maat !== '') {
+            setFieldValue('maat', '');
+          }
+        }, [values.type, values.maat, setFieldValue]);
+
+        return (
+          <Form className="w-50 mb-3">
+            <div className="mb-3">
+              <label htmlFor="type" className="form-label">
+                Type
+              </label>
+              <Field as="select" name="type" id="type" className="form-select">
+                <option value="" disabled>
+                  -- Selecteer een type --
+                </option>
+                {itemTypes.map((type) => (
+                  <option key={type} value={type}>
+                    {type}
+                  </option>
+                ))}
+              </Field>
+              {touched.type && errors.type && (
+                <div className="text-danger">{errors.type}</div>
+              )}
+            </div>
+            {values.type !== 'Fles' && values.type !== 'Ontspanner' && (
+              <div className="mb-3">
+                <label htmlFor="maat" className="form-label">
+                  Maat
+                </label>
+                <Field
+                  as="select"
+                  name="maat"
+                  id="maat"
+                  className="form-select"
+                >
+                  <option value="" disabled>
+                    -- Selecteer een maat --
+                  </option>
+                  {maten.map((maat) => (
+                    <option key={maat} value={maat}>
+                      {maat}
+                    </option>
+                  ))}
+                </Field>
+                {touched.maat && errors.maat && (
+                  <div className="text-danger">{errors.maat}</div>
+                )}
+              </div>
+            )}
+            <div className="mb-3">
+              <label htmlFor="liter" className="form-label">
+                Liter
+              </label>
+              <Field
+                name="liter"
+                id="liter"
+                type="number"
+                className="form-control"
+              />
+              {touched.liter && errors.liter && (
+                <div className="text-danger">{errors.liter}</div>
+              )}
+            </div>
+            <div className="mb-3">
+              <label htmlFor="druk" className="form-label">
+                Druk
+              </label>
+              <Field
+                name="druk"
+                id="druk"
+                type="number"
+                className="form-control"
+              />
+              {touched.druk && errors.druk && (
+                <div className="text-danger">{errors.druk}</div>
+              )}
+            </div>
+            <div className="mb-3 form-check">
+              <label htmlFor="isNitrox" className="form-label">
+                Is Nitrox
+              </label>
+              <Field
+                name="isNitrox"
+                id="isNitrox"
+                type="checkbox"
+                className="form-check-input"
+              />
+            </div>
+            <div className="mb-3 form-check">
+              <label htmlFor="isJeugd" className="form-label">
+                Is Jeugd
+              </label>
+              <Field
+                name="isJeugd"
+                id="isJeugd"
+                type="checkbox"
+                className="form-check-input"
+              />
+            </div>
+            <div className="mb-3 form-check">
+              <label htmlFor="isOctopus" className="form-label">
+                Is Octopus
+              </label>
+              <Field
+                name="isOctopus"
+                id="isOctopus"
+                type="checkbox"
+                className="form-check-input"
+              />
+            </div>
+            <button type="submit" disabled={isSubmitting}>
+              Submit
+            </button>
+          </Form>
+        );
+      }}
+    </Formik>
   );
 }

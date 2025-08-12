@@ -40,8 +40,7 @@ export const deleteById = async (url, { arg: id }) => {
 };
 
 export const getById = async (url) => {
-  const { data } = await axios.get(url);
-  return data;
+  return await axios.get(url);
 };
 
 export const save = async (url, { arg: { id, ...data } }) => {

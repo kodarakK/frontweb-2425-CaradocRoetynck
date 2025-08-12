@@ -225,7 +225,11 @@ createItem.validationScheme = {
     type: Joi.string().required(),
     liter: Joi.number().integer().positive().required(),
     druk: Joi.number().integer().positive().required(),
-    maat: Joi.string().required(),
+    maat: Joi.string().allow('', null).when('type', {
+      is: 'jacket',
+      then: Joi.optional(),
+      otherwise: Joi.valid('', null)
+    }),
     isNitrox: Joi.boolean().required(),
     isJeugd: Joi.boolean().required(),
     isOctopus: Joi.boolean().required(),
@@ -285,7 +289,11 @@ updateItem.validationScheme = {
     type: Joi.string(),
     liter: Joi.number().integer().positive(),
     druk: Joi.number().integer().positive(),
-    maat: Joi.string(),
+    maat: Joi.string().allow('', null).when('type', {
+      is: 'jacket',
+      then: Joi.optional(),
+      otherwise: Joi.valid('', null)
+    }),
     isNitrox: Joi.boolean(),
     isJeugd: Joi.boolean(),
     isOctopus: Joi.boolean(),

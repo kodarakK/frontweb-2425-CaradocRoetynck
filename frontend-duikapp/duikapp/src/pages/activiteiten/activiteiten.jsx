@@ -6,13 +6,14 @@ import AsyncData from '../../components/AsyncData.jsx';
 import { Link } from 'react-router-dom';
 import { useMemo, useState } from 'react';
 import ActiviteitenLijst from './ActiviteitenLijst.jsx';
+import Loader from '../../components/Loader.jsx';
 
 export default function ActiviteitenWrapper() {
   const {
     data: inschrijvingen = [],
     isLoadingInschrijving,
     errorInschrijving,
-  } = useSWR('users/me/inschrijvingen', getByUserID);
+  } = useSWR('users/me/inschrijvingen', getAll);
   const {
     data: activiteiten = [],
     isLoading,
@@ -30,11 +31,14 @@ export default function ActiviteitenWrapper() {
   );
 
   const { trigger: saveInschrijving, error: saveInsError } = useSWRMutation(
-    'inschrijvingen',
+    'activiteiten/inschrijvingen',
     save,
   );
 
   const ingeschrevenActiviteiten = inschrijvingen.map((i) => i.Activiteit);
+  // inschrijvingen.foreach((i) => console.log(i));
+
+  // if (isLoadingInschrijving) return <Loader />;
 
   return (
     <>
@@ -45,7 +49,12 @@ export default function ActiviteitenWrapper() {
           Voeg Activiteit toe
         </Link>
       </div>
-      <AsyncData loading={isLoading} error={error || deleteError || saveError || saveInsError || errorInschrijving}>
+      <AsyncData
+        loading={isLoading || isLoadingInschrijving}
+        error={
+          error || deleteError || saveError || saveInsError || errorInschrijving
+        }
+      >
         <ActiviteitenLijst
           activiteiten={activiteiten}
           handleDeleteActiviteit={deleteActiviteit}

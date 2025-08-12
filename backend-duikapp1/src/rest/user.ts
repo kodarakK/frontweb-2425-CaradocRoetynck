@@ -242,11 +242,7 @@ const getInschrijvingByUserId = async (
   };
 };
 
-getInschrijvingByUserId.validationScheme = {
-  params: {
-    id: Joi.string().valid('me').required(),
-  },
-};
+getInschrijvingByUserId.validationScheme = {};
 
 /**
  * @swagger
@@ -276,11 +272,7 @@ const getLeningByUserId = async (
   };
 };
 
-getInschrijvingByUserId.validationScheme = {
-  params: {
-    id: Joi.string().valid('me').required(),
-  },
-};
+getLeningByUserId.validationScheme = {};
 
 /**
  * @swagger

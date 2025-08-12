@@ -4,7 +4,8 @@ import { useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/auth';
 import Error from '../components/Error';
-import { Link }from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { Formik } from 'formik';
 
 const validationRules = {
   email: {
@@ -50,7 +51,7 @@ export default function Login() {
 
   return (
     <>
-      <FormProvider {...methods}>
+      {/* <FormProvider {...methods}>
         <div className="container">
           <form
             className="d-flex flex-column"
@@ -97,7 +98,57 @@ export default function Login() {
             </div>
           </form>
         </div>
-      </FormProvider>
+      </FormProvider> */}
+      <Formik
+        initialValues={{ email: '', wachtwoord: '' }}
+        validate={(values) => {
+          const errors = {};
+
+          if (!values.email) {
+            errors.email = 'Required';
+          } else if (
+            !/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(values.email)
+          ) {
+            errors.email = 'Invalid email address';
+          }
+          return errors;
+        }}
+        onSubmit={(values) => {
+          handleLogin(values);
+        }}
+      >
+        {({
+          values,
+          errors,
+          touched,
+          handleChange,
+          handleBlur,
+          handleSubmit,
+          isSubmitting,
+        }) => (
+          <form onSubmit={handleSubmit}>
+            <input
+              type="email"
+              name="email"
+              onChange={handleChange}
+              onBlur={handleBlur}
+              value={values.email}
+            />
+            {errors.email && touched.email && errors.email}
+            <input
+              type="password"
+              name="password"
+              onChange={handleChange}
+              onBlur={handleBlur}
+              value={values.password}
+            />
+            {errors.password && touched.password && errors.password}
+            <button type="submit" disabled={isSubmitting}>
+              Submit
+            </button>
+          </form>
+        )}
+      </Formik>
       <center>
         <Link to="/register">Nog geen account?</Link>
       </center>

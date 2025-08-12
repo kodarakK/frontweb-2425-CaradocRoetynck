@@ -37,6 +37,13 @@ export const create = async ({
   isJeugd,
   isOctopus,
 }: any) => {
+  // Validatie: maat mag alleen ingevuld zijn bij type 'jacket'
+  if (maat && type !== 'jacket') {
+    throw ServiceError.validationFailed(
+      'Maat mag alleen ingevuld zijn bij type "jacket"',
+    );
+  }
+
   const newItem = {
     type,
     maat,
@@ -63,6 +70,14 @@ export const updateById = async (
 
   if (!item) {
     throw new Error('Item not found');
+  }
+
+  // Validatie: maat mag alleen ingevuld zijn bij type 'jacket'
+  const effectiveType = type || item.type;
+  if (maat != null && maat !== '' && effectiveType !== 'jacket') {
+    throw ServiceError.validationFailed(
+      'Maat mag alleen ingevuld zijn bij type "jacket"',
+    );
   }
 
   const updatedItem = {
