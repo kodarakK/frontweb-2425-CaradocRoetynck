@@ -19,7 +19,7 @@ export default function InschrijvingsLijst() {
   } = useSWR("users/me/inschrijvingen", getAll);
 
   const { trigger: deleteItem, error: deleteError } = useSWRMutation(
-    "inschrijvingen",
+    "activiteiten/inschrijvingen",
     deleteById
   );
 

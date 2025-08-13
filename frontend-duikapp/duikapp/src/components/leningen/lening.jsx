@@ -1,14 +1,15 @@
-import { Link } from 'react-router-dom';
-import ItemsDetail from '../../pages/items/itemsdetail';
-import Item from '../../components/items/item';
-import LeningItemsdetail from '../../pages/leningen/leningItemsdetail';
+import LeningItemsdetail from "../../pages/leningen/leningItemsdetail";
+import { useNavigate } from "react-router-dom";
 
 const Lening = ({ lening, onDelete }) => {
-  const handleDelete = () => {
-    console.log(lening);
-    onDelete(lening.id);
+  const navigate = useNavigate();
+  const handleDelete = async () => {
+    await onDelete(lening.id, {
+      onSuccess: () => {
+        navigate("/leningen");
+      },
+    });
   };
-  // console.log(lening.User);
 
   return (
     <div>
@@ -18,7 +19,7 @@ const Lening = ({ lening, onDelete }) => {
       {/* <Item {...lening.lening.Item} /> */}
       <LeningItemsdetail {...lening.Item} />
       <p>{lening.startDate}</p>
-      <button className='btn btn-primary' onClick={handleDelete}>
+      <button className="btn btn-primary" onClick={handleDelete}>
         verwijder
       </button>
     </div>

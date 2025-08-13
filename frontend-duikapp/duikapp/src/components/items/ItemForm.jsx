@@ -1,24 +1,24 @@
-import { useNavigate } from 'react-router-dom';
-import { Formik, Field, Form } from 'formik';
-import * as Yup from 'yup';
-import { useEffect } from 'react';
+import { useNavigate } from "react-router-dom";
+import { Formik, Field, Form } from "formik";
+import * as Yup from "yup";
+import { useEffect } from "react";
 
-const itemTypes = ['Fles', 'Jacket', 'Ontspanner'];
-const maten = ['S', 'M', 'L', 'XL'];
+const itemTypes = ["Fles", "Jacket", "Ontspanner"];
+const maten = ["S", "M", "L", "XL"];
 
 const validationSchema = Yup.object().shape({
   type: Yup.string()
-    .oneOf(itemTypes, 'Type is ongeldig')
-    .required('Type is verplicht'),
+    .oneOf(itemTypes, "Type is ongeldig")
+    .required("Type is verplicht"),
   maat: Yup.string().notRequired(),
   liter: Yup.number()
-    .typeError('Liter moet een getal zijn')
-    .min(0, 'Liter moet positief zijn')
-    .required('Liter is verplicht'),
+    .typeError("Liter moet een getal zijn")
+    .min(0, "Liter moet positief zijn")
+    .required("Liter is verplicht"),
   druk: Yup.number()
-    .typeError('Druk moet een getal zijn')
-    .min(0, 'Druk moet positief zijn')
-    .required('Druk is verplicht'),
+    .typeError("Druk moet een getal zijn")
+    .min(0, "Druk moet positief zijn")
+    .required("Druk is verplicht"),
   isNitrox: Yup.boolean(),
   isJeugd: Yup.boolean(),
   isOctopus: Yup.boolean(),
@@ -29,10 +29,10 @@ export default function ItemForm({ item = {}, saveItem }) {
   console.log(item);
 
   const initialValues = {
-    type: item.type || '',
-    maat: item.maat || '',
-    liter: item.liter || '',
-    druk: item.druk || '',
+    type: item.type || "",
+    maat: item.maat || "",
+    liter: item.liter || "",
+    druk: item.druk || "",
     isNitrox: item.isNitrox || false,
     isJeugd: item.isJeugd || false,
     isOctopus: item.isOctopus || false,
@@ -46,8 +46,8 @@ export default function ItemForm({ item = {}, saveItem }) {
       },
       {
         throwOnError: true,
-        onSuccess: () => navigate('/admin/inventaris'),
-      },
+        onSuccess: () => navigate("/admin/inventaris"),
+      }
     );
     setSubmitting(false);
   };
@@ -63,8 +63,11 @@ export default function ItemForm({ item = {}, saveItem }) {
 
         // Reset maat als type Fles of Ontspanner is
         useEffect(() => {
-          if ((values.type === 'Fles' || values.type === 'Ontspanner') && values.maat !== '') {
-            setFieldValue('maat', '');
+          if (
+            (values.type === "Fles" || values.type === "Ontspanner") &&
+            values.maat !== ""
+          ) {
+            setFieldValue("maat", "");
           }
         }, [values.type, values.maat, setFieldValue]);
 
@@ -88,7 +91,7 @@ export default function ItemForm({ item = {}, saveItem }) {
                 <div className="text-danger">{errors.type}</div>
               )}
             </div>
-            {values.type !== 'Fles' && values.type !== 'Ontspanner' && (
+            {values.type !== "Fles" && values.type !== "Ontspanner" && (
               <div className="mb-3">
                 <label htmlFor="maat" className="form-label">
                   Maat

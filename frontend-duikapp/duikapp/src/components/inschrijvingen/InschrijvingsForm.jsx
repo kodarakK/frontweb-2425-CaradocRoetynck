@@ -1,18 +1,23 @@
-import { useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from "react-router-dom";
+import { Formik, Field, Form } from "formik";
+import * as Yup from "yup";
 
 const EMPTY_INSCHRIJVING = {
-  userId: 0,
-  activiteitId: 0,
-  datum: new Date(),
+  userId: "",
+  activiteitId: "",
+  datum: new Date().toISOString().slice(0, 10),
 };
 
-const validationRules = {
-  userId: {
-    required: 'User ID is required',
-    min: { value: 1, message: 'User ID mag niet 0 zijn' },
-  },
-};
+const validationSchema = Yup.object().shape({
+  userId: Yup.number()
+    .typeError("User ID moet een getal zijn")
+    .min(1, "User ID mag niet 0 zijn")
+    .required("User ID is verplicht"),
+  activiteitId: Yup.number()
+    .typeError("Activiteit is verplicht")
+    .required("Activiteit is verplicht"),
+  datum: Yup.date().required("Datum is verplicht"),
+});
 
 export default function InschrijvingsForm({
   activiteiten = [],
@@ -22,38 +27,22 @@ export default function InschrijvingsForm({
 }) {
   const navigate = useNavigate();
 
-  const inschrijving = EMPTY_INSCHRIJVING;
-
-  console.log(activiteiten);
-
   const activiteit = activiteiten.find((act) => act.id === Number(id));
-
   const newActiviteit = {
     ...activiteit,
     aantalPlaatsen: activiteit.aantalPlaatsen - 1,
   };
 
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors, isValid },
-  } = useForm({
-    mode: 'onBlur',
-    values: {
-      userId: inschrijving?.userId,
-      activiteitId: inschrijving?.activiteitId,
-      datum: inschrijving?.datum,
-    },
-  });
+  const initialValues = {
+    userId: EMPTY_INSCHRIJVING.userId,
+    activiteitId: activiteit ? activiteit.id : "",
+    datum: EMPTY_INSCHRIJVING.datum,
+  };
 
-  const onSubmit = async (data) => {
-    // console.log('submitted');
-    if (!isValid) return;
-    // console.log(JSON.stringify(data));
-    await saveInschrijving(data, {
+  const onSubmit = async (values, { setSubmitting }) => {
+    await saveInschrijving(values, {
       throwOnError: true,
-      onSuccess: () => navigate('/inschrijvingen'),
+      onSuccess: () => navigate("/inschrijvingen"),
     });
     await updateActiviteit(
       {
@@ -62,63 +51,94 @@ export default function InschrijvingsForm({
       },
       {
         throwOnError: false,
-        onSuccess: () => navigate('/inschrijvingen'),
-      },
+        onSuccess: () => navigate("/inschrijvingen"),
+      }
     );
+    setSubmitting(false);
   };
+
   return (
-    <>
-      <form onSubmit={handleSubmit(onSubmit)} className="w-50 mb-3">
-        {/* user */}
-        <div className="mb-3">
-          <label htmlFor="userId" className="form-label">
-            User ID
-          </label>
-          <input
-            {...register('userId', validationRules.userId)}
-            id="userId"
-            name="userId"
-            type="number"
-            className="form-control"
-            placeholder="User ID"
-            required
-          />
-          {errors.userId && (
-            <div className="form-text text-danger">{errors.userId.message}</div>
-          )}
-        </div>
-        {/* activiteit */}
-        <div className="mb-3">
-          <label htmlFor="activitieten" className="form-label">
-            Activiteit
-          </label>
-          <select
-            {...register('activiteitId')}
-            className="form-select"
-            id="activitieten"
-            name="activiteitId"
-            required
-          >
-            {/* <option value="">Selecteer een activiteit</option> */}
-            {/* activiteiten.find(act => act.id === Number(id)) */}
-            {activiteiten
-              .filter((act) => act.id === Number(id))
-              .map((activiteit) => (
-                <option key={activiteit.id} value={activiteit.id}>
-                  {activiteit.naam}: {activiteit.beschrijving} |{' '}
-                  {new Date(activiteit.datum).toLocaleString()}
-                </option>
-              ))}
-          </select>
-        </div>
-        <div className="clearfix">
-          <div className="btn-group float-end">
-            <button type="submit" className="btn btn-primary">
-              Voeg Toe
-            </button>
+    <Formik
+      initialValues={initialValues}
+      validationSchema={validationSchema}
+      onSubmit={onSubmit}
+    >
+      {({ errors, touched, isSubmitting }) => (
+        <Form className="w-50 mb-3">
+          {/* user */}
+          <div className="mb-3">
+            <label htmlFor="userId" className="form-label">
+              User ID
+            </label>
+            <Field
+              name="userId"
+              id="userId"
+              type="number"
+              className="form-control"
+              placeholder="User ID"
+              required
+            />
+            {touched.userId && errors.userId && (
+              <div className="form-text text-danger">{errors.userId}</div>
+            )}
           </div>
-        </div>
-      </form>
-    </>
+          {/* activiteit */}
+          <div className="mb-3">
+            <label htmlFor="activiteitId" className="form-label">
+              Activiteit
+            </label>
+            <Field
+              as="select"
+              name="activiteitId"
+              id="activiteitId"
+              className="form-select"
+              required
+            >
+              <option value="" disabled>
+                Selecteer een activiteit
+              </option>
+              {activiteiten
+                .filter((act) => act.id === Number(id))
+                .map((activiteit) => (
+                  <option key={activiteit.id} value={activiteit.id}>
+                    {activiteit.naam}: {activiteit.beschrijving} |{" "}
+                    {new Date(activiteit.datum).toLocaleString()}
+                  </option>
+                ))}
+            </Field>
+            {touched.activiteitId && errors.activiteitId && (
+              <div className="form-text text-danger">{errors.activiteitId}</div>
+            )}
+          </div>
+          {/* datum */}
+          <div className="mb-3">
+            <label htmlFor="datum" className="form-label">
+              Datum
+            </label>
+            <Field
+              name="datum"
+              id="datum"
+              type="date"
+              className="form-control"
+              required
+            />
+            {touched.datum && errors.datum && (
+              <div className="form-text text-danger">{errors.datum}</div>
+            )}
+          </div>
+          <div className="clearfix">
+            <div className="btn-group float-end">
+              <button
+                type="submit"
+                className="btn btn-primary"
+                disabled={isSubmitting}
+              >
+                Voeg Toe
+              </button>
+            </div>
+          </div>
+        </Form>
+      )}
+    </Formik>
   );
 }

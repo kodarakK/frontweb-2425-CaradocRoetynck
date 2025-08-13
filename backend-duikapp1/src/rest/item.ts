@@ -1,11 +1,11 @@
-import Router from '@koa/router';
-import * as itemService from '../service/items';
+import Router from "@koa/router";
+import * as itemService from "../service/items";
 import type {
   DuikAppContext,
   DuikAppState,
   KoaContext,
   KoaRouter,
-} from '../types/koa';
+} from "../types/koa";
 import type {
   CreateItemRequest,
   CreateItemResponse,
@@ -14,20 +14,20 @@ import type {
   Item,
   UpdateItemRequest,
   UpdateItemResponse,
-} from '../types/item';
+} from "../types/item";
 import type {
   CreateOntleningRequest,
   CreateOntleningResponse,
   GetAllOntleningenResponse,
   GetOntleningByIdResponse,
   OntleningDelete,
-} from '../types/ontlening';
-import type { IdParams } from '../types/common';
-import Joi from 'joi';
-import validate from '../core/validation';
-import { makeRequireRole, requireAuthentication } from '../core/auth';
-import roles from '../core/roles';
-import { checkUserId } from './user';
+} from "../types/ontlening";
+import type { IdParams } from "../types/common";
+import Joi from "joi";
+import validate from "../core/validation";
+import { makeRequireRole, requireAuthentication } from "../core/auth";
+import roles from "../core/roles";
+import { checkUserId } from "./user";
 
 /**
  *
@@ -202,7 +202,7 @@ getItemById.validationScheme = {
  */
 
 const createItem = async (
-  ctx: KoaContext<CreateItemResponse, void, CreateItemRequest>,
+  ctx: KoaContext<CreateItemResponse, void, CreateItemRequest>
 ) => {
   const newItem: Item = await itemService.create({
     ...ctx.request.body,
@@ -225,11 +225,13 @@ createItem.validationScheme = {
     type: Joi.string().required(),
     liter: Joi.number().integer().positive().required(),
     druk: Joi.number().integer().positive().required(),
-    maat: Joi.string().allow('', null).when('type', {
-      is: 'jacket',
-      then: Joi.optional(),
-      otherwise: Joi.valid('', null)
-    }),
+    maat: Joi.string()
+      .allow("", null)
+      .when("type", {
+        is: "jacket",
+        then: Joi.optional(),
+        otherwise: Joi.valid("", null),
+      }),
     isNitrox: Joi.boolean().required(),
     isJeugd: Joi.boolean().required(),
     isOctopus: Joi.boolean().required(),
@@ -265,7 +267,7 @@ createItem.validationScheme = {
  */
 
 const updateItem = async (
-  ctx: KoaContext<UpdateItemResponse, IdParams, UpdateItemRequest>,
+  ctx: KoaContext<UpdateItemResponse, IdParams, UpdateItemRequest>
 ) => {
   const item = await itemService.updateById(Number(ctx.params.id), {
     ...ctx.request.body,
@@ -289,11 +291,13 @@ updateItem.validationScheme = {
     type: Joi.string(),
     liter: Joi.number().integer().positive(),
     druk: Joi.number().integer().positive(),
-    maat: Joi.string().allow('', null).when('type', {
-      is: 'jacket',
-      then: Joi.optional(),
-      otherwise: Joi.valid('', null)
-    }),
+    maat: Joi.string()
+      .allow("", null)
+      .when("type", {
+        is: "jacket",
+        then: Joi.optional(),
+        otherwise: Joi.valid("", null),
+      }),
     isNitrox: Joi.boolean(),
     isJeugd: Joi.boolean(),
     isOctopus: Joi.boolean(),
@@ -468,7 +472,7 @@ getAllLeningen.validationScheme = null;
  *         $ref: '#/components/responses/401Unauthorized'
  */
 const getLeningById = async (
-  ctx: KoaContext<GetOntleningByIdResponse, IdParams>,
+  ctx: KoaContext<GetOntleningByIdResponse, IdParams>
 ) => {
   ctx.body = {
     items: await itemService.getLeningenById(Number(ctx.params.id)),
@@ -508,7 +512,7 @@ getLeningById.validationScheme = {
  *         $ref: '#/components/responses/401Unauthorized'
  */
 const createLening = async (
-  ctx: KoaContext<CreateOntleningResponse, void, CreateOntleningRequest>,
+  ctx: KoaContext<CreateOntleningResponse, void, CreateOntleningRequest>
 ) => {
   const newLening = await itemService.createOntlening({
     itemId: Number(ctx.request.body.itemId),
@@ -568,7 +572,7 @@ createLening.validationScheme = {
  *         $ref: '#/components/responses/401Unauthorized'
  */
 const updateLening = async (
-  ctx: KoaContext<CreateOntleningResponse, IdParams, CreateOntleningRequest>,
+  ctx: KoaContext<CreateOntleningResponse, IdParams, CreateOntleningRequest>
 ) => {
   ctx.body = {
     items: await itemService.updateOntleningById(Number(ctx.params.id), {
@@ -618,7 +622,7 @@ updateLening.validationScheme = {
  *         $ref: '#/components/responses/401Unauthorized'
  */
 const deleteOntleningById = async (
-  ctx: KoaContext<OntleningDelete, IdParams>,
+  ctx: KoaContext<OntleningDelete, IdParams>
 ) => {
   ctx.body = await itemService.deleteOntleningById(ctx.params.id);
   ctx.status = 204;
@@ -629,69 +633,69 @@ deleteOntleningById.validationScheme = {
   },
 };
 export default (parent: KoaRouter) => {
-  const router = new Router<DuikAppState, DuikAppContext>({ prefix: '/items' });
+  const router = new Router<DuikAppState, DuikAppContext>({ prefix: "/items" });
 
   const requireAdmin = makeRequireRole(roles.ADMIN);
 
   router.use(requireAuthentication);
 
   router.get(
-    '/leningen',
+    "/leningen",
     validate(getAllLeningen.validationScheme),
     requireAdmin,
-    getAllLeningen,
+    getAllLeningen
   );
   router.get(
-    '/leningen/:id',
+    "/leningen/:id",
     validate(getLeningById.validationScheme),
     checkUserId,
-    getLeningById,
+    getLeningById
   );
 
   router.post(
-    '/leningen',
+    "/leningen",
     validate(createLening.validationScheme),
-    createLening,
+    createLening
   );
 
   router.put(
-    '/leningen/:id',
+    "/leningen/:id",
     validate(updateLening.validationScheme),
     checkUserId,
-    updateLening,
+    updateLening
   );
 
   router.delete(
-    '/leningen/:id',
+    "/leningen/:id",
     validate(deleteOntleningById.validationScheme),
     checkUserId,
-    deleteOntleningById,
+    deleteOntleningById
   );
 
   router.get(
-    '/',
+    "/",
     validate(getAllItems.validationScheme),
     checkUserId,
-    getAllItems,
+    getAllItems
   );
 
   router.get(
-    '/:id',
+    "/:id",
     validate(getItemById.validationScheme),
     checkUserId,
-    getItemById,
+    getItemById
   );
 
-  router.post('/', validate(createItem.validationScheme), createItem);
+  router.post("/", validate(createItem.validationScheme), createItem);
 
   router.put(
-    '/:id',
+    "/:id",
     validate(updateItem.validationScheme),
     // makeRequireRole(roles.ADMIN),
-    updateItem,
+    updateItem
   );
 
-  router.delete('/:id', validate(deleteItem.validationScheme), deleteItem);
+  router.delete("/:id", validate(deleteItem.validationScheme), deleteItem);
 
   parent.use(router.routes()).use(router.allowedMethods());
 };

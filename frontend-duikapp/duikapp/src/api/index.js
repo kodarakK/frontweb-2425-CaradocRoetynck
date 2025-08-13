@@ -28,7 +28,8 @@ export const getAll = async (url) => {
 };
 
 export const deleteById = async (url, { arg: id }) => {
-  await axios.delete(`${url}/${id}`);
+  const data = await axios.delete(`${url}/${id}`);
+  return data.status;
 };
 
 export const getById = async (url) => {
