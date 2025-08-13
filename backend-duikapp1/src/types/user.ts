@@ -10,7 +10,7 @@ export interface User extends Entity {
 }
 
 export interface PublicUser
-  extends Pick<User, "id" | "firstName" | "lastName" | "email"> {}
+  extends Pick<User, "id" | "firstName" | "lastName" | "email" | "roles"> {}
 
 export interface UserCreateInput {
   firstName: string;
@@ -47,5 +47,5 @@ export interface LoginResponse {
 }
 
 export interface GetUserRequest {
-  id: number | 'me';
+  id: number | "me";
 }

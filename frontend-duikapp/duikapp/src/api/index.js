@@ -1,13 +1,5 @@
 import axiosRoot from 'axios';
 import { JWT_TOKEN_KEY } from '../contexts/Auth.context';
-// import got from 'got';
-
-// const options = {
-//   headers: {
-//     'Authorization': `Bearer ${localStorage.getItem(JWT_TOKEN_KEY)}`,
-//   },
-//   responseType: 'json',
-// };
 
 const baseUrl = import.meta.env.VITE_API_URL;
 

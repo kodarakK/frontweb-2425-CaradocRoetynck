@@ -1,3 +1,4 @@
+/* eslint-disable @stylistic/comma-dangle */
 import { generateJWT, verifyJWT } from "../core/jwt";
 import { getLogger } from "../core/logging";
 import { hashPassword, verifyPassword } from "../core/password";
@@ -10,7 +11,7 @@ import handleDBError from "./_handleDBErrors";
 import jwt from "jsonwebtoken";
 
 export const checkAndParseSession = async (
-  authHeader?: string,
+  authHeader?: string
 ): Promise<SessionInfo> => {
   // console.log("starting parsing");
   if (!authHeader) {
@@ -38,7 +39,7 @@ export const checkAndParseSession = async (
       throw ServiceError.unauthorized("Log op nieuw in.");
     } else if (error instanceof jwt.JsonWebTokenError) {
       throw ServiceError.unauthorized(
-        `Invalid authentication token: ${error.message}`,
+        `Invalid authentication token: ${error.message}`
       );
     } else {
       throw ServiceError.unauthorized(error.message);
@@ -51,7 +52,7 @@ export const checkRole = (role: string, roles: string[]): void => {
 
   if (!hasPermission) {
     throw ServiceError.forbidden(
-      "You are not allowed to view this part of the application",
+      "You are not allowed to view this part of the application"
     );
   }
 };
@@ -61,11 +62,13 @@ const makeExposedUser = ({
   firstName,
   lastName,
   email,
+  roles = [],
 }: User): PublicUser => ({
   id,
   firstName,
   lastName,
   email,
+  roles,
 });
 
 export const getAll = async (): Promise<PublicUser[]> => {
@@ -111,7 +114,7 @@ export const register = async ({
 
 export const updateById = async (
   id: number,
-  { firstName, lastName, email }: any,
+  { firstName, lastName, email }: any
 ): Promise<PublicUser> => {
   try {
     const user = await prisma.user.update({
@@ -145,23 +148,23 @@ export const deleteById = async (id: number): Promise<void> => {
 
 export const login = async (
   email: string,
-  password: string,
+  password: string
 ): Promise<string> => {
   const user = await prisma.user.findUnique({ where: { email } });
   if (!user)
     throw ServiceError.unauthorized(
-      "the given email and password do not match",
+      "the given email and password do not match"
     );
   const passwordValid = await verifyPassword(password, user.passwordHash);
   if (!passwordValid)
     throw ServiceError.unauthorized(
-      "the given email and password do not match",
+      "the given email and password do not match"
     );
   return await generateJWT(user);
 };
 
-export const getAllEmails = async ()/*: Promise<string[]>*/ => {
+export const getAllEmails = async () /*: Promise<string[]>*/ => {
   const users = await prisma.user.findMany();
-  console.log(users.map((user) => user.email));
-  // return users.map((user) => user.email);
+  // console.log(users.map((user) => user.email));
+  return users.map((user) => user.email);
 };

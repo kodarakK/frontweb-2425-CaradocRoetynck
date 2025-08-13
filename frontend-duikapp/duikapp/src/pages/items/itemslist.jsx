@@ -1,28 +1,29 @@
 // import { useState } from 'react';
 // import { ITEMS } from '../../data/mockdata';
-import { getAll, deleteById } from '../../api';
-import useSWR from 'swr';
-import useSWRMutation from 'swr/mutation';
-import ItemsDetail from './itemsdetail';
-import AsyncData from '../../components/AsyncData';
-import './items.css';
-import { Link } from 'react-router-dom';
-import LeenUit from '../leningen/LeenUit';
+import { getAll, deleteById } from "../../api";
+import useSWR from "swr";
+import useSWRMutation from "swr/mutation";
+import ItemsDetail from "./itemsdetail";
+import AsyncData from "../../components/AsyncData";
+import "./items.css";
+import { Link } from "react-router-dom";
+import LeenUit from "../leningen/LeenUit";
 
-const ItemsList = () => {
-  // const [items, setItems] = useState(ITEMS);
-  const { data: items = [], isLoading, error } = useSWR('items', getAll);
+const ItemsList = ({ user }) => {
+  const { data: items = [], isLoading, error } = useSWR("items", getAll);
 
   const { trigger: deleteItem, error: deleteError } = useSWRMutation(
-    'items',
-    deleteById,
+    "items",
+    deleteById
   );
 
   return (
     <>
-      <Link to="/admin/inventaris/add" className="btn btn-primary">
-        Add Item
-      </Link>
+      {user && user.roles[0] === "admin" && (
+        <Link to="/admin/inventaris/add" className="btn btn-primary">
+          Add Item
+        </Link>
+      )}
       <div className="container">
         {items
           .sort((a, b) => a.type.localeCompare(b.type) || a.id - b.id)
