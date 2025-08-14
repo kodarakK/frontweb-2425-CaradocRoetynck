@@ -47,7 +47,7 @@ export default function Login() {
         });
       }
     },
-    [login, navigate, search]
+    [login, navigate, search],
   );
 
   return (
@@ -81,7 +81,11 @@ export default function Login() {
               {errors.password && touched.password && errors.password}
               <div className="clearfix d-flex justify-content-center">
                 <div className="btn-group">
-                  <button type="submit" disabled={isSubmitting}>
+                  <button
+                    type="submit"
+                    data-cy="loginSubmit"
+                    disabled={isSubmitting}
+                  >
                     Log In
                   </button>
                 </div>
