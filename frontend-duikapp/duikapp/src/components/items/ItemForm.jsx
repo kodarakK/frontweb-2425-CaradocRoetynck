@@ -10,9 +10,9 @@ const validationSchema = Yup.object().shape({
   type: Yup.string()
     .oneOf(itemTypes, "Type is ongeldig")
     .required("Type is verplicht"),
-  maat: Yup.string().notRequired(),
-  liter: Yup.number().notRequired(),
-  druk: Yup.number().notRequired(),
+  maat: Yup.string(),
+  liter: Yup.number(),
+  druk: Yup.number(),
   isNitrox: Yup.boolean(),
   isJeugd: Yup.boolean(),
   isOctopus: Yup.boolean(),
@@ -25,8 +25,8 @@ export default function ItemForm({ item = {}, saveItem }) {
   const initialValues = {
     type: item.type || "",
     maat: item.maat || "",
-    liter: item.liter || "",
-    druk: item.druk || "",
+    liter: item.liter || 0,
+    druk: item.druk || 0,
     isNitrox: item.isNitrox || false,
     isJeugd: item.isJeugd || false,
     isOctopus: item.isOctopus || false,
@@ -63,7 +63,37 @@ export default function ItemForm({ item = {}, saveItem }) {
           ) {
             setFieldValue("maat", "");
           }
-        }, [values.type, values.maat, setFieldValue]);
+          if (
+            values.type === "Jacket" &&
+            (values.liter !== "" || values.druk !== "" || values.isNitrox)
+          ) {
+            setFieldValue("liter", "");
+            setFieldValue("druk", "");
+            setFieldValue("isNitrox", false);
+          }
+          if (
+            values.type === "Ontspanner" &&
+            (values.liter !== "" || values.druk !== "" || values.isNitrox)
+          ) {
+            setFieldValue("liter", "");
+            setFieldValue("druk", "");
+            setFieldValue("isNitrox", false);
+          }
+          if (
+            (values.type === "Jacket" || values.type === "Fles") &&
+            values.isOctopus
+          ) {
+            setFieldValue("isOctopus", false);
+          }
+        }, [
+          values.type,
+          values.maat,
+          values.liter,
+          values.druk,
+          values.isNitrox,
+          values.isOctopus,
+          setFieldValue,
+        ]);
 
         return (
           <Form className="w-50 mb-3">
