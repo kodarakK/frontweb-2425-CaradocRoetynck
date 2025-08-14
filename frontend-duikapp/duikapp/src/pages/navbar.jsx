@@ -29,7 +29,11 @@ export default function Navbar() {
         </div>
         {/* laatste pagina op navbar tijdelijk tegen admin auth */}
         <div className="nav-item my-2 mx-sm-3 my-sm-0">
-          <NavLink className="nav-link" to="/admin/inventaris">
+          <NavLink
+            className="nav-link"
+            to="/admin/inventaris"
+            data-cy="inventaris_btn"
+          >
             Inventaris
           </NavLink>
         </div>

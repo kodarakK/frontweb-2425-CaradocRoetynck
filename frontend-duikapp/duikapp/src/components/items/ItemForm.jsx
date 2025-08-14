@@ -77,7 +77,13 @@ export default function ItemForm({ item = {}, saveItem }) {
               <label htmlFor="type" className="form-label">
                 Type
               </label>
-              <Field as="select" name="type" id="type" className="form-select">
+              <Field
+                as="select"
+                name="type"
+                id="type"
+                className="form-select"
+                data-cy="itemType"
+              >
                 <option value="" disabled>
                   -- Selecteer een type --
                 </option>
@@ -101,6 +107,7 @@ export default function ItemForm({ item = {}, saveItem }) {
                   name="maat"
                   id="maat"
                   className="form-select"
+                  data-cy="itemMaat"
                 >
                   <option value="" disabled>
                     -- Selecteer een maat --
@@ -125,6 +132,7 @@ export default function ItemForm({ item = {}, saveItem }) {
                 id="liter"
                 type="number"
                 className="form-control"
+                data-cy="itemLiter"
               />
               {touched.liter && errors.liter && (
                 <div className="text-danger">{errors.liter}</div>
@@ -139,6 +147,7 @@ export default function ItemForm({ item = {}, saveItem }) {
                 id="druk"
                 type="number"
                 className="form-control"
+                data-cy="itemDruk"
               />
               {touched.druk && errors.druk && (
                 <div className="text-danger">{errors.druk}</div>
@@ -153,6 +162,7 @@ export default function ItemForm({ item = {}, saveItem }) {
                 id="isNitrox"
                 type="checkbox"
                 className="form-check-input"
+                data-cy="itemIsNitrox"
               />
             </div>
             <div className="mb-3 form-check">
@@ -164,6 +174,7 @@ export default function ItemForm({ item = {}, saveItem }) {
                 id="isJeugd"
                 type="checkbox"
                 className="form-check-input"
+                data-cy="itemIsJeugd"
               />
             </div>
             <div className="mb-3 form-check">
@@ -175,9 +186,10 @@ export default function ItemForm({ item = {}, saveItem }) {
                 id="isOctopus"
                 type="checkbox"
                 className="form-check-input"
+                data-cy="itemIsOctopus"
               />
             </div>
-            <button type="submit" disabled={isSubmitting}>
+            <button type="submit" disabled={isSubmitting} data-cy="itemSubmit">
               Submit
             </button>
           </Form>

@@ -29,6 +29,7 @@ Cypress.Commands.add("login", (email, password) => {
     displayName: "login",
   });
 
+  cy.intercept('/api/sessions').as('login');
   cy.visit("http://localhost:5173/login");
 
   cy.get("[data-cy=loginEmail]").clear();
@@ -37,13 +38,8 @@ Cypress.Commands.add("login", (email, password) => {
   cy.get("[data-cy=loginPassword]").clear();
   cy.get("[data-cy=loginPassword]").type(password);
 
-  cy.intercept("http://localhost:9000/api/sessions", (req) => {
-    req.on("response", (res) => {
-      res.setDelay(4000);
-    });
-  }).as("slow_response");
   cy.get("[data-cy=loginSubmit]").click();
-  // cy.wait("@slow_response");
+  cy.wait('@login');
 });
 
 Cypress.Commands.add("logout", () => {

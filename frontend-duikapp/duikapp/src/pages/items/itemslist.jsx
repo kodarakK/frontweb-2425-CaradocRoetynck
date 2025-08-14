@@ -7,7 +7,6 @@ import ItemsDetail from "./itemsdetail";
 import AsyncData from "../../components/AsyncData";
 import "./items.css";
 import { Link } from "react-router-dom";
-import LeenUit from "../leningen/LeenUit";
 
 const ItemsList = ({ user }) => {
   const { data: items = [], isLoading, error } = useSWR("items", getAll);
@@ -34,9 +33,15 @@ const ItemsList = ({ user }) => {
               key={item.id}
             >
               {error ? null : (
-                <div key={item.id}>
-                  <ItemsDetail {...item} onDelete={deleteItem} key={item.id} />
-                </div>
+                <>
+                  <div key={item.id}>
+                    <ItemsDetail
+                      {...item}
+                      onDelete={deleteItem}
+                      key={item.id}
+                    />
+                  </div>
+                </>
               )}
             </AsyncData>
           ))}

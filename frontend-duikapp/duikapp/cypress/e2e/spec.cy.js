@@ -10,8 +10,6 @@ describe("General", () => {
 
   it("should login", () => {
     cy.login("mock@data.be", "12345678");
-
-    // cy.wait("@slow_response");
     cy.get("h1").should("exist");
   });
 });
