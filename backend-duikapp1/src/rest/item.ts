@@ -28,6 +28,7 @@ import validate from "../core/validation";
 import { makeRequireRole, requireAuthentication } from "../core/auth";
 import roles from "../core/roles";
 import { checkUserId } from "./user";
+import ServiceError from "../core/serviceError";
 
 /**
  *
@@ -223,15 +224,30 @@ const createItem = async (
 createItem.validationScheme = {
   body: {
     type: Joi.string().required(),
-    liter: Joi.number().integer().positive().required(),
-    druk: Joi.number().integer().positive().required(),
-    maat: Joi.string()
+    liter: Joi.number().integer().positive().allow("", null).when("type", {
+      is: "fles",
+      then: Joi.required(),
+      otherwise: Joi.optional(),
+    }),
+    druk: Joi.number()
+      .integer()
+      .positive()
       .allow("", null)
       .when("type", {
-        is: "jacket",
-        then: Joi.optional(),
-        otherwise: Joi.valid("", null),
+        is: "fles",
+        then: Joi.required(),
+        otherwise: Joi.optional(),
+      })
+      .when("type", {
+        is: "ontspanner",
+        then: Joi.required(),
+        otherwise: Joi.optional(),
       }),
+    maat: Joi.string().allow("", null).when("type", {
+      is: "jacket",
+      then: Joi.required(),
+      otherwise: Joi.optional(),
+    }),
     isNitrox: Joi.boolean().required(),
     isJeugd: Joi.boolean().required(),
     isOctopus: Joi.boolean().required(),

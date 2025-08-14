@@ -11,14 +11,8 @@ const validationSchema = Yup.object().shape({
     .oneOf(itemTypes, "Type is ongeldig")
     .required("Type is verplicht"),
   maat: Yup.string().notRequired(),
-  liter: Yup.number()
-    .typeError("Liter moet een getal zijn")
-    .min(0, "Liter moet positief zijn")
-    .required("Liter is verplicht"),
-  druk: Yup.number()
-    .typeError("Druk moet een getal zijn")
-    .min(0, "Druk moet positief zijn")
-    .required("Druk is verplicht"),
+  liter: Yup.number().notRequired(),
+  druk: Yup.number().notRequired(),
   isNitrox: Yup.boolean(),
   isJeugd: Yup.boolean(),
   isOctopus: Yup.boolean(),
@@ -94,7 +88,9 @@ export default function ItemForm({ item = {}, saveItem }) {
                 ))}
               </Field>
               {touched.type && errors.type && (
-                <div className="text-danger">{errors.type}</div>
+                <div className="text-danger" data-cy="itemTypeError">
+                  {errors.type}
+                </div>
               )}
             </div>
             {values.type !== "Fles" && values.type !== "Ontspanner" && (
@@ -119,52 +115,64 @@ export default function ItemForm({ item = {}, saveItem }) {
                   ))}
                 </Field>
                 {touched.maat && errors.maat && (
-                  <div className="text-danger">{errors.maat}</div>
+                  <div className="text-danger" data-cy="itemMaatError">
+                    {errors.maat}
+                  </div>
                 )}
               </div>
             )}
-            <div className="mb-3">
-              <label htmlFor="liter" className="form-label">
-                Liter
-              </label>
-              <Field
-                name="liter"
-                id="liter"
-                type="number"
-                className="form-control"
-                data-cy="itemLiter"
-              />
-              {touched.liter && errors.liter && (
-                <div className="text-danger">{errors.liter}</div>
-              )}
-            </div>
-            <div className="mb-3">
-              <label htmlFor="druk" className="form-label">
-                Druk
-              </label>
-              <Field
-                name="druk"
-                id="druk"
-                type="number"
-                className="form-control"
-                data-cy="itemDruk"
-              />
-              {touched.druk && errors.druk && (
-                <div className="text-danger">{errors.druk}</div>
-              )}
-            </div>
-            <div className="mb-3 form-check">
-              <label htmlFor="isNitrox" className="form-label">
-                Is Nitrox
-              </label>
-              <Field
-                name="isNitrox"
-                id="isNitrox"
-                type="checkbox"
-                className="form-check-input"
-                data-cy="itemIsNitrox"
-              />
-            </div>
+            {values.type !== "Jacket" && values.type !== "Ontspanner" && (
+              <div className="mb-3">
+                <label htmlFor="liter" className="form-label">
+                  Liter
+                </label>
+                <Field
+                  name="liter"
+                  id="liter"
+                  type="number"
+                  className="form-control"
+                  data-cy="itemLiter"
+                />
+                {touched.liter && errors.liter && (
+                  <div className="text-danger" data-cy="itemLiterError">
+                    {errors.liter}
+                  </div>
+                )}
+              </div>
+            )}
+            {values.type !== "Jacket" && values !== "Ontspanner" && (
+              <div className="mb-3">
+                <label htmlFor="druk" className="form-label">
+                  Druk
+                </label>
+                <Field
+                  name="druk"
+                  id="druk"
+                  type="number"
+                  className="form-control"
+                  data-cy="itemDruk"
+                />
+                {touched.druk && errors.druk && (
+                  <div className="text-danger" data-cy="itemDrukError">
+                    {errors.druk}
+                  </div>
+                )}
+              </div>
+            )}
+            {values.type !== "Jacket" && values.type !== "Ontspanner" && (
+              <div className="mb-3 form-check">
+                <label htmlFor="isNitrox" className="form-label">
+                  Is Nitrox
+                </label>
+                <Field
+                  name="isNitrox"
+                  id="isNitrox"
+                  type="checkbox"
+                  className="form-check-input"
+                  data-cy="itemIsNitrox"
+                />
+              </div>
+            )}
             <div className="mb-3 form-check">
               <label htmlFor="isJeugd" className="form-label">
                 Is Jeugd
@@ -177,18 +185,20 @@ export default function ItemForm({ item = {}, saveItem }) {
                 data-cy="itemIsJeugd"
               />
             </div>
-            <div className="mb-3 form-check">
-              <label htmlFor="isOctopus" className="form-label">
-                Is Octopus
-              </label>
-              <Field
-                name="isOctopus"
-                id="isOctopus"
-                type="checkbox"
-                className="form-check-input"
-                data-cy="itemIsOctopus"
-              />
-            </div>
+            {values.type !== "Jacket" && values.type !== "Fles" && (
+              <div className="mb-3 form-check">
+                <label htmlFor="isOctopus" className="form-label">
+                  Is Octopus
+                </label>
+                <Field
+                  name="isOctopus"
+                  id="isOctopus"
+                  type="checkbox"
+                  className="form-check-input"
+                  data-cy="itemIsOctopus"
+                />
+              </div>
+            )}
             <button type="submit" disabled={isSubmitting} data-cy="itemSubmit">
               Submit
             </button>

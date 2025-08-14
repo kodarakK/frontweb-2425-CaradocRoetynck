@@ -1,7 +1,7 @@
-import ServiceError from '../core/serviceError';
-import { prisma } from '../data/index';
-import type { Item } from '../types/item';
-import type { Ontlening, OntleningDelete } from '../types/ontlening';
+import ServiceError from "../core/serviceError";
+import { prisma } from "../data/index";
+import type { Item } from "../types/item";
+import type { Ontlening, OntleningDelete } from "../types/ontlening";
 
 const publicUser = {
   select: {
@@ -23,7 +23,7 @@ export const getById = async (id: number): Promise<Item> => {
     },
   });
 
-  if (!item) throw ServiceError.notFound('item is not found');
+  if (!item) throw ServiceError.notFound("item is not found");
 
   return item;
 };
@@ -38,12 +38,19 @@ export const create = async ({
   isOctopus,
 }: any) => {
   // Validatie: maat mag alleen ingevuld zijn bij type 'jacket'
-  if (maat && type !== 'jacket') {
+  if (maat && type.toLowerCase() !== "jacket") {
     throw ServiceError.validationFailed(
-      'Maat mag alleen ingevuld zijn bij type "jacket"',
+      'Maat mag alleen ingevuld zijn bij type "jacket"'
     );
   }
-
+  if (type.toLowerCase() === "jacket" && maat === "")
+    throw ServiceError.forbidden("maat moet ingevuld zijn bij jacket");
+  if (type.toLowerCase() === "fles" && liter < 0)
+    throw ServiceError.forbidden("liter moet ingevuld zijn bij fles");
+  if (type.toLowerCase() === "fles" && druk < 0)
+    throw ServiceError.forbidden("druk moet ingevuld zijn bij een fles");
+  if (type.toLowerCase() === "ontspanner" && druk < 0)
+    throw ServiceError.forbidden("druk moet ingevuld zijn bij ontspanner");
   const newItem = {
     type,
     maat,
@@ -60,7 +67,7 @@ export const create = async ({
 
 export const updateById = async (
   id: number,
-  { type, maat, liter, druk, isNitrox, isJeugd, isOctopus }: any,
+  { type, maat, liter, druk, isNitrox, isJeugd, isOctopus }: any
 ) => {
   const item = await prisma.item.findUnique({
     where: {
@@ -69,14 +76,14 @@ export const updateById = async (
   });
 
   if (!item) {
-    throw new Error('Item not found');
+    throw new Error("Item not found");
   }
 
   // Validatie: maat mag alleen ingevuld zijn bij type 'jacket'
   const effectiveType = type || item.type;
-  if (maat != null && maat !== '' && effectiveType !== 'jacket') {
+  if (maat != null && maat !== "" && effectiveType !== "jacket") {
     throw ServiceError.validationFailed(
-      'Maat mag alleen ingevuld zijn bij type "jacket"',
+      'Maat mag alleen ingevuld zijn bij type "jacket"'
     );
   }
 
@@ -123,7 +130,7 @@ export const getLeningenById = async (id: number): Promise<Ontlening> => {
   });
 
   if (!ontlening)
-    throw ServiceError.notFound('No ontlening with this id exists');
+    throw ServiceError.notFound("No ontlening with this id exists");
 
   return ontlening;
 };
@@ -139,7 +146,7 @@ export const getLeningByUser = async (userId: number): Promise<Ontlening[]> => {
     },
   });
 
-  if (!lening) throw ServiceError.notFound('No Inschrijving with this userid');
+  if (!lening) throw ServiceError.notFound("No Inschrijving with this userid");
 
   return lening;
 };
@@ -157,14 +164,14 @@ export const createOntlening = async ({
     where: { id: itemId },
   });
 
-  if (!bestaandeUser) throw new Error('User not found');
-  if (!bestaandItem) throw new Error('Item not found');
+  if (!bestaandeUser) throw new Error("User not found");
+  if (!bestaandItem) throw new Error("Item not found");
 
   const bestaandeOntleningen = await prisma.ontlening.findMany({
     where: { itemId: itemId, userId: userId },
   });
 
-  if (bestaandeOntleningen.length > 0) throw new Error('Item al ontleent');
+  if (bestaandeOntleningen.length > 0) throw new Error("Item al ontleent");
 
   const ontlening = await prisma.ontlening.create({
     data: {
@@ -192,7 +199,7 @@ export const createOntlening = async ({
 
 export const updateOntleningById = async (
   id: number,
-  { userId, itemId, vanDate, totDate }: any,
+  { userId, itemId, vanDate, totDate }: any
 ): Promise<Ontlening> => {
   return await prisma.ontlening.update({
     where: {
@@ -220,7 +227,7 @@ export const updateOntleningById = async (
 };
 
 export const deleteOntleningById = async (
-  id: number,
+  id: number
 ): Promise<OntleningDelete> => {
   return prisma.ontlening.delete({
     where: {

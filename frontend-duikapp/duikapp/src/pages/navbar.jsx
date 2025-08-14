@@ -13,17 +13,25 @@ export default function Navbar() {
           </NavLink>
         </div>
         <div className="nav-item my-2 mx-sm-3 my-sm-0">
-          <NavLink className="nav-link" to="/activiteiten">
+          <NavLink
+            className="nav-link"
+            to="/activiteiten"
+            data-cy="activiteiten_btn"
+          >
             Activiteiten / Agenda
           </NavLink>
         </div>
         <div className="nav-item my-2 mx-sm-3 my-sm-0">
-          <NavLink className="nav-link" to="/inschrijvingen">
+          <NavLink
+            className="nav-link"
+            to="/inschrijvingen"
+            data-cy="inschrijvingen_btn"
+          >
             Inschrijvingen
           </NavLink>
         </div>
         <div className="nav-item my-2 mx-sm-3 my-sm-0">
-          <NavLink className="nav-link" to="/leningen">
+          <NavLink className="nav-link" to="/leningen" data-cy="leningen_btn">
             Uitleningen
           </NavLink>
         </div>
