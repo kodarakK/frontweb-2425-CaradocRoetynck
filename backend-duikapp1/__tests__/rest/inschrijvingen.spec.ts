@@ -1,15 +1,12 @@
 import type supertest from 'supertest';
 import withServer from '../helpers/withServer';
-import { 
-  // login, 
-  loginAdmin } from '../helpers/login';
+import { loginAdmin } from '../helpers/login';
 import testAuthHeader from '../helpers/testAuthHeader';
 import { prisma } from '../../src/data';
 import { ACTIVITEITEN } from '../../src/data/mock_data';
 
 describe('inschrijvingen', () => {
   let request: supertest.Agent;
-  // let authHeader: string;
   let authHeaderAdmin: string;
 
   withServer((r) => {
@@ -18,7 +15,6 @@ describe('inschrijvingen', () => {
 
   beforeAll(async () => {
     authHeaderAdmin = await loginAdmin(request);
-    // authHeader = await login(request);
     await prisma.activiteit.createMany({ data: ACTIVITEITEN });
     await prisma.inschrijving.createMany({
       data: [
@@ -88,7 +84,7 @@ describe('inschrijvingen', () => {
   });
 });
 
-describe('POST /api/inschrijvingen', () => {
+describe('POST /api/activiteiten/inschrijvingen', () => {
   let request: supertest.Agent;
   let authHeader: string;
 
@@ -111,7 +107,7 @@ describe('POST /api/inschrijvingen', () => {
     });
   });
 
-  const url = '/api/inschrijvingen';
+  const url = '/api/activiteiten/inschrijvingen';
 
   it.only('should return 201 and the created inschrijving', async () => {
     const response = await request
@@ -125,8 +121,8 @@ describe('POST /api/inschrijvingen', () => {
     expect(response.body).toBeDefined();
   });
   afterAll(async () => {
-    await prisma.activiteit.deleteMany();
     await prisma.inschrijving.deleteMany();
+    await prisma.activiteit.deleteMany();
   });
 
   it.only('should return 400 when inschrijving already exists', async () => {
