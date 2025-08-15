@@ -1,20 +1,20 @@
-import { FormProvider, useForm } from "react-hook-form";
-import LabelInput from "../components/LabelInput";
-import { useCallback } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
-import { useAuth } from "../contexts/auth";
-import Error from "../components/Error";
-import { Link } from "react-router-dom";
-import { Formik, Form, Field } from "formik";
-import * as Yup from "yup";
+import { FormProvider, useForm } from 'react-hook-form';
+import LabelInput from '../components/LabelInput';
+import { useCallback } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
+import { useAuth } from '../contexts/auth';
+import Error from '../components/Error';
+import { Link } from 'react-router-dom';
+import { Formik, Form, Field } from 'formik';
+import * as Yup from 'yup';
 
 const validationScheme = Yup.object().shape({
   email: Yup.string()
-    .email("Invalid email address")
-    .required("Email is required"),
+    .email('Invalid email address')
+    .required('Email is required'),
   password: Yup.string()
-    .required("Password is required")
-    .matches(/^\w/, "Invalid password"),
+    .required('Password is required')
+    .matches(/^\w/, 'Invalid password'),
 });
 
 export default function Login() {
@@ -24,8 +24,8 @@ export default function Login() {
 
   const methods = useForm({
     defaultValues: {
-      email: "mock@data.be",
-      password: "12345678",
+      email: 'mock@data.be',
+      password: '12345678',
     },
   });
 
@@ -42,7 +42,7 @@ export default function Login() {
       if (loggedIn) {
         const params = new URLSearchParams(search);
         navigate({
-          pathname: params.get("redirect") || "/",
+          pathname: params.get('redirect') || '/',
           replace: true,
         });
       }
@@ -53,7 +53,7 @@ export default function Login() {
   return (
     <>
       <Formik
-        initialValues={{ email: "", wachtwoord: "" }}
+        initialValues={{ email: '', wachtwoord: '' }}
         validationSchema={validationScheme}
         onSubmit={(values) => {
           handleLogin(values);

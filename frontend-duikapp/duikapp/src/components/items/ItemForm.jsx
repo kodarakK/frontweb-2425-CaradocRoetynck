@@ -1,15 +1,15 @@
-import { useNavigate } from "react-router-dom";
-import { Formik, Field, Form } from "formik";
-import * as Yup from "yup";
-import { useEffect } from "react";
+import { useNavigate } from 'react-router-dom';
+import { Formik, Field, Form } from 'formik';
+import * as Yup from 'yup';
+import { useEffect } from 'react';
 
-const itemTypes = ["Fles", "Jacket", "Ontspanner"];
-const maten = ["S", "M", "L", "XL"];
+const itemTypes = ['Fles', 'Jacket', 'Ontspanner'];
+const maten = ['S', 'M', 'L', 'XL'];
 
 const validationSchema = Yup.object().shape({
   type: Yup.string()
-    .oneOf(itemTypes, "Type is ongeldig")
-    .required("Type is verplicht"),
+    .oneOf(itemTypes, 'Type is ongeldig')
+    .required('Type is verplicht'),
   maat: Yup.string(),
   liter: Yup.number(),
   druk: Yup.number(),
@@ -23,8 +23,8 @@ export default function ItemForm({ item = {}, saveItem }) {
   console.log(item);
 
   const initialValues = {
-    type: item.type || "",
-    maat: item.maat || "",
+    type: item.type || '',
+    maat: item.maat || '',
     liter: item.liter || 0,
     druk: item.druk || 0,
     isNitrox: item.isNitrox || false,
@@ -40,12 +40,12 @@ export default function ItemForm({ item = {}, saveItem }) {
       },
       {
         throwOnError: true,
-        onSuccess: () => navigate("/admin/inventaris"),
-      }
+        onSuccess: () => navigate('/admin/inventaris'),
+      },
     );
     setSubmitting(false);
   };
-
+    
   return (
     <Formik
       initialValues={initialValues}
@@ -58,32 +58,32 @@ export default function ItemForm({ item = {}, saveItem }) {
         // Reset maat als type Fles of Ontspanner is
         useEffect(() => {
           if (
-            (values.type === "Fles" || values.type === "Ontspanner") &&
-            values.maat !== ""
+            (values.type === 'Fles' || values.type === 'Ontspanner') &&
+                            values.maat !== ''
           ) {
-            setFieldValue("maat", "");
+            setFieldValue('maat', '');
           }
           if (
-            values.type === "Jacket" &&
-            (values.liter !== "" || values.druk !== "" || values.isNitrox)
+            values.type === 'Jacket' &&
+                            (values.liter !== '' || values.druk !== '' || values.isNitrox)
           ) {
-            setFieldValue("liter", "");
-            setFieldValue("druk", "");
-            setFieldValue("isNitrox", false);
+            setFieldValue('liter', '');
+            setFieldValue('druk', '');
+            setFieldValue('isNitrox', false);
           }
           if (
-            values.type === "Ontspanner" &&
-            (values.liter !== "" || values.druk !== "" || values.isNitrox)
+            values.type === 'Ontspanner' &&
+                            (values.liter !== '' || values.druk !== '' || values.isNitrox)
           ) {
-            setFieldValue("liter", "");
-            setFieldValue("druk", "");
-            setFieldValue("isNitrox", false);
+            setFieldValue('liter', '');
+            setFieldValue('druk', '');
+            setFieldValue('isNitrox', false);
           }
           if (
-            (values.type === "Jacket" || values.type === "Fles") &&
-            values.isOctopus
+            (values.type === 'Jacket' || values.type === 'Fles') &&
+                            values.isOctopus
           ) {
-            setFieldValue("isOctopus", false);
+            setFieldValue('isOctopus', false);
           }
         }, [
           values.type,
@@ -123,7 +123,7 @@ export default function ItemForm({ item = {}, saveItem }) {
                 </div>
               )}
             </div>
-            {values.type !== "Fles" && values.type !== "Ontspanner" && (
+            {values.type !== 'Fles' && values.type !== 'Ontspanner' && (
               <div className="mb-3">
                 <label htmlFor="maat" className="form-label">
                   Maat
@@ -151,7 +151,7 @@ export default function ItemForm({ item = {}, saveItem }) {
                 )}
               </div>
             )}
-            {values.type !== "Jacket" && values.type !== "Ontspanner" && (
+            {values.type !== 'Jacket' && values.type !== 'Ontspanner' && (
               <div className="mb-3">
                 <label htmlFor="liter" className="form-label">
                   Liter
@@ -170,7 +170,7 @@ export default function ItemForm({ item = {}, saveItem }) {
                 )}
               </div>
             )}
-            {values.type !== "Jacket" && values !== "Ontspanner" && (
+            {values.type !== 'Jacket' && values !== 'Ontspanner' && (
               <div className="mb-3">
                 <label htmlFor="druk" className="form-label">
                   Druk
@@ -189,7 +189,7 @@ export default function ItemForm({ item = {}, saveItem }) {
                 )}
               </div>
             )}
-            {values.type !== "Jacket" && values.type !== "Ontspanner" && (
+            {values.type !== 'Jacket' && values.type !== 'Ontspanner' && (
               <div className="mb-3 form-check">
                 <label htmlFor="isNitrox" className="form-label">
                   Is Nitrox
@@ -215,7 +215,7 @@ export default function ItemForm({ item = {}, saveItem }) {
                 data-cy="itemIsJeugd"
               />
             </div>
-            {values.type !== "Jacket" && values.type !== "Fles" && (
+            {values.type !== 'Jacket' && values.type !== 'Fles' && (
               <div className="mb-3 form-check">
                 <label htmlFor="isOctopus" className="form-label">
                   Is Octopus

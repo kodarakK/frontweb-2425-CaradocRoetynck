@@ -1,18 +1,18 @@
-import Lening from "../../components/leningen/lening";
-import { getAll, deleteById, getById } from "../../api";
-import useSWR from "swr";
-import useSWRMutation from "swr/mutation";
-import AsyncData from "../../components/AsyncData";
+import Lening from '../../components/leningen/lening';
+import { getAll, deleteById } from '../../api';
+import useSWR from 'swr';
+import useSWRMutation from 'swr/mutation';
+import AsyncData from '../../components/AsyncData';
 
 export default function LeningWrapper() {
   const {
     data: leningen = [],
     isLoading,
     error,
-  } = useSWR("users/me/leningen", getAll);
+  } = useSWR('users/me/leningen', getAll);
   const { trigger: deleteItem, error: deleteError } = useSWRMutation(
-    `items/leningen`,
-    deleteById
+    'items/leningen',
+    deleteById,
   );
 
   return (

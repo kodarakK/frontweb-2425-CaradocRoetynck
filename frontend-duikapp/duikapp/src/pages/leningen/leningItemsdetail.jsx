@@ -12,7 +12,6 @@ const LeningItemsDetail = ({
   isNitrox,
   isJeugd,
   isOctopus,
-  onDelete,
 }) => {
 
   switch (type.toLowerCase()) {

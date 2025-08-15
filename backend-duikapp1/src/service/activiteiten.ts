@@ -1,18 +1,18 @@
-import { sendEmail } from '../core/mailer';
-import { prisma } from '../data';
+import { sendEmail } from "../core/mailer";
+import { prisma } from "../data";
 import type {
   Activiteit,
   ActiviteitCreateInput,
   ActiviteitUpdateInput,
-} from '../types/activiteit';
+} from "../types/activiteit";
 import type {
   Inschrijving,
   InschrijvingCreateInput,
   InschrijvingUpdateInput,
-} from '../types/inschrijving';
-import handleDBError from './_handleDBErrors';
-import Role from '../core/roles';
-import ServiceError from '../core/serviceError';
+} from "../types/inschrijving";
+import handleDBError from "./_handleDBErrors";
+import Role from "../core/roles";
+import ServiceError from "../core/serviceError";
 
 const publicUser = {
   select: {
@@ -57,21 +57,30 @@ export const create = async ({
   });
 
   await sendEmail(
-    'Er is een nieuwe activiteit aangemaakt!',
-    `Activiteit details: ${JSON.stringify(act)}`,
+    "Er is een nieuwe activiteit aangemaakt!",
+    `Activiteit details: ${JSON.stringify(act)}`
   );
   return act;
 };
 
 export const updateById = (
   id: number,
-  { naam, beschrijving, datum, plaats, aantalPlaatsen, isJeugd }: any,
+  {
+    type,
+    naam,
+    beschrijving,
+    datum,
+    plaats,
+    aantalPlaatsen,
+    isJeugd,
+  }: ActiviteitUpdateInput
 ): Promise<ActiviteitUpdateInput> => {
   return prisma.activiteit.update({
     where: {
       id,
     },
     data: {
+      type: type,
       naam: naam,
       beschrijving: beschrijving,
       datum: datum,
@@ -93,7 +102,7 @@ export const deleteById = async (id: number) => {
 
 export const getAllInschrijvingen = async (
   userId: number,
-  roles: string[],
+  roles: string[]
 ): Promise<Inschrijving[]> => {
   const items = await prisma.inschrijving.findMany({
     where: roles.includes(Role.ADMIN) ? {} : { userId: userId },
@@ -108,7 +117,7 @@ export const getAllInschrijvingen = async (
 export const getInschrijvingById = async (
   id: number,
   userId: number,
-  roles: string[],
+  roles: string[]
 ): Promise<Inschrijving> => {
   const extraFilter = roles.includes(Role.ADMIN) ? {} : { userId: userId };
   const inschrijving = await prisma.inschrijving.findUnique({
@@ -123,12 +132,12 @@ export const getInschrijvingById = async (
   });
 
   if (!inschrijving)
-    throw ServiceError.notFound('No inschrijving with this id exists');
+    throw ServiceError.notFound("No inschrijving with this id exists");
   return inschrijving;
 };
 
 export const getInschijvingByUser = async (
-  userId: number,
+  userId: number
 ): Promise<Inschrijving[]> => {
   console.log(userId);
   const insch = await prisma.inschrijving.findMany({
@@ -141,7 +150,7 @@ export const getInschijvingByUser = async (
     },
   });
 
-  if (!insch) throw ServiceError.notFound('No Inschrijving with this userid');
+  if (!insch) throw ServiceError.notFound("No Inschrijving with this userid");
 
   return insch;
 };
@@ -160,7 +169,7 @@ export const createInschrijving = async ({
     });
 
     if (existingInschrijving.length > 0)
-      throw new Error('Al ingeschreven voor deze activiteit.');
+      throw new Error("Al ingeschreven voor deze activiteit.");
 
     const insch = await prisma.inschrijving.create({
       data: {
@@ -197,7 +206,7 @@ export const createInschrijving = async ({
 
 export const updateInschrijvingById = async (
   id: number,
-  { activiteit, user, inschrijvingsDatum, userId }: any,
+  { activiteit, user, inschrijvingsDatum, userId }: any
 ): Promise<InschrijvingUpdateInput> => {
   try {
     return await prisma.inschrijving.update({
@@ -226,7 +235,7 @@ export const updateInschrijvingById = async (
 
 export const deleteInschrijvingById = async (
   id: number,
-  userId: number,
+  userId: number
 ): Promise<void> => {
   try {
     await prisma.inschrijving.delete({

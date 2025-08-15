@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import './itemcss.css';
 
 const Item = ({ id, type, maat, liter, druk, isNitrox, isJeugd, isOctopus }) => {

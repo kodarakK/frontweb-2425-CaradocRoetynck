@@ -1,24 +1,24 @@
 // import { useState } from 'react';
 // import { ITEMS } from '../../data/mockdata';
-import { getAll, deleteById } from "../../api";
-import useSWR from "swr";
-import useSWRMutation from "swr/mutation";
-import ItemsDetail from "./itemsdetail";
-import AsyncData from "../../components/AsyncData";
-import "./items.css";
-import { Link } from "react-router-dom";
+import { getAll, deleteById } from '../../api';
+import useSWR from 'swr';
+import useSWRMutation from 'swr/mutation';
+import ItemsDetail from './itemsdetail';
+import AsyncData from '../../components/AsyncData';
+import './items.css';
+import { Link } from 'react-router-dom';
 
 const ItemsList = ({ user }) => {
-  const { data: items = [], isLoading, error } = useSWR("items", getAll);
+  const { data: items = [], isLoading, error } = useSWR('items', getAll);
 
   const { trigger: deleteItem, error: deleteError } = useSWRMutation(
-    "items",
-    deleteById
+    'items',
+    deleteById,
   );
 
   return (
     <>
-      {user && user.roles[0] === "admin" && (
+      {user && user.roles[0] === 'admin' && (
         <Link to="/admin/inventaris/add" className="btn btn-primary">
           Add Item
         </Link>

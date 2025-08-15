@@ -1,7 +1,7 @@
-import ItemsList from "../items/itemslist";
-import { useAuth } from "../../contexts/auth";
-import AsyncData from "../../components/AsyncData";
-import Loader from "../../components/Loader";
+import ItemsList from '../items/itemslist';
+import { useAuth } from '../../contexts/auth';
+import AsyncData from '../../components/AsyncData';
+import Loader from '../../components/Loader';
 
 export default function Inventaris() {
   const { user } = useAuth();

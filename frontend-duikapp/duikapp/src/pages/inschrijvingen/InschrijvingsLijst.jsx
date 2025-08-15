@@ -1,4 +1,4 @@
-import useSWR from "swr";
+import useSWR from 'swr';
 import {
   getAll,
   deleteById,
@@ -6,28 +6,28 @@ import {
   post,
   getByUserID,
   getById,
-} from "../../api";
-import useSWRMutation from "swr/mutation";
-import AsyncData from "../../components/AsyncData";
-import InschrijvingDetail from "./inschrijvingDetail";
+} from '../../api';
+import useSWRMutation from 'swr/mutation';
+import AsyncData from '../../components/AsyncData';
+import InschrijvingDetail from './inschrijvingDetail';
 
 export default function InschrijvingsLijst() {
   const {
     data: inschrijvingen = [],
     isLoading,
     error,
-  } = useSWR("users/me/inschrijvingen", getAll);
+  } = useSWR('users/me/inschrijvingen', getAll);
 
   const { trigger: deleteItem, error: deleteError } = useSWRMutation(
-    "activiteiten/inschrijvingen",
-    deleteById
+    'activiteiten/inschrijvingen',
+    deleteById,
   );
 
   const {
     trigger: updateActiviteit,
     error: updateError,
     isLoading: updateLoading,
-  } = useSWRMutation("activiteiten", save);
+  } = useSWRMutation('activiteiten', save);
 
   if (inschrijvingen.length === 0)
     return (

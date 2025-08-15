@@ -1,40 +1,40 @@
-import { useNavigate } from "react-router-dom";
-import { Formik, Field, Form } from "formik";
-import * as Yup from "yup";
+import { useNavigate } from 'react-router-dom';
+import { Formik, Field, Form } from 'formik';
+import * as Yup from 'yup';
 
 const EMPTY_ACTIVITEIT = {
   id: 0,
-  type: "",
-  naam: "",
-  beschrijving: "",
-  datum: "",
+  type: '',
+  naam: '',
+  beschrijving: '',
+  datum: '',
   isJeugd: false,
-  plaats: "",
-  aantalPlaatsen: "",
+  plaats: '',
+  aantalPlaatsen: '',
 };
 
 const types = [
-  "Duik",
-  "Training",
-  "Uitstap",
-  "Opleiding",
-  "Bar",
-  "Droge Training",
-  "Vergadering",
+  'Duik',
+  'Training',
+  'Uitstap',
+  'Opleiding',
+  'Bar',
+  'Droge Training',
+  'Vergadering',
 ];
 
 const validationRules = Yup.object().shape({
   type: Yup.string()
-    .oneOf(types, "type is ongeldig")
-    .required("type is vereist"),
-  naam: Yup.string().required("naam is vereist"),
-  beschrijving: Yup.string().required("beschrijving is vereist"),
-  datum: Yup.date().required("datum is vereist"),
-  plaats: Yup.string().required("plaats is vereist"),
+    .oneOf(types, 'type is ongeldig')
+    .required('type is vereist'),
+  naam: Yup.string().required('naam is vereist'),
+  beschrijving: Yup.string().required('beschrijving is vereist'),
+  datum: Yup.date().required('datum is vereist'),
+  plaats: Yup.string().required('plaats is vereist'),
   aantalPlaatsen: Yup.number()
     .integer()
     .positive()
-    .required("aantal plaatsen is vereist"),
+    .required('aantal plaatsen is vereist'),
 });
 
 export default function ActiviteitsForm({
@@ -50,16 +50,16 @@ export default function ActiviteitsForm({
           { ...data },
           {
             throwOnError: true,
-            onSuccess: () => navigate("/activiteiten"),
-          }
+            onSuccess: () => navigate('/activiteiten'),
+          },
         );
       } else {
         await saveActiviteit(
           { id: activiteit?.id, ...data },
           {
             throwOnError: true,
-            onSuccess: () => navigate("/activiteiten"),
-          }
+            onSuccess: () => navigate('/activiteiten'),
+          },
         );
       }
     } finally {
@@ -71,14 +71,14 @@ export default function ActiviteitsForm({
     <div>
       <Formik
         initialValues={{
-          type: activiteit.type || "",
-          naam: activiteit.naam || "",
-          beschrijving: activiteit.beschrijving || "",
+          type: activiteit.type || '',
+          naam: activiteit.naam || '',
+          beschrijving: activiteit.beschrijving || '',
           datum: activiteit.datum
             ? new Date(activiteit.datum).toISOString().substring(0, 16)
-            : "",
-          plaats: activiteit.plaats || "",
-          aantalPlaatsen: activiteit.aantalPlaatsen || "",
+            : '',
+          plaats: activiteit.plaats || '',
+          aantalPlaatsen: activiteit.aantalPlaatsen || '',
           isJeugd: activiteit.isJeugd || false,
         }}
         validationSchema={validationRules}
@@ -244,7 +244,7 @@ export default function ActiviteitsForm({
               data-cy="activiteitSubmit"
               disabled={isSubmitting}
             >
-              {activiteit?.id ? "Sla Activiteit op" : "Voeg Activiteit toe"}
+              {activiteit?.id ? 'Sla Activiteit op' : 'Voeg Activiteit toe'}
             </button>
           </Form>
         )}

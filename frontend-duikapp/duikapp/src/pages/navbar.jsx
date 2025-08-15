@@ -1,6 +1,6 @@
-import { NavLink, Link } from "react-router-dom";
-import { useAuth } from "../contexts/auth";
-import logo from "../data/images/ADDLOGO.jpg";
+import { NavLink, Link } from 'react-router-dom';
+import { useAuth } from '../contexts/auth';
+import logo from '../data/images/ADDLOGO.jpg';
 
 export default function Navbar() {
   const { isAuthed } = useAuth();

@@ -85,7 +85,19 @@ export const AuthProvider = ({ children }) => {
       logout,
       register,
     }),
-    [user, loginError, loginLoading, userError, userLoading, login, logout, registerError, registerLoading, register],
+    [
+      user,
+      loginError,
+      loginLoading,
+      userError,
+      userLoading,
+      login,
+      logout,
+      registerError,
+      registerLoading,
+      register,
+      token,
+    ],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

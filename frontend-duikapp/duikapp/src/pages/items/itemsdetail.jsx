@@ -1,9 +1,9 @@
-import Fles from "../../components/items/fles";
-import Item from "../../components/items/item";
-import Jacket from "../../components/items/jacket";
-import Ontspanner from "../../components/items/ontspanner";
-import { Link } from "react-router-dom";
-import { IoTrashOutline } from "react-icons/io5";
+import Fles from '../../components/items/fles';
+import Item from '../../components/items/item';
+import Jacket from '../../components/items/jacket';
+import Ontspanner from '../../components/items/ontspanner';
+import { Link } from 'react-router-dom';
+import { IoTrashOutline } from 'react-icons/io5';
 
 const ItemDetail = ({
   id,
@@ -22,11 +22,11 @@ const ItemDetail = ({
   return (
     <>
       <div data-cy="item">
-        {type.toLowerCase() === "ontspanner" ? (
+        {type.toLowerCase() === 'ontspanner' ? (
           <Ontspanner {...{ druk, id, isJeugd, isNitrox, isOctopus }} />
-        ) : type.toLowerCase() === "fles" ? (
+        ) : type.toLowerCase() === 'fles' ? (
           <Fles {...{ liter, druk, isNitrox, isJeugd }} />
-        ) : type.toLowerCase() === "jacket" ? (
+        ) : type.toLowerCase() === 'jacket' ? (
           <Jacket {...{ maat, isJeugd }} />
         ) : null}
         <table>
@@ -41,11 +41,11 @@ const ItemDetail = ({
                 </Link>
               </td>
               <td>
-                <Link to={`/leningen/edit/${id}`} className="btn btn-primary">
+                <Link to={`/leningen/edit/${id}`} className="btn btn-primary" data-cy="leen_uit_btn">
                   Leen uit
                 </Link>
               </td>
-              <td style={{ textAlign: "right" }}>
+              <td style={{ textAlign: 'right' }}>
                 <span>
                   <button
                     data-cy="itemVerwijderKnop"

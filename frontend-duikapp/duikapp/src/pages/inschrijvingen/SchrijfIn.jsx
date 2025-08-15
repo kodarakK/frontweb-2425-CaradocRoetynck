@@ -38,7 +38,7 @@ export default function SchrijfIn({
     <form onSubmit={handleSubmit(onSubmit)} className="w-50 mb-3">
       <div className="clearfix">
         <div className="btn-group float-end">
-          <button className="btn btn-primary">Schrijf In</button>
+          <button className="btn btn-primary" data-cy="schrijf_in">Schrijf In</button>
         </div>
       </div>
     </form>

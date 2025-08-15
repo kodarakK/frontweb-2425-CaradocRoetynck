@@ -1,22 +1,22 @@
-import { useNavigate } from "react-router-dom";
-import { Formik, Field, Form } from "formik";
-import * as Yup from "yup";
+import { useNavigate } from 'react-router-dom';
+import { Formik, Field, Form } from 'formik';
+import * as Yup from 'yup';
 
 const EMPTY_INSCHRIJVING = {
-  userId: "",
-  activiteitId: "",
+  userId: '',
+  activiteitId: '',
   datum: new Date().toISOString().slice(0, 10),
 };
 
 const validationSchema = Yup.object().shape({
   userId: Yup.number()
-    .typeError("User ID moet een getal zijn")
-    .min(1, "User ID mag niet 0 zijn")
-    .required("User ID is verplicht"),
+    .typeError('User ID moet een getal zijn')
+    .min(1, 'User ID mag niet 0 zijn')
+    .required('User ID is verplicht'),
   activiteitId: Yup.number()
-    .typeError("Activiteit is verplicht")
-    .required("Activiteit is verplicht"),
-  datum: Yup.date().required("Datum is verplicht"),
+    .typeError('Activiteit is verplicht')
+    .required('Activiteit is verplicht'),
+  datum: Yup.date().required('Datum is verplicht'),
 });
 
 export default function InschrijvingsForm({
@@ -35,14 +35,14 @@ export default function InschrijvingsForm({
 
   const initialValues = {
     userId: EMPTY_INSCHRIJVING.userId,
-    activiteitId: activiteit ? activiteit.id : "",
+    activiteitId: activiteit ? activiteit.id : '',
     datum: EMPTY_INSCHRIJVING.datum,
   };
 
   const onSubmit = async (values, { setSubmitting }) => {
     await saveInschrijving(values, {
       throwOnError: true,
-      onSuccess: () => navigate("/inschrijvingen"),
+      onSuccess: () => navigate('/inschrijvingen'),
     });
     await updateActiviteit(
       {
@@ -51,8 +51,8 @@ export default function InschrijvingsForm({
       },
       {
         throwOnError: false,
-        onSuccess: () => navigate("/inschrijvingen"),
-      }
+        onSuccess: () => navigate('/inschrijvingen'),
+      },
     );
     setSubmitting(false);
   };
@@ -101,7 +101,7 @@ export default function InschrijvingsForm({
                 .filter((act) => act.id === Number(id))
                 .map((activiteit) => (
                   <option key={activiteit.id} value={activiteit.id}>
-                    {activiteit.naam}: {activiteit.beschrijving} |{" "}
+                    {activiteit.naam}: {activiteit.beschrijving} |{' '}
                     {new Date(activiteit.datum).toLocaleString()}
                   </option>
                 ))}

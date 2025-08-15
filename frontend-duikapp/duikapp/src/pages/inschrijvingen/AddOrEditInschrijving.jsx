@@ -1,9 +1,9 @@
-import useSWR from "swr";
-import useSWRMutation from "swr/mutation";
-import { getAll, save, updateById, getById } from "../../api";
-import InschrijvingsForm from "../../components/inschrijvingen/InschrijvingsForm";
-import AsyncData from "../../components/AsyncData";
-import { useParams } from "react-router-dom";
+import useSWR from 'swr';
+import useSWRMutation from 'swr/mutation';
+import { getAll, save, updateById, getById } from '../../api';
+import InschrijvingsForm from '../../components/inschrijvingen/InschrijvingsForm';
+import AsyncData from '../../components/AsyncData';
+import { useParams } from 'react-router-dom';
 
 export default function AddOrEditInschrijving() {
   const { id } = useParams();
@@ -11,19 +11,19 @@ export default function AddOrEditInschrijving() {
     data: activiteiten = [],
     error: activiteitenError,
     isLoading: activiteitenLoading,
-  } = useSWR("activiteiten", getAll);
+  } = useSWR('activiteiten', getAll);
 
   const {
     trigger: saveInschrijving,
     error: saveError,
     isLoading: saveLoading,
-  } = useSWRMutation("inschrijvingen", save);
+  } = useSWRMutation('inschrijvingen', save);
 
   const {
     trigger: updateInschrijving,
     error: updateError,
     isLoading: updateLoading,
-  } = useSWRMutation("activiteiten", save);
+  } = useSWRMutation('activiteiten', save);
 
   return (
     <>

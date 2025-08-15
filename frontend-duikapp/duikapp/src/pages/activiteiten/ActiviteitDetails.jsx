@@ -36,7 +36,7 @@ const ActiviteitDetailsMemoized = memo(function ActiviteitDetails({
   };
   return (
     <>
-      <div /*className="card"*/>
+      <div className="card">
         <Activiteit
           {...{
             id,

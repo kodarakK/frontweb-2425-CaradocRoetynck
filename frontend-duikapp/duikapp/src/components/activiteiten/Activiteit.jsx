@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { memo } from 'react';
 
 const ActiviteitMemoized = memo(function Activiteit({
   id,
@@ -9,11 +9,11 @@ const ActiviteitMemoized = memo(function Activiteit({
   aantalPlaatsen,
   plaats,
   isJeugd,
-  onDelete,
 }) {
   return (
     <>
       <div>
+        <h2>{type}</h2>
         <h3 data-cy="activiteitNaamDetail">{naam}</h3>
         <div data-cy="activiteitBeschrijvingDetail">{beschrijving}</div>
         <div data-cy="activiteitDatumDetail">
@@ -25,7 +25,7 @@ const ActiviteitMemoized = memo(function Activiteit({
         </div>
         <div data-cy="activiteitPlaatsDetail">{plaats}</div>
         <div data-cy="activiteitIsJeugdDetail">
-          {isJeugd ? "jeugd" : "volwassen"}
+          {isJeugd ? 'jeugd' : 'volwassen'}
         </div>
       </div>
     </>

@@ -1,9 +1,9 @@
-import { useParams } from "react-router-dom";
-import AsyncData from "../../components/AsyncData";
-import LeenUit from "../leningen/LeenUit";
-import useSWR from "swr";
-import useSWRMutation from "swr/mutation";
-import { getById, save, post } from "../../api";
+import { useParams } from 'react-router-dom';
+import AsyncData from '../../components/AsyncData';
+import LeenUit from '../leningen/LeenUit';
+import useSWR from 'swr';
+import useSWRMutation from 'swr/mutation';
+import { getById, save, post } from '../../api';
 
 export default function AddOrEditLening() {
   const { id } = useParams();
@@ -18,13 +18,13 @@ export default function AddOrEditLening() {
     trigger: postLening,
     error: postError,
     isLoading: postLoading,
-  } = useSWRMutation("items/leningen", post);
+  } = useSWRMutation('items/leningen', post);
 
   const {
     trigger: saveLening,
     error: saveError,
     isLoading: saveLoading,
-  } = useSWRMutation("items/leningen", save);
+  } = useSWRMutation('items/leningen', save);
 
   return (
     <>

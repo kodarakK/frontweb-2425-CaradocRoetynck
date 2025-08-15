@@ -28,7 +28,6 @@ import validate from "../core/validation";
 import { makeRequireRole, requireAuthentication } from "../core/auth";
 import roles from "../core/roles";
 import { checkUserId } from "./user";
-import ServiceError from "../core/serviceError";
 
 /**
  *
@@ -688,12 +687,7 @@ export default (parent: KoaRouter) => {
     deleteOntleningById
   );
 
-  router.get(
-    "/",
-    validate(getAllItems.validationScheme),
-    checkUserId,
-    getAllItems
-  );
+  router.get("/", validate(getAllItems.validationScheme), getAllItems);
 
   router.get(
     "/:id",

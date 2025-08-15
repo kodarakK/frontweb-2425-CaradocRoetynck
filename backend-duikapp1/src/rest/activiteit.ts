@@ -1,40 +1,41 @@
-import Router from '@koa/router';
+import Router from "@koa/router";
 
 // Service's
-import * as activiteitService from '../service/activiteiten';
+import * as activiteitService from "../service/activiteiten";
 // import * as inschrijvingService from "../service/inschrijvingen";
 
 // Types
-import type { Context } from 'koa';
+import type { Context } from "koa";
 import type {
   DuikAppContext,
   DuikAppState,
   KoaContext,
   KoaRouter,
-} from '../types/koa';
+} from "../types/koa";
 import type {
   CreateActiviteitRequest,
   CreateActiviteitResponse,
   UpdateActiviteitRequest,
   UpdateActiviteitResponse,
-} from '../types/activiteit';
+} from "../types/activiteit";
 import type {
   CreateInschrijvingRequest,
   CreateInschrijvingResponse,
   // GetAllInschrijvingResponse,
   GetInschrijvingByIdResponse,
   UpdateInschrijvingResponse,
-} from '../types/inschrijving';
-import type { IdParams } from '../types/common';
+} from "../types/inschrijving";
+import type { IdParams } from "../types/common";
 
 // Validation
-import Joi from 'joi';
-import { checkUserId } from './user';
+import Joi from "joi";
+// import { checkUserId } from "./user";
 // import roles from "../core/roles";
-import { makeRequireRole, requireAuthentication } from '../core/auth';
-import validate from '../core/validation';
+import { makeRequireRole, requireAuthentication } from "../core/auth";
+import validate from "../core/validation";
 // import { requireAuthentication } from '../core/auth';
-import roles from '../core/roles';
+import roles from "../core/roles";
+import { sendEmail } from "../core/mailer";
 
 // import { sendEmail } from "../core/mailer";
 
@@ -230,7 +231,7 @@ const getAllInschrijvingen = async (ctx: KoaContext) => {
   ctx.body = {
     items: await activiteitService.getAllInschrijvingen(
       Number(ctx.state.session.userId),
-      ctx.state.session.roles,
+      ctx.state.session.roles
     ),
   };
   ctx.status = 200;
@@ -301,12 +302,12 @@ getActiviteitById.validationScheme = {
  */
 
 const getInsById = async (
-  ctx: KoaContext<GetInschrijvingByIdResponse, IdParams>,
+  ctx: KoaContext<GetInschrijvingByIdResponse, IdParams>
 ) => {
   const inschrijving = await activiteitService.getInschrijvingById(
     Number(ctx.params.id),
     ctx.state.session.userId,
-    ctx.state.session.roles,
+    ctx.state.session.roles
   );
   ctx.body = {
     ...inschrijving,
@@ -356,7 +357,7 @@ getInsById.validationScheme = {
  */
 
 const createActiviteit = async (
-  ctx: KoaContext<CreateActiviteitResponse, void, CreateActiviteitRequest>,
+  ctx: KoaContext<CreateActiviteitResponse, void, CreateActiviteitRequest>
 ) => {
   const newActiviteit = await activiteitService.create({
     ...ctx.request.body,
@@ -365,7 +366,10 @@ const createActiviteit = async (
   });
   ctx.body = newActiviteit;
   ctx.status = 201;
-  // await sendEmail();
+  await sendEmail(
+    "Nieuwe activiteit aangemaakt",
+    `${JSON.stringify(newActiviteit)}`
+  );
 };
 
 createActiviteit.validationScheme = {
@@ -405,7 +409,7 @@ createActiviteit.validationScheme = {
  */
 
 const createInschrijving = async (
-  ctx: KoaContext<CreateInschrijvingResponse, void, CreateInschrijvingRequest>,
+  ctx: KoaContext<CreateInschrijvingResponse, void, CreateInschrijvingRequest>
 ) => {
   const newItem = await activiteitService.createInschrijving({
     ...ctx.request.body,
@@ -454,11 +458,11 @@ createInschrijving.validationScheme = {
  */
 
 const updateActiviteit = async (
-  ctx: KoaContext<UpdateActiviteitResponse, IdParams, UpdateActiviteitRequest>,
+  ctx: KoaContext<UpdateActiviteitResponse, IdParams, UpdateActiviteitRequest>
 ) => {
   ctx.body = await activiteitService.updateById(
     Number(ctx.params.id),
-    ctx.request.body,
+    ctx.request.body
   );
   ctx.status = 201;
 };
@@ -468,8 +472,8 @@ updateActiviteit.validationScheme = {
     id: Joi.number().integer().positive(),
   },
   body: {
-    naam: Joi.string().required(),
     type: Joi.string().required(),
+    naam: Joi.string().required(),
     beschrijving: Joi.string().required(),
     datum: Joi.date().required(),
     isJeugd: Joi.bool().required(),
@@ -511,7 +515,7 @@ const updateInschrijving = async (
     UpdateInschrijvingResponse,
     IdParams,
     CreateInschrijvingRequest
-  >,
+  >
 ) => {
   ctx.body = await activiteitService.updateInschrijvingById(ctx.params.id, {
     ...ctx.request.body,
@@ -525,7 +529,7 @@ updateInschrijving.validationScheme = {
   },
   body: {
     activiteitId: Joi.number().integer().positive(),
-    datum: Joi.date().less('now'),
+    datum: Joi.date().less("now"),
   },
 };
 
@@ -587,7 +591,7 @@ deleteActiviteit.validationScheme = {
 const deleteInschrijving = async (ctx: KoaContext<void, IdParams>) => {
   await activiteitService.deleteInschrijvingById(
     Number(ctx.params.id),
-    ctx.state.session.userId,
+    ctx.state.session.userId
   );
   ctx.status = 204;
 };
@@ -600,7 +604,7 @@ deleteInschrijving.validationScheme = {
 
 export default (parent: KoaRouter) => {
   const router = new Router<DuikAppState, DuikAppContext>({
-    prefix: '/activiteiten',
+    prefix: "/activiteiten",
   });
 
   const requireAdmin = makeRequireRole(roles.ADMIN);
@@ -608,62 +612,61 @@ export default (parent: KoaRouter) => {
   // router.use(requireAuthentication);
   // inschrijvingen
   router.get(
-    '/inschrijvingen',
+    "/inschrijvingen",
     validate(getAllInschrijvingen.validationScheme),
     requireAuthentication,
     requireAdmin,
-    getAllInschrijvingen,
+    getAllInschrijvingen
   );
   router.get(
-    '/inschrijvingen/:id',
+    "/inschrijvingen/:id",
     validate(getInsById.validationScheme),
     requireAuthentication,
-    getInsById,
+    getInsById
   );
   router.post(
-    '/inschrijvingen',
+    "/inschrijvingen",
     validate(createInschrijving.validationScheme),
     requireAuthentication,
-    createInschrijving,
+    createInschrijving
   );
   router.put(
-    '/inschrijvingen/:id',
+    "/inschrijvingen/:id",
     validate(updateInschrijving.validationScheme),
     requireAuthentication,
-    updateInschrijving,
+    updateInschrijving
   );
   router.delete(
-    '/inschrijvingen/:id',
+    "/inschrijvingen/:id",
     validate(deleteInschrijving.validationScheme),
     requireAuthentication,
-    deleteInschrijving,
+    deleteInschrijving
   );
 
-  router.get('/', getAllActiviteiten);
+  router.get("/", getAllActiviteiten);
   router.get(
-    '/:id',
+    "/:id",
     validate(getActiviteitById.validationScheme),
     requireAuthentication,
-    getActiviteitById,
+    getActiviteitById
   );
   router.post(
-    '/',
+    "/",
     validate(createActiviteit.validationScheme),
     requireAuthentication,
-    createActiviteit,
+    createActiviteit
   );
   router.put(
-    '/:id',
+    "/:id",
     validate(updateActiviteit.validationScheme),
     requireAuthentication,
-    checkUserId,
-    updateActiviteit,
+    updateActiviteit
   );
   router.delete(
-    '/:id',
+    "/:id",
     validate(deleteActiviteit.validationScheme),
     requireAuthentication,
-    deleteActiviteit,
+    deleteActiviteit
   );
 
   parent.use(router.routes()).use(router.allowedMethods());

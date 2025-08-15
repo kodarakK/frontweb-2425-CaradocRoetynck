@@ -24,29 +24,29 @@
 // -- This will overwrite an existing command --
 // Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
 
-Cypress.Commands.add("login", (email, password) => {
+Cypress.Commands.add('login', (email, password) => {
   Cypress.log({
-    displayName: "login",
+    displayName: 'login',
   });
 
   cy.intercept('/api/sessions').as('login');
-  cy.visit("http://localhost:5173/login");
+  cy.visit('http://localhost:5173/login');
 
-  cy.get("[data-cy=loginEmail]").clear();
-  cy.get("[data-cy=loginEmail]").type(email);
+  cy.get('[data-cy=loginEmail]').clear();
+  cy.get('[data-cy=loginEmail]').type(email);
 
-  cy.get("[data-cy=loginPassword]").clear();
-  cy.get("[data-cy=loginPassword]").type(password);
+  cy.get('[data-cy=loginPassword]').clear();
+  cy.get('[data-cy=loginPassword]').type(password);
 
-  cy.get("[data-cy=loginSubmit]").click();
+  cy.get('[data-cy=loginSubmit]').click();
   cy.wait('@login');
 });
 
-Cypress.Commands.add("logout", () => {
+Cypress.Commands.add('logout', () => {
   Cypress.log({
-    displayName: "logout",
+    displayName: 'logout',
   });
 
-  cy.visit("http://localhost:5173");
-  cy.get("[data-cy=logout_btn]").click();
+  cy.visit('http://localhost:5173');
+  cy.get('[data-cy=logout_btn]').click();
 });
