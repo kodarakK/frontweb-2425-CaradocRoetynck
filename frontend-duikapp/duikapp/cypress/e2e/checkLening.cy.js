@@ -11,7 +11,7 @@ describe('maak een item, leen een item uit en verwijder de lening en een item', 
     cy.get('[data-cy=itemIsNitrox]').check();
     cy.get('[data-cy=itemIsJeugd]').check();
     cy.get('[data-cy=itemSubmit]').click();
-    cy.get('[data-cy=item]').should('have.length', 14);
+    cy.get('[data-cy=item]').should('have.length', 9);
   });
 
   it('zou een lening moeten aanmaken', () => {
@@ -30,7 +30,7 @@ describe('maak een item, leen een item uit en verwijder de lening en een item', 
   it('should remove an item', () => {
     cy.get('[data-cy=inventaris_btn]').click();
     cy.get('[data-cy=itemVerwijderKnop]').eq(2).click();
-    cy.get('[data-cy=item]').should('have.length', 13);
+    cy.get('[data-cy=item]').should('have.length', 8);
   });
 
   it('should error with uitlening', () => {
@@ -52,5 +52,4 @@ describe('maak een item, leen een item uit en verwijder de lening en een item', 
     cy.get('[data-cy=leen_uit]').click();
     cy.get('[data-cy=start_date_error]').should('exist');
   });
-
 });

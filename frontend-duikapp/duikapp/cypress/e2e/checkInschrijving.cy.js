@@ -128,7 +128,7 @@ describe('voeg een activiteit toe, schrijf in, schrijf uit en verwijder een acti
 
     // check if activiteit has been added
     cy.visit('http://localhost:5173/activiteiten');
-    cy.get('[data-cy=activiteiten]').should('have.length', 1);
+    cy.get('[data-cy=activiteiten]').should('have.length', 2);
   });
 
   it('should schrijf in', () => {
@@ -143,12 +143,11 @@ describe('voeg een activiteit toe, schrijf in, schrijf uit en verwijder een acti
     cy.get('[data-cy=schrijf_uit]').eq(0).click();
     cy.visit('http://localhost:5173/inschrijvingen');
     cy.get('[data-cy=inschrijving]').should('have.length', 0);
-        
   });
-    
+
   it('should remove the activiteit', () => {
     cy.visit('http://localhost:5173/activiteiten');
     cy.get('[data-cy=activiteitVerwijderKnop]').eq(0).click();
-    cy.get('[data-cy=activiteiten]').should('have.length', 0);
+    cy.get('[data-cy=activiteiten]').should('have.length', 1);
   });
 });
