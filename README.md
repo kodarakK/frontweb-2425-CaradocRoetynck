@@ -20,11 +20,11 @@ schedulex
 
 ## Opstarten
 
-Maak een `.env` bestand aan
+Maak een `.env` bestand aan.
 
-In het `.env` bestand moet `VITE_API_URL` instellen.
+In het `.env` bestand je moet `VITE_API_URL` instellen.
 
-Je moet eerste `yarn install` uitvoeren voor de dependencies te installeren. Dan `yarn dev` om de applicatie te starten.
+Je moet eerste `yarn install` uitvoeren voor de dependencies te installeren. Dan `yarn start:dev` om de applicatie te starten.
 
 ## Testen
 
@@ -40,7 +40,7 @@ yarn test
 ## Opstarten
 
 voer eerste `yarn install` uit voor de depencies te installeren
-zorg voor een `.env` bestand met `NODE_ENV` als 'development' of 'production' en `DATABASE_URL` met de url voor de mysql database in deze wijze: `DATABASE_URL="mysql://<gebruikersnaam>:<wachtwoord>@localhost:3306/<naamdb>"`
+zorg voor een `.env` bestand met `NODE_ENV` als 'development' of 'production' en `DATABASE_URL` met de url voor de mysql database in deze wijze: `DATABASE_URL="mysql://<gebruikersnaam>:<wachtwoord>@<server ip>:<poort>/<naamdb>"`
 
 migrate de databank via dit commando: `yarn prisma migrate dev`, dit zou de databank moeten seeden, zoniet:
 
@@ -52,7 +52,6 @@ voer dan `yarn start:dev` uit om het te laten runnen
 
 voor de backend, zorg voor een `.env.test` met `NODE_ENV=testing` en de `DATABASE_URL` in het zelfde formaat, maar met de test database
 
-voer dan `yarn migrate:test` uit. 
+voer dan `yarn migrate:test` uit.
 
 om de testen uit te voeren type je dit: `yarn test`
-
