@@ -1,4 +1,3 @@
-/* eslint-disable @stylistic/comma-dangle */
 import { generateJWT, verifyJWT } from "../core/jwt";
 import { getLogger } from "../core/logging";
 import { hashPassword, verifyPassword } from "../core/password";

@@ -81,7 +81,7 @@ export const updateById = async (
 
   // Validatie: maat mag alleen ingevuld zijn bij type 'jacket'
   const effectiveType = type || item.type;
-  if (maat != null && maat !== "" && effectiveType !== "jacket") {
+  if (maat && effectiveType !== 'jacket') {
     throw ServiceError.validationFailed(
       'Maat mag alleen ingevuld zijn bij type "jacket"'
     );
