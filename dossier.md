@@ -3,13 +3,13 @@
 - Student: Caradoc Roetynck
 - Studentennummer: 202396574
 - E-mailadres: <mailto:caradoc.roetynck@student.hogent.be>
-- Demo: [Demo]()
+- Demo: [Demo](https://hogent.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=02049080-a222-49e6-b04b-b33a0107531a)
 - GitHub-repository: https://github.com/HOGENT-frontendweb/frontendweb-2425-CaradocRoetynck.git
 - Front-end Web Development
-  - Online versie: [link naar online website](https://ccr-frontend-website.onrender.com)
+  - Online versie: [online api](https://ccr-frontend-website.onrender.com)
     > https://ccr-frontend-website.onrender.com
 - Web Services:
-  - Online versie: [link naar online api](https://ccr-duikapp-api.onrender.com):
+  - Online versie: [online website](https://ccr-duikapp-api.onrender.com):
     > https://ccr-duikapp-api.onrender.com
 
 ## Logingegevens
@@ -219,11 +219,11 @@ Voor de backend heb ik gekozen voor [nodemailer](https://www.npmjs.com/package/n
 
 ### Front-end Web Development
 
-Geen auto-refresh wanneer een lening wordt verwijderd.
+Geen auto-refresh wanneer een lening wordt verwijderd en wanneer men inschrijft op een activiteit.
 
 ### Web Services
 
-Voorlopig geen bugs.
+Geen bugs ondervonden.
 
 ## Reflectie
 
