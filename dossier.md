@@ -4,12 +4,20 @@
 - Studentennummer: 202396574
 - E-mailadres: <mailto:caradoc.roetynck@student.hogent.be>
 - Demo: [Demo](https://hogent.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=02049080-a222-49e6-b04b-b33a0107531a)
-- GitHub-repository: https://github.com/HOGENT-frontendweb/frontendweb-2425-CaradocRoetynck.git
+- GitHub-repository: [github repo](https://github.com/HOGENT-frontendweb/frontendweb-2425-CaradocRoetynck.git)
+
+> https://github.com/HOGENT-frontendweb/frontendweb-2425-CaradocRoetynck.git
+
 - Front-end Web Development
+
   - Online versie: [online website](https://ccr-frontend-website.onrender.com)
+
     > https://ccr-frontend-website.onrender.com
+
 - Web Services:
+
   - Online versie: [online api](https://ccr-duikapp-api.onrender.com):
+
     > https://ccr-duikapp-api.onrender.com
 
 ## Logingegevens
